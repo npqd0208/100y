@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-map quy hoạch TP.HCM</title>
+<title>E-map Quy hoạch TP.HCM</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%284%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%222.4%22%20d%3D%22M2%2017.5h20M8%204.5v13M16%204.5v13%22/%3E%3Cpath%20stroke-width%3D%221.4%22%20d%3D%22M8%205.5L3%2017.5M8%205.5l4%2012M16%205.5l-4%2012M16%205.5l5%2012%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,11 +13,12 @@
    PICTURE: bản đồ MapLibre nghiêng 3D, ranh 168 phường xã thật, biểu tượng sân bay – cảng – ga – metro rõ ràng.
    COLOUR/TYPE: nền đêm xanh đen, mực trắng xanh, nhấn cyan; 10 màu vùng dịu. Be Vietnam Pro, số tabular.
    LAYOUT: thanh trên; chú giải trái; thẻ phân tích có ảnh bên phải; lộ trình + dải thẻ cảnh dưới cùng. */
-:root{color-scheme:dark;--bg:#070d13;--panel:rgba(10,18,26,.95);--panel2:#13202c;--line:#1f2e3b;--ink:#e6eef5;--mute:#8a9db0;--acc:#38bdf8;--acc2:#7dd3fc;--warn:#f2b55a}
+:root{color-scheme:dark;--bg:#08111a;--panel:rgba(13,24,35,.95);--panel2:#16263a;--line:#243649;--ink:#f1f6fa;--mute:#a3b5c6;--acc:#38bdf8;--acc2:#7dd3fc;--warn:#f2b55a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .maplibregl-map{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .maplibregl-canvas-container,.maplibregl-canvas{position:absolute;left:0;top:0}
@@ -56,7 +58,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <div id="map" aria-label="Bản đồ quy hoạch tổng thể TP.HCM"></div>
 <div class="pnl bar">
-  <div class="brand"><div class="logo"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="2.2" d="M2 17.5h20M8 4.5v13M16 4.5v13"/><path stroke-width="1.3" d="M8 5.5L3 17.5M8 5.5l4 12M16 5.5l-4 12M16 5.5l5 12"/><circle cx="12" cy="21" r="1.3" fill="#fff" stroke="none"/></svg></div>
     <div><h1>E-map Quy hoạch TP.HCM</h1><p>2025–2050 · Tầm nhìn 100 năm · QĐ 7308/QĐ-UBND</p></div></div>
   <div class="sp"></div>
   <div class="srch"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -397,6 +399,18 @@ const ICONS={...Object.fromEntries(Object.keys(IP).map(k=>[k,badge(k)])),pole1:p
 const iconURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICONS[k]);
 function loadIcons(){return Promise.all(Object.keys(ICONS).map(k=>new Promise(res=>{const im=new Image(64,64);im.onload=()=>{try{map.addImage(k,im,{pixelRatio:2})}catch(e){}res()};im.onerror=res;im.src=iconURL(k)})))}
 
+
+/* ============ NHÃN VẼ BẰNG BE VIETNAM PRO ============ */
+function textImage(lines){const pr=2,c=document.createElement('canvas'),x=c.getContext('2d');const f=l=>`${l.w||600} ${l.s}px "Be Vietnam Pro",sans-serif`;
+  let w=0,h=0;for(const l of lines){x.font=f(l);w=Math.max(w,x.measureText(l.t).width);h+=l.s*1.3}
+  const W=Math.ceil(w+10),H=Math.ceil(h+6);c.width=W*pr;c.height=H*pr;x.scale(pr,pr);x.textBaseline='top';x.lineJoin='round';let y=3;
+  for(const l of lines){x.font=f(l);const xx=l.a==='center'?(W-x.measureText(l.t).width)/2:5;x.lineWidth=3.4;x.strokeStyle='rgba(5,14,22,.92)';x.strokeText(l.t,xx,y);x.fillStyle=l.c;x.fillText(l.t,xx,y);y+=l.s*1.3}
+  return{width:c.width,height:c.height,data:new Uint8Array(x.getImageData(0,0,c.width,c.height).data.buffer)}}
+function addText(id,lines){if(!map.hasImage(id))map.addImage(id,textImage(lines),{pixelRatio:2})}
+const REG=[['Tây Ninh',106.05,11.15],['Đồng Nai',107.15,11.05],['Lâm Đồng',107.75,11.45],['Đồng Tháp',106.15,10.45],['Campuchia',105.75,11.55],['Biển Đông',107.55,10.05],['Sông Sài Gòn',106.52,11.12],['Sông Đồng Nai',106.93,10.92]];
+function addLabels(){REG.forEach((r,i)=>addText('R_'+i,[{t:r[0],s:r[0].startsWith('Sông')?11:12.5,w:r[0].startsWith('Sông')?500:600,c:r[0].startsWith('Sông')||r[0]==='Biển Đông'?'#7cc4e8':'#8ea3b6'}]));
+  map.addSource('reg',{type:'geojson',data:FC(REG.map((r,i)=>pt([r[1],r[2]],{l:'R_'+i})))});map.addLayer({id:'reg',type:'symbol',source:'reg',layout:{'icon-image':['get','l'],'icon-padding':6}})}
+
 /* ============ BẢN ĐỒ NỀN ============ */
 const STYLES=['https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json','https://tiles.openfreemap.org/styles/dark'];
 const LOCAL={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0b141c'}}]};
@@ -420,7 +434,9 @@ async function build(){
   const SYM=(L.find(l=>l.type==='symbol')||{}).id;
   if(REMOTE){const fonts=L.filter(l=>l.layout&&l.layout['text-font']).map(l=>l.layout['text-font']);
     FONT=fonts.find(f=>/bold|semibold|medium/i.test(f[0])&&!/italic/i.test(f[0]))||fonts.find(f=>!/italic/i.test(f[0]))||FONT;
-    for(const l of L){if(l.type!=='symbol')continue;if(l['source-layer']==='pois'||/poi|housenumber/.test(l.id))map.setLayoutProperty(l.id,'visibility','none');else{try{map.setPaintProperty(l.id,'text-opacity',.55)}catch(e){}}}}
+    for(const l of L){if(l.type==='symbol')map.setLayoutProperty(l.id,'visibility','none')}}
+  try{await Promise.all(['500','600','700'].map(w=>document.fonts.load(w+' 13px "Be Vietnam Pro"')))}catch(e){}
+
   await loadIcons();
   map.addSource('zones',{type:'geojson',data:ZONEF});map.addSource('wards',{type:'geojson',data:WARDS});map.addSource('city',{type:'geojson',data:CITY});
   if(!REMOTE)map.addLayer({id:'land',type:'fill',source:'city',paint:{'fill-color':'#15212c'}});
@@ -454,24 +470,25 @@ async function build(){
   // nhãn vùng (có tránh chồng chữ)
   const zl=ZONEF.features.filter(f=>f.properties.zone!==10).map(f=>pt([f.properties.lx,f.properties.ly],{t:(f.properties.sub?f.properties.sub+' · ':'')+SN[f.properties.zone],s:ZROLE[f.properties.zone]}));
   zl.push(pt([107.43,10.66],{t:'5B · '+SN[5],s:ZROLE[5]}));zl.push(pt([106.605,8.70],{t:SN[10],s:ZROLE[10]}));
-  map.addSource('zlab',{type:'geojson',data:FC(zl)});
-  map.addLayer({id:'zlab',type:'symbol',source:'zlab',layout:{visibility:'none','text-field':['format',['get','t'],{'font-scale':1},'\n',{},['get','s'],{'font-scale':.82}],'text-font':FONT,'text-size':12.5,'text-max-width':12,'text-line-height':1.25,'text-padding':6},
-    paint:{'text-color':'#ffffff','text-halo-color':'#05101a','text-halo-width':1.6}});
+  map.addSource('zlab',{type:'geojson',data:FC([])});
+  zl.forEach((f,i)=>{f.properties.l='Z_'+i;addText('Z_'+i,[{t:f.properties.t,s:13,w:700,c:'#ffffff',a:'center'},{t:f.properties.s,s:11,w:500,c:'#bae6fd',a:'center'}])});map.getSource('zlab').setData(FC(zl));
+  map.addLayer({id:'zlab',type:'symbol',source:'zlab',layout:{visibility:'none','icon-image':['get','l'],'icon-padding':4}});
   // nhãn phường xã
-  map.addSource('wlab',{type:'geojson',data:FC(WARDS.features.map(f=>pt([f.properties.lx,f.properties.ly],{t:f.properties.name.replace(/^(Phường|Xã|Đặc khu) /,'')})))});
-  map.addLayer({id:'wlab',type:'symbol',source:'wlab',minzoom:10.3,layout:{'text-field':['get','t'],'text-font':FONT,'text-size':['interpolate',['linear'],['zoom'],10,10.5,14,13],'text-padding':4},paint:{'text-color':'#d6e6f3','text-halo-color':'#05101a','text-halo-width':1.4}});
+  map.addSource('wlab',{type:'geojson',data:FC(WARDS.features.map((f,i)=>{addText('W_'+i,[{t:f.properties.name.replace(/^(Phường|Xã|Đặc khu) /,''),s:12,w:500,c:'#dbeafe'}]);return pt([f.properties.lx,f.properties.ly],{l:'W_'+i})}))});
+  map.addLayer({id:'wlab',type:'symbol',source:'wlab',minzoom:10.3,layout:{'icon-image':['get','l'],'icon-size':['interpolate',['linear'],['zoom'],10.3,.85,14,1.1],'icon-padding':3}});
   // đô thị loại 2, 3
   map.addSource('urb',{type:'geojson',data:FC([])});
-  map.addLayer({id:'urb',type:'symbol',source:'urb',layout:{visibility:'none','icon-image':['get','i'],'icon-allow-overlap':true,'text-field':['get','t'],'text-font':FONT,'text-size':11.5,'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.1,'text-optional':true},
-    paint:{'text-color':'#fecaca','text-halo-color':'#05101a','text-halo-width':1.4}});
+  map.addLayer({id:'urb',type:'symbol',source:'urb',layout:{visibility:'none','icon-image':['get','i'],'icon-allow-overlap':true}});
+  URB.forEach((u,i)=>addText('U_'+i,[{t:u[0].replace('Đô thị ',''),s:11.5,w:600,c:'#fecaca'}]));
+  map.addLayer({id:'urb-lbl',type:'symbol',source:'urb',layout:{visibility:'none','icon-image':['get','l'],'icon-anchor':'left','icon-offset':[14,0],'icon-padding':2}});
   // điểm: cực, vệ tinh, cửa ngõ, ga, dự án
-  map.addSource('pts',{type:'geojson',data:FC([...MK.map(d=>pt(d.ll,{id:d.id,k:TYPES[d.t],i:ICONOF(d),t:LBL[d.id]||d.n,r:d.t==='pole'?0:d.t==='gate'?1:d.t==='sat'?2:3,rot:d.t==='road'?-Math.atan2(d.ll[1]-10.78,d.ll[0]-106.70)*180/Math.PI:0})),
-    ...MSTA.map((s,i)=>pt([s[1],s[2]],{id:'ms'+i,k:'mst',i:'metro',t:s[0],r:2}))])});
+  const PTS=FC([...MK.map(d=>pt(d.ll,{id:d.id,k:TYPES[d.t],i:ICONOF(d),t:LBL[d.id]||d.n,r:d.t==='pole'?0:d.t==='gate'?1:d.t==='sat'?2:3,rot:d.t==='road'?-Math.atan2(d.ll[1]-10.78,d.ll[0]-106.70)*180/Math.PI:0})),
+    ...MSTA.map((s,i)=>pt([s[1],s[2]],{id:'ms'+i,k:'mst',i:'metro',t:s[0],r:2}))]);map.addSource('pts',{type:'geojson',data:PTS});
   map.addLayer({id:'pole-pulse',type:'circle',source:'pts',filter:['==',['get','k'],'poles'],layout:{visibility:'none'},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#38bdf8','circle-stroke-width':2,'circle-stroke-opacity':.6}});
-  map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['get','rot'],'icon-allow-overlap':true,'icon-ignore-placement':false,'symbol-sort-key':['get','r'],
-    'text-field':['get','t'],'text-font':FONT,'text-size':['match',['get','k'],'poles',13.5,12],'text-variable-anchor':['right','left','bottom','top'],'text-radial-offset':['match',['get','k'],'poles',1.6,1.25],'text-justify':'auto','text-optional':true,'text-padding':3,'text-max-width':14},
-    paint:{'text-color':['match',['get','k'],'poles','#ffffff','sats','#cffafe','proj','#fed7aa','#e2ecf5'],'text-halo-color':'#05101a','text-halo-width':1.6}});
-  prepFlow();buildCards();buildYears();buildLayers();interact();setYear(0);
+  map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['get','rot'],'icon-allow-overlap':true,'symbol-sort-key':['get','r']}});
+  PTS.features.forEach(f=>{const p=f.properties;p.l='P_'+p.id;addText(p.l,[{t:p.t,s:p.k==='poles'?13.5:12,w:p.k==='poles'?700:600,c:{poles:'#ffffff',sats:'#cffafe',proj:'#fed7aa',mst:'#fecdd3'}[p.k]||'#e2ecf5'}])});map.getSource('pts').setData(PTS);
+  map.addLayer({id:'pts-lbl',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','l'],'icon-anchor':'left','icon-offset':['match',['get','k'],'poles',['literal',[20,0]],['literal',[16,0]]],'icon-padding':2,'symbol-sort-key':['get','r']}});
+  addLabels();prepFlow();buildCards();buildYears();buildLayers();interact();setYear(0);
 }
 function satLinks(){const poles=MK.filter(m=>m.t==='pole');return MK.filter(m=>m.t==='sat').map(s=>{const p=poles.reduce((a,b)=>Math.hypot(b.ll[0]-s.ll[0],b.ll[1]-s.ll[1])<Math.hypot(a.ll[0]-s.ll[0],a.ll[1]-s.ll[1])?b:a);return line([s.ll,p.ll])})}
 
@@ -510,8 +527,8 @@ function apply(){
   flowOn=!!VIS.links;metroOn=!!VIS.metro;setV('flow',flowOn||metroOn);setV('flow-glow',flowOn||metroOn);
   if(!flowOn&&!metroOn)map.getSource('flow').setData(FC([]));
   pulseOn=!!VIS.poles;setV('pole-pulse',VIS.poles);
-  map.setFilter('pts',['in',['get','k'],['literal',['poles','sats','gates','hubs','mst','proj'].filter(k=>VIS[k])]]);
-  setV('urb',VIS.urb);
+  const pf=['in',['get','k'],['literal',['poles','sats','gates','hubs','mst','proj'].filter(k=>VIS[k])]];map.setFilter('pts',pf);map.setFilter('pts-lbl',pf);
+  setV('urb',VIS.urb);setV('urb-lbl',VIS.urb);
   if(!selLink){map.setPaintProperty('links','line-opacity',.9);map.setPaintProperty('links-glow','line-opacity',.35)}
   legend();
 }
@@ -660,7 +677,7 @@ function setYear(i){yi=i;const Y=YEARS[i];const el=$('#yr'),a=+el.textContent||Y
   const j=Math.min(i,4),k=(arr)=>Y.v?0:arr[j]/arr[4]*100;
   $('#kb').innerHTML=[['Dân số',Y.pop==='—'?'—':Y.pop+' triệu',k(YNUM.pop)],['GRDP (tỷ USD)',Y.grdp,k(YNUM.grdp)],['GRDP/người (USD)',Y.pc,Y.y===2075?100:k(YNUM.pc)],['Vận tải công cộng',Y.pt,Y.v||YNUM.pt[j]==null?0:YNUM.pt[j]/65*100]]
     .map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b><i style="--w:${x[2]}%"></i></div>`).join('');
-  if(map&&map.getSource('urb'))map.getSource('urb').setData(FC(URB.map(u=>{const v=Y.y<=2030?u[3]:u[4];const up=Y.y>2030&&u[3]!==u[4];return pt([u[1],u[2]],{n:u[0],t:u[0].replace('Đô thị ',''),i:up?'u2up':v.includes('*')?'u2s':v==='2'?'u2':'u3'})})));
+  if(map&&map.getSource('urb'))map.getSource('urb').setData(FC(URB.map(u=>{const v=Y.y<=2030?u[3]:u[4];const up=Y.y>2030&&u[3]!==u[4];return pt([u[1],u[2]],{n:u[0],l:'U_'+URB.indexOf(u),i:up?'u2up':v.includes('*')?'u2s':v==='2'?'u2':'u3'})})));
   const t=$('#iKick').textContent;if(t.startsWith('Tổng quan'))overview();else if(t.startsWith('Lộ trình'))roadmap();
 }
 let timer=null;const PI='<path fill="currentColor" d="M6 4l14 8-14 8z"/>',SI='<path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
