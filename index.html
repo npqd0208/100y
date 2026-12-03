@@ -107,7 +107,7 @@ button,input{font:inherit;color:inherit}
 .yr{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 #play{width:36px;height:36px;border-radius:50%;border:0;background:var(--acc);color:#04121d;cursor:pointer;display:grid;place-items:center}
 .yrs{display:flex;gap:3px}
-.yrs button{flex:1;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
+.yrs button{flex:1;height:30px;letter-spacing:-.03em;border-radius:7px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
 .yrs button[aria-pressed=true]{background:var(--ink);color:#04121d;border-color:var(--ink)}
 .yrs button.v{border-style:dashed}
 .kl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px;color:var(--mute)}
@@ -184,7 +184,8 @@ button,input{font:inherit;color:inherit}
 .ub .lb{position:absolute;left:14px;top:-8px;font-size:11.5px;font-weight:600;white-space:nowrap;text-shadow:0 0 3px #000,0 0 6px #000}
 .zl{pointer-events:none;font-weight:700;font-size:13px;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000;white-space:nowrap;transform:translate(-50%,-50%);text-align:center;line-height:1.2}
 .zl small{display:block;font-weight:500;font-size:11.5px;color:var(--acc2)}
-.hide-lb .mk:not(.t-pole) .lb{display:none}
+.hide-lb .mk.t-proj .lb,.hide-lb .mk.t-hub .lb{display:none}
+.mk.lbl-l .lb{left:auto;right:22px;text-align:right}.mk.lbl-b .lb{left:-60px;top:18px;width:120px;text-align:center;white-space:normal}
 @media (max-width:1100px){.info{width:330px}}
 @media (max-width:760px){
  .brand p{display:none}.brand{padding:6px 10px 6px 6px}.brand h1{font-size:13.5px}.logo{width:28px;height:28px}
@@ -424,8 +425,9 @@ function build(){
   // nhà 3D từ OpenMapTiles
   if(REMOTE&&map.getSource('openmaptiles'))map.addLayer({id:'bld-3d',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:13.5,
     paint:{'fill-extrusion-color':'#1d2c3a','fill-extrusion-height':['coalesce',['get','render_height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},SYM);
+  if(REMOTE&&map.getSource('openmaptiles'))map.addLayer({id:'ward-label',type:'symbol',source:'wards-lbl',layout:{}},undefined);
   // nhãn phường xã (cần glyph của nền)
-  if(REMOTE){
+  if(REMOTE){map.removeLayer('ward-label');
     map.addSource('wards-lbl',{type:'geojson',data:FC(WARDS.features.map(f=>({type:'Feature',properties:{name:f.properties.name.replace(/^(Phường|Xã|Đặc khu) /,''),t:f.properties.type},geometry:{type:'Point',coordinates:[f.properties.lx,f.properties.ly]}})))});
     const font=(map.getStyle().layers.find(l=>l.layout&&l.layout['text-font'])||{layout:{'text-font':['Noto Sans Regular']}}).layout['text-font'];
     map.addLayer({id:'ward-label',type:'symbol',source:'wards-lbl',minzoom:10.2,layout:{'text-field':['get','name'],'text-font':font,'text-size':['interpolate',['linear'],['zoom'],10,10.5,14,13],'text-padding':4},
@@ -477,6 +479,7 @@ function buildMarks(){
     if(d.t==='road'){const a=Math.atan2(-(d.ll[1]-cen[1]),d.ll[0]-cen[0]);el.querySelector('svg').style.transform=`rotate(${a}rad)`}
     el.addEventListener('click',e=>{e.stopPropagation();openMark(d)});
     el.addEventListener('pointerenter',e=>showTip(e.clientX,e.clientY,d.n));el.addEventListener('pointerleave',hideTip);
+    if(['pole5','tsn','g-nw','g-sw','st-tk','tankien','west'].includes(d.id))el.classList.add('lbl-l');if(d.id==='pole1')el.classList.add('lbl-b');
     d.m=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(d.ll);d.el=el});
   URB.forEach(u=>{const el=document.createElement('div');el.className='ub';el.innerHTML=`<i></i><span class="lb">${esc(u[0].replace('Đô thị ',''))}</span>`;u.el=el;u.m=new maplibregl.Marker({element:el}).setLngLat([u[1],u[2]])});
 }
@@ -496,9 +499,8 @@ function buildLayers(){$('#layList').innerHTML=LAYDEF.map(l=>`<button class="lay
 const setV=(id,on)=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',on?'visible':'none');
 function apply(){
   document.querySelectorAll('.lay').forEach(b=>b.setAttribute('aria-pressed',!!VIS[b.dataset.k]));
-  map.setPaintProperty('zone-fill','fill-opacity',VIS.zones?(VIS.d3?0:.38):0);
+  map.setPaintProperty('zone-fill','fill-opacity',VIS.d3?0:VIS.zones?.38:(scene===10?0:.12));
   setV('zone-line',VIS.zones||VIS.wards===2);
-  map.setPaintProperty('ward-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.55,['boolean',['feature-state','hover'],false],.34,scene===10?.2:0]);
   setV('zone-3d',VIS.d3);setV('bld-3d',is3d&&!VIS.d3);
   ['ward-line','ward-label'].forEach(id=>setV(id,!!VIS.wards));
   setV('rings',VIS.metro);setV('metro',VIS.metro);setV('metro-case',VIS.metro);
@@ -529,7 +531,7 @@ const SC=[
  {n:'5',u:'cực',t:'Cực động lực',s:'Tài chính · đổi mới · công nghiệp · cảng · y tế-giáo dục',c:'#e3edf5',v:{zones:1,poles:1,links:1},cam:{center:[106.80,10.88],zoom:9,pitch:50,bearing:-15},go:()=>polesCard()},
  {n:'5',u:'vệ tinh',t:'Trung tâm vệ tinh',s:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',c:'#a5f3fc',v:{poles:1,sats:1},cam:{...HOME,zoom:8.4},go:()=>satsCard()},
  {n:'5',u:'liên kết',t:'Hệ liên kết chiến lược',s:'Bắc–Nam, Đông–Tây, logistics, đa tầng, xanh',c:'#5b8cff',v:{links:1,poles:1},cam:{...HOME,pitch:40},go:()=>linksCard()},
- {n:'24.000',u:'TEU',t:'Cửa ngõ & hướng biển',s:'Cảng trung chuyển Cần Giờ, Cái Mép, Long Thành',c:'#a5d2f5',v:{gates:1},cam:{center:[106.92,10.68],zoom:8.9,pitch:50,bearing:20},go:()=>gatesCard()},
+ {n:'24.000',u:'TEU',t:'Cửa ngõ & hướng biển',s:'Cảng trung chuyển Cần Giờ, Cái Mép, Long Thành',c:'#a5d2f5',v:{gates:1,poles:0},cam:{center:[106.88,10.70],zoom:9.25,pitch:45,bearing:10},go:()=>gatesCard()},
  {n:'960',u:'km',t:'Đường sắt đô thị 2050',s:'18 tuyến MRT + ~450 km LRT · vành đai 3, 4',c:'#f43f5e',v:{metro:1,hubs:1},cam:{center:[106.70,10.82],zoom:9.9,pitch:55,bearing:-20},go:()=>metroCard()},
  {n:'7',u:'đô thị',t:'Nâng lên loại 2 sau 2030',s:'Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',c:'#ef4444',v:{urb:1,zones:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
  {n:'35',u:'nghìn/km²',t:'Mật độ dân số 3D',s:'Lõi trung tâm so với vùng sinh thái',c:'#d185e0',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
@@ -563,7 +565,7 @@ function interact(){
   map.on('click','links',e=>{const f=e.features[0];if(f)openLink(LINKS.find(l=>l.id===f.properties.id))});
   map.on('click','metro',e=>{const f=e.features[0];if(f)openMetro(METRO.find(m=>m.id===f.properties.id))});
   ['links','metro'].forEach(id=>{map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')});
-  map.on('zoom',()=>document.body.classList.toggle('hide-lb',map.getZoom()<9.2));
+  const lbz=()=>document.body.classList.toggle('hide-lb',map.getZoom()<8.3);map.on('zoom',lbz);lbz();
 }
 function bbox(g){let a=[999,999,-999,-999];const w=c=>{if(typeof c[0]==='number'){a=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[2],c[0]),Math.max(a[3],c[1])]}else c.forEach(w)};w(g.coordinates);return[[a[0],a[1]],[a[2],a[3]]]}
 const pad=()=>innerWidth<760?{top:120,bottom:300,left:20,right:20}:{top:90,bottom:180,left:280,right:410};
@@ -632,7 +634,7 @@ document.querySelector('#infoHd').onclick=e=>{if(innerWidth<760&&e.target.id!=='
 $('#infoX').onclick=e=>{e.stopPropagation();if(innerWidth<760)info.classList.toggle('min');else info.style.display='none'};
 
 /* ============ THỜI GIAN ============ */
-function buildYears(){$('#yrs').innerHTML=YEARS.map((Y,i)=>`<button data-i="${i}" class="${Y.v?'v':''}" aria-pressed="false">${Y.y}</button>`).join('');document.querySelectorAll('#yrs button').forEach(b=>b.onclick=()=>{stopPlay();setYear(+b.dataset.i)})}
+function buildYears(){$('#yrs').innerHTML=YEARS.map((Y,i)=>`<button data-i="${i}" class="${Y.v?'v':''}" aria-pressed="false">${innerWidth<760?Y.y:"'"+String(Y.y).slice(2)}</button>`).join('');document.querySelectorAll('#yrs button').forEach(b=>b.onclick=()=>{stopPlay();setYear(+b.dataset.i)})}
 function setYear(i){yi=i;const Y=YEARS[i];const el=$('#yr'),a=+el.textContent||Y.y,t0=performance.now();
   const step=t=>{const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(a+(Y.y-a)*k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   document.querySelectorAll('#yrs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
