@@ -9,6 +9,7 @@ index.html         E-map mới (MapLibre 2D/3D, 12 thẻ cảnh, 168 phường x
 gis/wards.geojson  Ranh 168 phường, xã, đặc khu (kèm vùng quy hoạch, thành phần sáp nhập)
 gis/zones.geojson  10 vùng quản trị, ghép từ ranh phường xã
 gis/city.geojson   Ranh TP.HCM
+img/               Ảnh phối cảnh, ảnh hiện trạng trích từ hồ sơ quy hoạch (bản vẽ 03, 05, 08, 20, 22)
 classic.html       Bản canvas trước đó (dùng geo.json, d3.min.js)
 _headers           Cấu hình cache cho Cloudflare
 data/              Dữ liệu mở để tái sử dụng (WGS84 / EPSG:4326)

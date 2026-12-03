@@ -66,7 +66,7 @@ button,input{font:inherit;color:inherit}
 </div>
 
 <style>
-.info{right:12px;top:70px;width:380px;max-height:calc(100% - 70px - 206px);overflow:auto}
+.info{right:12px;top:70px;width:380px;max-height:calc(100% - 70px - 226px);overflow:auto}
 .info .hd{padding:14px 16px 10px;position:sticky;top:0;background:#0b1620;z-index:1;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
 .kick{font-size:12px;color:var(--acc);font-weight:600}
 .info h3{margin:2px 34px 0 0;font-size:19px;line-height:1.25;font-weight:700;text-wrap:balance}
@@ -106,7 +106,7 @@ button,input{font:inherit;color:inherit}
 </section>
 
 <style>
-.scenes{left:12px;right:12px;bottom:12px;height:126px;background:none;border:0;display:flex;gap:10px;align-items:stretch}
+.scenes{left:12px;right:12px;bottom:12px;height:146px;background:none;border:0;display:flex;gap:10px;align-items:stretch}
 .tl{width:272px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 .tl .row{display:flex;align-items:center;gap:8px}
 .yr{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
@@ -145,7 +145,7 @@ button,input{font:inherit;color:inherit}
 </section>
 
 <style>
-.legend{left:12px;top:78px;width:262px;padding:11px 12px;font-size:12.5px;z-index:4;max-height:calc(100% - 78px - 206px);overflow:auto}
+.legend{left:12px;top:78px;width:262px;padding:11px 12px;font-size:12.5px;z-index:4;max-height:calc(100% - 78px - 226px);overflow:auto}
 .legend h2{margin:0;font-size:13px;font-weight:700}
 .legend .ex{margin:3px 0 8px;font-size:12px;color:var(--mute);line-height:1.4}
 .lg{display:flex;align-items:center;gap:8px;padding:3px 0;border:0;background:none;width:100%;text-align:left;font-size:12.5px;cursor:pointer}
@@ -558,7 +558,7 @@ function setScene(i,noFly){scene=i;const s=SC[i];selLink=null;clearWard();
   const cb=document.querySelector(`.card[data-i="${i}"]`);cb&&cb.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});
   if(!noFly)fly(s.cam);s.go();if(narrow())info.classList.add('min');
   $('#lays').classList.remove('open');$('#layBtn').setAttribute('aria-expanded','false');$('#legend').style.display=''}
-const pad=()=>narrow()?{top:120,bottom:300,left:20,right:20}:{top:80,bottom:170,left:innerWidth>980?290:20,right:innerWidth>1180?410:370};
+const pad=()=>narrow()?{top:120,bottom:300,left:20,right:20}:{top:80,bottom:190,left:innerWidth>980?290:20,right:innerWidth>1180?410:370};
 function fly(c){map.flyTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:2200,curve:1.4,essential:true})}
 function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,bearing:0,padding:pad()});setScene(0)}
 
