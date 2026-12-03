@@ -397,7 +397,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,WIDX=new Map(),hoverW=null,selW=null,scene
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:REMOTE?'':'Ranh giới: sapnhap.bando.com.vn (qua vietnamese-provinces-database, MIT)'}),'bottom-right');
   let built=false;const go=()=>{if(built||!map.isStyleLoaded())return;built=true;build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);
     if(!REMOTE){const n=$('#note');n.textContent='Không tải được nền bản đồ trực tuyến tại đây: đang dùng nền tối giản.';n.style.display='block';setTimeout(()=>n.style.display='none',6000)}
-    intro()};map.on('load',go);setTimeout(go,9000);setTimeout(go,15000);
+    intro()};map.on('load',go);map.on('styledata',go);map.on('idle',go);setTimeout(go,4000);setTimeout(go,9000);setTimeout(go,15000);
 })();
 
 function firstWaterId(){if(!REMOTE)return undefined;const L=map.getStyle().layers;const w=L.find(l=>l['source-layer']==='water'&&l.type==='fill');return w&&w.id}
