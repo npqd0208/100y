@@ -549,7 +549,7 @@ function setScene(i,noFly){scene=i;const s=SC[i];selLink=null;clearWard();
   Object.keys(VIS).forEach(k=>VIS[k]=k==='wards'?1:0);Object.assign(VIS,s.v);apply();
   document.querySelectorAll('.card').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   const cb=document.querySelector(`.card[data-i="${i}"]`);cb&&cb.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});
-  if(!noFly)fly(s.cam);s.go();
+  if(!noFly)fly(s.cam);s.go();if(innerWidth<760)info.classList.add('min');
 }
 function camFit(c){const narrow=innerWidth<760;return{...c,zoom:c.zoom-(narrow?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:narrow?{top:120,bottom:260,left:10,right:10}:{top:70,bottom:160,left:20,right:390}}}
 function fly(c){map.flyTo({...camFit(c),duration:RM?0:2200,curve:1.4,essential:true})}
