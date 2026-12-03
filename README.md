@@ -1,0 +1,40 @@
+# E-map quy hoạch tổng thể TP.HCM 2025–2050, tầm nhìn 100 năm
+
+Bản đồ tương tác (canvas, 60 fps) thể hiện 10 vùng quản trị, 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết chiến lược, cửa ngõ, giao thông, dự án và các chỉ tiêu theo mốc 2030 → 2125.
+
+## Cấu trúc
+
+```
+public/            Trang web tĩnh (thư mục xuất bản cho Cloudflare Pages)
+  index.html       Toàn bộ giao diện, logic và dữ liệu quy hoạch
+  geo.json         Hình học nền (vùng, ranh thành phố, mặt nước, Côn Đảo)
+  d3.min.js        D3 v7.9.0
+  _headers         Cấu hình cache cho Cloudflare
+data/              Dữ liệu mở để tái sử dụng (WGS84 / EPSG:4326)
+  zones.geojson    10 vùng quản trị (vùng 3 chia 3A/3B theo bản vẽ 17)
+  city.geojson     Ranh thành phố phần đất liền
+  water.geojson    Sông, hồ, biển
+  condao.geojson   Hình dạng Côn Đảo
+  points.geojson   Cực, vệ tinh, cửa ngõ, ga, dự án (kèm nguồn trích dẫn)
+  plan.json        Thuộc tính vùng, hệ liên kết, hệ thống đô thị, chỉ tiêu theo năm
+```
+
+## Triển khai lên Cloudflare Pages
+
+1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → chọn repo `100y`.
+2. Framework preset: **None**. Build command: để trống. Build output directory: **`public`**.
+3. Deploy. Mỗi lần push lên `main` sẽ tự triển khai lại.
+
+Hoặc bằng CLI: `npx wrangler pages deploy public --project-name=100y`
+
+Chạy thử tại máy: `cd public && python3 -m http.server 8000` rồi mở http://localhost:8000 (cần chạy qua server vì trang tải `geo.json` bằng `fetch`).
+
+## Nguồn và độ chính xác
+
+- Quyết định 7308/QĐ-UBND (31/10/2026), Nghị quyết 123/NQ-HĐND (30/10/2026), Kế hoạch 643/KH-UBND (16/11/2026), bộ bản vẽ 01–26 của hồ sơ quy hoạch.
+- Hình học được **số hóa từ ảnh bản vẽ** (bản vẽ 17 và 08) và định vị bằng điểm khống chế: sai số khoảng 0,3 km ở trung tâm, 1–2 km ở vùng ven. **Không phải dữ liệu GIS chính thức.** Khi Sở Quy hoạch – Kiến trúc công bố bộ HoSoGIS, nên thay `geo.json` bằng dữ liệu đó.
+- Các đường hệ liên kết và vành đai là **sơ đồ hướng tuyến**, không phải tim tuyến.
+- Mốc 2075 và 2125 chỉ có định hướng/tầm nhìn; trang không tự đặt chỉ tiêu định lượng cho các mốc này.
+- Hồ sơ bản vẽ ghi "đang rà soát, hoàn thiện để đóng dấu xác nhận". Nên đối chiếu với bản chính thức trước khi dùng cho mục đích công bố.
+
+Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.

@@ -1,0 +1,613 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pole1",
+    "type": "pole",
+    "name": "Cực lõi trung tâm tài chính dịch vụ quốc tế",
+    "subtitle": "Cực động lực 1/5",
+    "description": "Không gian trung tâm lịch sử Sài Gòn, Chợ Lớn, Thủ Thiêm và đoạn trung tâm hai bên sông Sài Gòn.",
+    "notes": null,
+    "source": "QĐ 7308, tr.13"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7,
+     10.7765
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pole2",
+    "type": "pole",
+    "name": "Cực đổi mới sáng tạo phía Đông",
+    "subtitle": "Cực động lực 2/5",
+    "description": "Thủ Đức – Thuận An – Dĩ An – Tân Uyên, kết nối cảng hàng không Long Thành.",
+    "notes": null,
+    "source": "QĐ 7308, tr.13"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7542,
+     10.8363
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pole3",
+    "type": "pole",
+    "name": "Cực công nghiệp – logistics phía Bắc",
+    "subtitle": "Cực động lực 3/5",
+    "description": "Thủ Dầu Một – Bến Cát – Bàu Bàng và các khu vực liên quan.",
+    "notes": null,
+    "source": "QĐ 7308, tr.13"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.5992,
+     11.1494
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pole4",
+    "type": "pole",
+    "name": "Cực cảng biển – thương mại tự do – năng lượng phía Nam",
+    "subtitle": "Cực động lực 4/5",
+    "description": "Từ Châu Đức, Phú Mỹ xuống Long Sơn, Bà Rịa và khu cảng biển Cần Giờ.",
+    "notes": null,
+    "source": "QĐ 7308, tr.13"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0553,
+     10.5828
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pole5",
+    "type": "pole",
+    "name": "Cực đô thị – giáo dục – y tế phía Tây",
+    "subtitle": "Cực động lực 5/5",
+    "description": "Không gian từ xã Bình Hưng đến xã Hóc Môn.",
+    "notes": null,
+    "source": "QĐ 7308, tr.14"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6,
+     10.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sat2",
+    "type": "sat",
+    "name": "Vũng Tàu – Long Hải – Hồ Tràm",
+    "subtitle": "Trung tâm vệ tinh",
+    "description": "Chuỗi đô thị du lịch nghỉ dưỡng, vui chơi giải trí, dịch vụ biển quốc tế; văn hóa – thể thao, chăm sóc sức khỏe, hội nghị, sự kiện, kinh tế đêm.",
+    "notes": null,
+    "source": "QĐ 7308, tr.14"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.2004,
+     10.4115
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sat3",
+    "type": "sat",
+    "name": "Hóc Môn – Củ Chi",
+    "subtitle": "Trung tâm vệ tinh",
+    "description": "Đô thị sinh thái, dịch vụ cửa ngõ Tây Bắc và công nghệ sinh học; nông nghiệp và công nghiệp công nghệ cao, logistics nông sản, du lịch văn hóa lịch sử.",
+    "notes": null,
+    "source": "QĐ 7308, tr.14"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.5336,
+     10.9454
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sat4",
+    "type": "sat",
+    "name": "Bàu Bàng",
+    "subtitle": "Trung tâm vệ tinh",
+    "description": "Công nghiệp công nghệ cao, logistics, đô thị công nghiệp thế hệ mới; trung tâm thể thao phía Bắc.",
+    "notes": null,
+    "source": "QĐ 7308, tr.14"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6191,
+     11.261
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sat5",
+    "type": "sat",
+    "name": "Bắc Tân Uyên",
+    "subtitle": "Trung tâm vệ tinh",
+    "description": "Dịch vụ công nghiệp, logistics, giáo dục đại học và đô thị sinh thái ven sông Đồng Nai.",
+    "notes": null,
+    "source": "QĐ 7308, tr.14. NQ 123 ghi “Tân Uyên – Bắc Tân Uyên”."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.8529,
+     11.1329
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tsn",
+    "type": "gate",
+    "name": "Cảng hàng không quốc tế Tân Sơn Nhất",
+    "subtitle": "Cửa ngõ hàng không",
+    "description": "Cấp 4E, công suất thiết kế khoảng 50 triệu khách/năm đến 2030. Phấn đấu đến 2050 là một trong hai trung tâm trung chuyển hàng không quốc tế lớn nhất cả nước.",
+    "notes": null,
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6519,
+     10.8188
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "lt",
+    "type": "gate",
+    "name": "Cảng hàng không quốc tế Long Thành",
+    "subtitle": "Cửa ngõ hàng không (tỉnh Đồng Nai)",
+    "description": "Nằm ngoài ranh TP.HCM, là cảng hàng không trong khu vực có liên quan.",
+    "notes": null,
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0468,
+     10.7675
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "caimep",
+    "type": "gate",
+    "name": "Cụm cảng Cái Mép – Thị Vải",
+    "subtitle": "Cửa ngõ hàng hải quốc tế",
+    "description": "Cảng cửa ngõ, trung chuyển quốc tế; tàu container 80.000–250.000 DWT. Hành lang Cái Mép – Thị Vải – vịnh Gành Rái kết nối sân bay Long Thành.",
+    "notes": null,
+    "source": "QĐ 7308, tr.55–56"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.02,
+     10.53
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cgport",
+    "type": "gate",
+    "name": "Cảng trung chuyển quốc tế Cần Giờ",
+    "subtitle": "Cửa ngõ hàng hải quốc tế",
+    "description": "Tiếp nhận tàu đến 250.000 tấn / 24.000 TEU.",
+    "notes": "Vị trí trên bản đồ chỉ mang tính minh họa (khu cửa sông Cái Mép – Gành Rái). Ranh giới cụ thể theo đồ án riêng.",
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.985,
+     10.505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "hp",
+    "type": "gate",
+    "name": "Khu bến Hiệp Phước",
+    "subtitle": "Cảng biển",
+    "description": "Khu bến chính của cảng biển TP.HCM; có đường sắt chuyên dụng kết nối.",
+    "notes": null,
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7625,
+     10.6285
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "catlai",
+    "type": "gate",
+    "name": "Khu bến Cát Lái – Phú Hữu",
+    "subtitle": "Cảng biển (giữ quy mô)",
+    "description": "Khai thác với quy mô hiện hữu, không mở rộng. Các bến trên sông Sài Gòn di dời, chuyển đổi công năng.",
+    "notes": null,
+    "source": "QĐ 7308, tr.56"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.787,
+     10.7615
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-nw",
+    "type": "road",
+    "name": "Cửa ngõ Tây Bắc → Tây Ninh, Mộc Bài",
+    "subtitle": "Cửa ngõ đường bộ",
+    "description": "Quốc lộ 22 và cao tốc TP.HCM – Mộc Bài; đường đô thị dọc sông Sài Gòn từ Tây Ninh – Củ Chi vào trung tâm.",
+    "notes": null,
+    "source": "QĐ 7308, tr.24"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.4,
+     11.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-n",
+    "type": "road",
+    "name": "Cửa ngõ Bắc → Chơn Thành, Hoa Lư",
+    "subtitle": "Cửa ngõ đường bộ",
+    "description": "Quốc lộ 13, cao tốc TP.HCM – Chơn Thành – Hoa Lư, tuyến Mỹ Phước – Tân Vạn.",
+    "notes": null,
+    "source": "QĐ 7308, tr.24"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7,
+     11.47
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-sw",
+    "type": "road",
+    "name": "Cửa ngõ Tây – Tây Nam → Đồng bằng sông Cửu Long",
+    "subtitle": "Cửa ngõ đường bộ",
+    "description": "Quốc lộ 1, Quốc lộ 50 và các cao tốc liên vùng (TP.HCM – Trung Lương, TP.HCM – Cần Thơ – Cà Mau).",
+    "notes": null,
+    "source": "QĐ 7308, tr.24, 54"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.4614,
+     10.6572
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-e",
+    "type": "road",
+    "name": "Cửa ngõ Đông → Long Thành, Đồng Nai",
+    "subtitle": "Cửa ngõ đường bộ",
+    "description": "Gắn với sân bay Long Thành và các cầu qua sông Đồng Nai; cao tốc TP.HCM – Long Thành – Dầu Giây.",
+    "notes": null,
+    "source": "QĐ 7308, tr.24"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.93,
+     10.86
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "st-hh",
+    "type": "hub",
+    "name": "Ga Sài Gòn (Hòa Hưng)",
+    "subtitle": "Ga hành khách chính",
+    "description": "Một trong bốn ga hành khách chính của đường sắt quốc gia.",
+    "notes": null,
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6765,
+     10.7838
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "st-tt",
+    "type": "hub",
+    "name": "Ga Thủ Thiêm",
+    "subtitle": "Ga hành khách chính · tổ hợp đầu mối",
+    "description": "Ga hành khách chính, đầu mối giao thông – quảng trường – dịch vụ; điểm đầu tuyến đường sắt Thủ Thiêm – Long Thành.",
+    "notes": "Vị trí ga là gần đúng.",
+    "source": "QĐ 7308, tr.25, 55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.74,
+     10.79
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "st-ab",
+    "type": "hub",
+    "name": "Ga An Bình",
+    "subtitle": "Ga hành khách & hàng hóa chính",
+    "description": "Ga hành khách và ga hàng hóa chính.",
+    "notes": "Vị trí ga là gần đúng.",
+    "source": "QĐ 7308, tr.55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.76,
+     10.905
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "st-tk",
+    "type": "hub",
+    "name": "Ga Tân Kiên",
+    "subtitle": "Ga hành khách & hàng hóa chính",
+    "description": "Ga hành khách và ga hàng hóa chính phía Tây Nam; gần cụm y tế chuyên sâu Tân Kiên – Bình Chánh.",
+    "notes": "Vị trí ga là gần đúng.",
+    "source": "QĐ 7308, tr.46, 55"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.588,
+     10.715
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ifc",
+    "type": "proj",
+    "name": "Trung tâm tài chính quốc tế (VIFC-HCMC)",
+    "subtitle": "Khu chức năng · ~898 ha",
+    "description": "Mô hình lõi tài chính – kinh doanh hai bờ sông Sài Gòn, không phát triển biệt lập; gắn khu trung tâm, Thủ Thiêm, hành lang sông Sài Gòn và đường sắt đô thị.",
+    "notes": null,
+    "source": "QĐ 7308, tr.48 (theo NĐ 323/2025/NĐ-CP)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7313,
+     10.7826
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dc3",
+    "type": "proj",
+    "name": "Trung tâm dữ liệu quốc gia số 3",
+    "subtitle": "Hạ tầng số · ~40 ha",
+    "description": "Tại khu công nghiệp dầu khí Long Sơn; cực hạ tầng số Long Sơn – Long Điền.",
+    "notes": null,
+    "source": "QĐ 7308, tr.48, 66"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0723,
+     10.4588
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ganhrai",
+    "type": "proj",
+    "name": "Phát triển tích hợp vịnh Gành Rái",
+    "subtitle": "1 trong 5 dự án lớn",
+    "description": "Cửa ngõ hướng biển của TP.HCM; liên kết Cần Giờ – Gành Rái – Cái Mép – Thị Vải – Long Sơn – Vũng Tàu.",
+    "notes": null,
+    "source": "Bản vẽ 20, 22; QĐ 7308, tr.20"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.05,
+     10.405
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "baubangtod",
+    "type": "proj",
+    "name": "TOD công nghiệp thông minh Bàu Bàng",
+    "subtitle": "1 trong 5 dự án lớn",
+    "description": "Đô thị công nghiệp thông minh phía Bắc, gắn đường sắt.",
+    "notes": null,
+    "source": "Bản vẽ 20, 22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.648,
+     11.232
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "west",
+    "type": "proj",
+    "name": "Đô thị phía Tây",
+    "subtitle": "1 trong 5 dự án lớn",
+    "description": "Khu đô thị y tế – giáo dục xanh phía Tây (phối cảnh Bình Chánh, bản vẽ 22).",
+    "notes": "Vị trí là tâm minh họa, chưa có ranh giới.",
+    "source": "Bản vẽ 20, 22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.57,
+     10.7
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rachchiec",
+    "type": "proj",
+    "name": "Khu liên hợp thể dục thể thao Rạch Chiếc",
+    "subtitle": "Điểm nhấn cấp quốc gia",
+    "description": "Trung tâm thể thao gắn hành lang sông Sài Gòn.",
+    "notes": null,
+    "source": "Bản vẽ 20"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.758,
+     10.8045
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dhqg",
+    "type": "proj",
+    "name": "Khu đô thị ĐHQG-HCM",
+    "subtitle": "1 trong 6 khu đô thị đại học",
+    "description": "Mục tiêu ĐHQG-HCM vào top 100 thế giới (2045).",
+    "notes": null,
+    "source": "Bản vẽ 26; QĐ 7308, tr.41"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.8025,
+     10.8735
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "shtp",
+    "type": "proj",
+    "name": "Khu công nghệ cao TP.HCM",
+    "subtitle": "Cực công nghệ số phía Đông",
+    "description": "AI, bán dẫn, công nghệ số.",
+    "notes": null,
+    "source": "QĐ 7308, tr.48"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.7965,
+     10.8415
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tankien",
+    "type": "proj",
+    "name": "Cụm y tế chuyên sâu Tân Kiên – Bình Chánh",
+    "subtitle": "Cụm y tế (300–600 ha toàn TP)",
+    "description": "Một trong các cụm y tế chuyên sâu: Tân Kiên – Bình Chánh, Thủ Đức, Bình Dương, Bà Rịa – Vũng Tàu.",
+    "notes": null,
+    "source": "QĐ 7308, tr.46"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6,
+     10.727
+    ]
+   }
+  }
+ ]
+}

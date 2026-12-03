@@ -1,0 +1,616 @@
+{
+ "zones": {
+  "1": {
+   "n": "Vùng lõi đô thị trung tâm",
+   "c": "#c9574d",
+   "a": "17.000–17.500",
+   "p": "5,90–6,20",
+   "d": "Lõi đô thị – tài chính – quản trị – di sản. Gồm khu trung tâm lịch sử Sài Gòn – Chợ Lớn, Thủ Thiêm và đoạn trung tâm hai bờ sông Sài Gòn.",
+   "k": "Ưu tiên tái thiết, bảo tồn di sản, phát triển gắn giao thông công cộng; hạt nhân của Trung tâm tài chính quốc tế (~898 ha)."
+  },
+  "2": {
+   "n": "Vùng đổi mới sáng tạo phía Đông",
+   "c": "#6f86d6",
+   "a": "42.900–43.300",
+   "p": "4,98–5,25",
+   "d": "Thủ Đức – Thuận An – Dĩ An – Long Bình – Long Phước, kết nối sân bay Long Thành.",
+   "k": "Đô thị tri thức: công nghệ cao, AI, bán dẫn, R&D, đại học, khởi nghiệp."
+  },
+  "3": {
+   "n": "Vùng Tây – Tây Nam",
+   "c": "#d9cf55",
+   "a": "83.200–83.600",
+   "p": "5,79–6,09",
+   "d": "Theo bản vẽ 17 gồm tiểu vùng 3A (Bình Tân – Tân Vĩnh Lộc – Bình Chánh) và 3B (Hóc Môn – Củ Chi).",
+   "k": "Đô thị – giáo dục – y tế phía Tây; cụm y tế chuyên sâu Tân Kiên – Bình Chánh."
+  },
+  "4": {
+   "n": "Vùng công nghiệp phía Bắc",
+   "c": "#e889d0",
+   "a": "160.000–160.400",
+   "p": "3,10–3,26",
+   "d": "Bản vẽ 17 gọi là vùng đô thị công nghiệp – dịch vụ Bình Dương: Thủ Dầu Một – Bến Cát – Bàu Bàng – Tân Uyên – Bắc Tân Uyên – Phú Giáo.",
+   "k": "Chuyển khu công nghiệp đơn chức năng thành hệ sinh thái công nghiệp – logistics – đô thị – dịch vụ."
+  },
+  "5": {
+   "n": "Vùng sinh thái và dự trữ phát triển",
+   "c": "#9cc566",
+   "a": "130.200–131.000",
+   "p": "0,84–0,98",
+   "d": "Hai mảng: 5A Tây Bắc (Dầu Tiếng – Thanh An) và 5B Đông Nam (Hòa Hội – Bàu Lâm – Hòa Hiệp).",
+   "k": "Quỹ đất dự trữ, nông – lâm nghiệp, hành lang sinh thái; hạn chế đô thị hóa."
+  },
+  "6": {
+   "n": "Vùng Tây Bắc và phía Nam",
+   "c": "#7fbfa8",
+   "a": "18.100–18.500",
+   "p": "2,17–2,28",
+   "d": "Trên bản vẽ 17, màu này chỉ phủ khu Nhà Bè – Hiệp Phước. Diện tích theo QĐ (~183 km²) cũng chỉ khớp với phần này.",
+   "k": "Đô thị sinh thái – cảng – logistics phía Nam, nối trung tâm với Cần Giờ.",
+   "w": "Lời văn QĐ 7308 đưa Hóc Môn – Củ Chi vào vùng này, nhưng diện tích ghi trong QĐ và bản vẽ 17 lại xếp Hóc Môn – Củ Chi vào vùng Tây – Tây Nam (tiểu vùng 3B). Nên làm rõ với Sở Quy hoạch – Kiến trúc."
+  },
+  "7": {
+   "n": "Vùng sinh thái biển Cần Giờ",
+   "c": "#4f8a57",
+   "a": "71.900–72.300",
+   "p": "0,56–0,59",
+   "d": "Khu dự trữ sinh quyển rừng ngập mặn Cần Giờ; cửa ngõ hướng biển.",
+   "k": "Mọi phát triển phải phù hợp sức chịu tải sinh thái; đô thị sinh thái, đô thị nước; cảng trung chuyển quốc tế Cần Giờ."
+  },
+  "8": {
+   "n": "Vùng cảng biển – logistics – công nghiệp – năng lượng",
+   "c": "#9a6fdc",
+   "a": "99.400–99.800",
+   "p": "1,11–1,34",
+   "d": "Phú Mỹ – Cái Mép – Thị Vải – Long Sơn – Bà Rịa – Châu Đức – Ngãi Giao.",
+   "k": "Cảng nước sâu Cái Mép – Thị Vải, thương mại tự do, LNG, công nghiệp xanh, trung tâm dữ liệu quốc gia số 3."
+  },
+  "9": {
+   "n": "Vùng du lịch biển Vũng Tàu – Long Hải – Hồ Tràm – Bình Châu",
+   "c": "#4fc7e3",
+   "a": "45.700–46.100",
+   "p": "0,99–1,05",
+   "d": "Dải ven biển từ Vũng Tàu đến Bình Châu.",
+   "k": "Đô thị du lịch, dịch vụ biển, kinh tế đêm; kiểm soát mật độ, bảo vệ bờ biển và rừng ven biển."
+  },
+  "10": {
+   "n": "Đặc khu Côn Đảo",
+   "c": "#1f7a3c",
+   "a": "7.500–8.100",
+   "p": "0,065–0,07",
+   "d": "Đảo xanh phát thải thấp; di sản – lịch sử, vườn quốc gia.",
+   "k": "Cảng hàng không Côn Đảo cấp 4E, khoảng 5 triệu khách/năm đến 2050."
+  }
+ },
+ "links": [
+  {
+   "id": "L1",
+   "n": "Hệ liên kết Bắc – Nam",
+   "c": "#1b5fd1",
+   "pts": [
+    [
+     106.6191,
+     11.261
+    ],
+    [
+     106.5992,
+     11.1494
+    ],
+    [
+     106.6607,
+     10.9747
+    ],
+    [
+     106.7653,
+     10.9167
+    ],
+    [
+     106.7542,
+     10.8363
+    ],
+    [
+     106.9,
+     10.8
+    ],
+    [
+     107.0468,
+     10.7675
+    ],
+    [
+     107.0553,
+     10.5828
+    ],
+    [
+     107.02,
+     10.53
+    ]
+   ],
+   "d": "Trục hạ tầng nối kinh tế lục địa với kinh tế biển: từ cửa ngõ Bắc, Tây Bắc qua các khu công nghiệp, đô thị, đổi mới sáng tạo tới Long Thành, Phú Mỹ, Cái Mép – Thị Vải.",
+   "li": [
+    "Cao tốc TP.HCM – Chơn Thành – Hoa Lư; TP.HCM – Mộc Bài",
+    "Quốc lộ 22 mở rộng; trục sông Sài Gòn, sông Đồng Nai",
+    "Đường sắt Bàu Bàng – Long Thành – Cái Mép"
+   ],
+   "src": "QĐ 7308, tr.15"
+  },
+  {
+   "id": "L2",
+   "n": "Hệ liên kết Đông – Tây",
+   "c": "#0e7490",
+   "pts": [
+    [
+     106.42,
+     10.62
+    ],
+    [
+     106.5837,
+     10.6852
+    ],
+    [
+     106.7,
+     10.7765
+    ],
+    [
+     106.7313,
+     10.7826
+    ],
+    [
+     106.86,
+     10.78
+    ],
+    [
+     107.0468,
+     10.7675
+    ],
+    [
+     107.2,
+     10.62
+    ],
+    [
+     107.3993,
+     10.4934
+    ]
+   ],
+   "d": "Hành lang nối Đồng bằng sông Cửu Long với trung tâm, Long Thành và không gian biển phía Nam: Cần Giờ, Cái Mép – Thị Vải, Vũng Tàu, Hồ Tràm, Côn Đảo.",
+   "li": [
+    "Vành đai 3, 4, 5; cao tốc TP.HCM – Long Thành – Dầu Giây",
+    "Cao tốc Biên Hòa – Vũng Tàu; tuyến Long Thành – Hồ Tràm",
+    "Trục Võ Văn Kiệt kéo dài; đường ven biển"
+   ],
+   "src": "QĐ 7308, tr.15"
+  },
+  {
+   "id": "L3",
+   "n": "Hệ liên kết công nghiệp – sản xuất – logistics",
+   "c": "#b45309",
+   "pts": [
+    [
+     106.6191,
+     11.261
+    ],
+    [
+     106.8529,
+     11.1329
+    ],
+    [
+     106.8094,
+     11.0188
+    ],
+    [
+     106.95,
+     10.92
+    ],
+    [
+     107.0468,
+     10.7675
+    ],
+    [
+     107.02,
+     10.53
+    ]
+   ],
+   "pts2": [
+    [
+     106.5336,
+     10.9454
+    ],
+    [
+     106.5892,
+     10.9
+    ],
+    [
+     106.6,
+     10.78
+    ],
+    [
+     106.6,
+     10.727
+    ],
+    [
+     106.7625,
+     10.6285
+    ]
+   ],
+   "d": "Mạng liên kết vùng sản xuất phía Bắc, Tây Bắc với trung tâm logistics, Long Thành, Hiệp Phước, Cái Mép – Thị Vải và các cửa ngõ xuất nhập khẩu.",
+   "li": [
+    "Chuỗi sản xuất – logistics – cảng biển – hàng không – phân phối",
+    "Kết hợp đường bộ, đường sắt, đường thủy, cảng cạn"
+   ],
+   "src": "QĐ 7308, tr.15"
+  },
+  {
+   "id": "L4",
+   "n": "Hệ liên kết hạ tầng đô thị đa tầng",
+   "c": "#7c3aed",
+   "pts": [
+    [
+     106.6519,
+     10.8188
+    ],
+    [
+     106.6765,
+     10.7838
+    ],
+    [
+     106.706,
+     10.768
+    ],
+    [
+     106.74,
+     10.79
+    ],
+    [
+     106.76,
+     10.905
+    ],
+    [
+     106.6959,
+     10.9448
+    ],
+    [
+     106.6519,
+     10.8188
+    ]
+   ],
+   "d": "Tích hợp mặt đất, không gian ngầm, tầm thấp (dưới 1.000 m, nghiên cứu tới dưới 3.000 m), tầm cao và hạ tầng số. Lấy đường sắt đô thị, đầu mối trung chuyển và TOD làm khung.",
+   "li": [
+    "Đầu mối: Tân Sơn Nhất, Thủ Thiêm, Dĩ An – Sóng Thần, Nhà Rồng – Khánh Hội",
+    "Đô thị 15 phút, thành phố đa tâm 30 phút",
+    "2050: 18 tuyến MRT ~960 km, LRT/tram ~450 km"
+   ],
+   "src": "QĐ 7308, tr.16, 21, 25, 53, 57"
+  },
+  {
+   "id": "L5",
+   "n": "Hệ liên kết xanh – xanh dương",
+   "c": "#15803d",
+   "pts": [
+    [
+     106.4,
+     11.27
+    ],
+    [
+     106.5,
+     11.08
+    ],
+    [
+     106.6,
+     10.98
+    ],
+    [
+     106.68,
+     10.88
+    ],
+    [
+     106.715,
+     10.8
+    ],
+    [
+     106.74,
+     10.7
+    ],
+    [
+     106.8,
+     10.58
+    ],
+    [
+     106.88,
+     10.45
+    ]
+   ],
+   "d": "Khung sinh thái liên tục: hành lang sông Sài Gòn, sông Đồng Nai, sông Soài Rạp và dải ven biển Gò Công Đông – Cần Giờ – Bà Rịa – Vũng Tàu.",
+   "li": [
+    "Không gian xanh – xanh dương liên tục, tiếp cận công cộng",
+    "Giao thông thủy, du lịch, cảng, kinh tế biển gắn bảo tồn"
+   ],
+   "src": "QĐ 7308, tr.16, 24"
+  }
+ ],
+ "urban_system": [
+  [
+   "Đô thị trung tâm lịch sử",
+   106.69,
+   10.775,
+   "2*",
+   "2*"
+  ],
+  [
+   "Đô thị Thủ Dầu Một",
+   106.6607,
+   10.9747,
+   "2*",
+   "2*"
+  ],
+  [
+   "Đô thị Vũng Tàu",
+   107.0899,
+   10.3673,
+   "2*",
+   "2*"
+  ],
+  [
+   "Đô thị Thủ Đức",
+   106.7542,
+   10.8363,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Dĩ An",
+   106.7653,
+   10.9167,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Thuận An",
+   106.6959,
+   10.9448,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Tân Uyên",
+   106.8094,
+   11.0188,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Bến Cát",
+   106.5992,
+   11.1494,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Phú Mỹ",
+   107.0553,
+   10.5828,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Bà Rịa",
+   107.1681,
+   10.4853,
+   "2",
+   "2"
+  ],
+  [
+   "Đô thị Bàu Bàng",
+   106.6191,
+   11.261,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Bắc Tân Uyên",
+   106.8529,
+   11.1329,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Hóc Môn",
+   106.5892,
+   10.9,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Bình Chánh",
+   106.5837,
+   10.6852,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Nhà Bè – Hiệp Phước",
+   106.7263,
+   10.6883,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Châu Đức",
+   107.2368,
+   10.7059,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị ven biển Phước Hải – Hồ Tràm",
+   107.3993,
+   10.4934,
+   "3",
+   "2"
+  ],
+  [
+   "Đô thị Củ Chi",
+   106.5336,
+   10.9454,
+   "3",
+   "3"
+  ],
+  [
+   "Đô thị Cần Giờ",
+   106.9565,
+   10.4047,
+   "3",
+   "3"
+  ],
+  [
+   "Đô thị Dầu Tiếng",
+   106.3773,
+   11.2829,
+   "3",
+   "3"
+  ],
+  [
+   "Đô thị Phú Giáo",
+   106.8007,
+   11.2963,
+   "3",
+   "3"
+  ]
+ ],
+ "years": [
+  {
+   "y": 2030,
+   "pop": "18",
+   "grdp": "200–225",
+   "pc": "≥14.500",
+   "land": "280–290",
+   "lab": "8,2",
+   "pt": "35–50%",
+   "cap": "Đô thị nổi trội Đông Nam Á; top 100 thành phố toàn cầu đáng sống.",
+   "ev": [
+    "Kinh tế số 30–40% GRDP; HDI trên 0,8",
+    "Tân Sơn Nhất ~50 triệu khách/năm",
+    "200.000 căn nhà ở xã hội",
+    "Thu gom, xử lý nước thải sinh hoạt tập trung ~70%"
+   ]
+  },
+  {
+   "y": 2035,
+   "pop": "20,5",
+   "grdp": "400–450",
+   "pc": "≥25.000",
+   "land": "305–315",
+   "lab": "9,0",
+   "pt": "50–60%",
+   "cap": "Kinh tế số khoảng 60% GRDP; HDI tối thiểu 0,9.",
+   "ev": [
+    "Long Thành ~100 triệu khách/năm",
+    "Vận tải công cộng 50–60%"
+   ]
+  },
+  {
+   "y": 2040,
+   "pop": "23",
+   "grdp": "850–900",
+   "pc": "≥45.000",
+   "land": "330–345",
+   "lab": "9,9",
+   "pt": "—",
+   "cap": "Tăng trưởng GRDP bình quân ≥10%/năm giai đoạn 2036–2040.",
+   "ev": [
+    "Mốc 2040 chỉ có trong QĐ 7308, không có trong NQ 123"
+   ]
+  },
+  {
+   "y": 2045,
+   "pop": "25",
+   "grdp": "1.300–1.700",
+   "pc": "≥75.000",
+   "land": "350–362",
+   "lab": "10,7",
+   "pt": "65%",
+   "cap": "Trung tâm kinh tế, tài chính quốc tế của châu Á; phát thải ròng bằng 0.",
+   "ev": [
+    "Phấn đấu phát thải ròng bằng 0",
+    "Vận tải công cộng đạt 65%"
+   ]
+  },
+  {
+   "y": 2050,
+   "pop": "27",
+   "grdp": "2.000–2.500",
+   "pc": "≥90.000",
+   "land": "365–390",
+   "lab": "11,3",
+   "pt": "65%",
+   "cap": "Hết thời kỳ quy hoạch: 18 tuyến MRT ~960 km, LRT/tram ~450 km.",
+   "ev": [
+    "Xử lý nước thải sinh hoạt tập trung ~80%",
+    "HDI trên 0,9"
+   ]
+  },
+  {
+   "y": 2075,
+   "v": 1,
+   "pop": "—",
+   "grdp": "—",
+   "pc": "≥100.000",
+   "land": "—",
+   "lab": "—",
+   "pt": "—",
+   "cap": "Định hướng: duy trì tăng trưởng ≥6%/năm; đô thị toàn cầu, thông minh, hiện đại.",
+   "ev": [
+    "Ngoài thời kỳ quy hoạch: chỉ là định hướng, không thay thế chỉ tiêu 2025–2050"
+   ]
+  },
+  {
+   "y": 2125,
+   "v": 1,
+   "pop": "—",
+   "grdp": "—",
+   "pc": "—",
+   "land": "—",
+   "lab": "—",
+   "pt": "—",
+   "cap": "Tầm nhìn 100 năm: “Đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới”.",
+   "ev": [
+    "Không có chỉ tiêu định lượng cho mốc này"
+   ]
+  }
+ ],
+ "insights": [
+  [
+   "Một siêu đô thị từ sông ra biển đảo",
+   "6.772,59 km², 168 đơn vị hành chính, trải từ hồ Dầu Tiếng đến Côn Đảo. Dân số quy hoạch 18 triệu (2030) và 27 triệu (2050).",
+   "reset"
+  ],
+  [
+   "Từ đơn tâm sang đa cực “5 – 5 – 5 – 10”",
+   "5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết, 10 vùng quản trị. Các cực nối nhau trong khoảng 30 phút.",
+   "poles"
+  ],
+  [
+   "Thành phố quay mặt ra biển",
+   "Cảng trung chuyển Cần Giờ (24.000 TEU) cùng Cái Mép – Thị Vải. Cát Lái giữ nguyên quy mô; cảng trên sông Sài Gòn di dời.",
+   "sea"
+  ],
+  [
+   "Đường sắt làm xương sống",
+   "Đến 2050 có 18 tuyến MRT (~960 km) và ~450 km LRT; phát triển TOD, đô thị 15 phút.",
+   "metro"
+  ],
+  [
+   "Không gian nhiều tầng",
+   "Quy hoạch cả không gian ngầm, tầm thấp (drone, eVTOL dưới 1.000 m), tầm cao và hạ tầng số.",
+   "L4"
+  ],
+  [
+   "Tài chính và dữ liệu",
+   "Trung tâm tài chính quốc tế ~898 ha hai bờ sông Sài Gòn; trung tâm dữ liệu quốc gia số 3 tại Long Sơn.",
+   "ifc"
+  ],
+  [
+   "Điểm cần làm rõ",
+   "Vùng “Tây Bắc và phía Nam”: lời văn và diện tích trong QĐ không khớp nhau. Hồ sơ bản vẽ vẫn ghi “đang rà soát để đóng dấu”.",
+   "z6"
+  ]
+ ]
+}
