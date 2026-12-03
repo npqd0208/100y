@@ -5,9 +5,11 @@ Bản đồ tương tác (canvas, 60 fps) thể hiện 10 vùng quản trị, 5 
 ## Cấu trúc
 
 ```
-index.html         Trang web: toàn bộ giao diện, logic và dữ liệu quy hoạch
-geo.json           Hình học nền (vùng, ranh thành phố, mặt nước, Côn Đảo)
-d3.min.js          D3 v7.9.0
+index.html         E-map mới (MapLibre 2D/3D, 12 thẻ cảnh, 168 phường xã bấm được)
+gis/wards.geojson  Ranh 168 phường, xã, đặc khu (kèm vùng quy hoạch, thành phần sáp nhập)
+gis/zones.geojson  10 vùng quản trị, ghép từ ranh phường xã
+gis/city.geojson   Ranh TP.HCM
+classic.html       Bản canvas trước đó (dùng geo.json, d3.min.js)
 _headers           Cấu hình cache cho Cloudflare
 data/              Dữ liệu mở để tái sử dụng (WGS84 / EPSG:4326)
   zones.geojson    10 vùng quản trị (vùng 3 chia 3A/3B theo bản vẽ 17)
@@ -29,6 +31,10 @@ Hoặc bằng CLI: `npx wrangler pages deploy . --project-name=100y`
 Chạy thử tại máy: `python3 -m http.server 8000` rồi mở http://localhost:8000 (cần chạy qua server vì trang tải `geo.json` bằng `fetch`).
 
 ## Nguồn và độ chính xác
+
+- **Ranh phường, xã:** Bản đồ đơn vị hành chính sau sắp xếp (sapnhap.bando.com.vn, NXB Tài nguyên – Môi trường và Bản đồ Việt Nam), bản ngày 11/3/2026, lấy qua dự án mã nguồn mở [vietnamese-provinces-database](https://github.com/ThangLeQuoc/vietnamese-provinces-database) (MIT). Đã đơn giản hóa hình học khoảng 13 m.
+- **Gán vùng quy hoạch:** mỗi phường, xã được xếp vào vùng chiếm phần lớn diện tích của nó trên bản vẽ 17. Tổng diện tích từng vùng khớp số trong QĐ 7308.
+- **Nền bản đồ:** CARTO Dark Matter (© CARTO, © OpenStreetMap contributors), dự phòng OpenFreeMap.
 
 - Quyết định 7308/QĐ-UBND (31/10/2026), Nghị quyết 123/NQ-HĐND (30/10/2026), Kế hoạch 643/KH-UBND (16/11/2026), bộ bản vẽ 01–26 của hồ sơ quy hoạch.
 - Hình học được **số hóa từ ảnh bản vẽ** (bản vẽ 17 và 08) và định vị bằng điểm khống chế: sai số khoảng 0,3 km ở trung tâm, 1–2 km ở vùng ven. **Không phải dữ liệu GIS chính thức.** Khi Sở Quy hoạch – Kiến trúc công bố bộ HoSoGIS, nên thay `geo.json` bằng dữ liệu đó.
