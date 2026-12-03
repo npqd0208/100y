@@ -107,7 +107,7 @@ button,input{font:inherit;color:inherit}
 
 <style>
 .scenes{left:12px;right:12px;bottom:12px;height:126px;background:none;border:0;display:flex;gap:10px;align-items:stretch}
-.tl{width:268px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:5px}
+.tl{width:272px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 .tl .row{display:flex;align-items:center;gap:8px}
 .yr{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .tl .lbl{font-size:11.5px;color:var(--mute);flex:1;line-height:1.2}
@@ -116,10 +116,10 @@ button,input{font:inherit;color:inherit}
 .yrs button{flex:1;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);font-size:11px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
 .yrs button[aria-pressed=true]{background:var(--ink);color:#04121d;border-color:var(--ink)}
 .yrs button.v{border-style:dashed}
-.kb{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:11px;color:var(--mute)}
-.kb div{display:grid;grid-template-columns:1fr auto;align-items:baseline}
-.kb b{color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums}
-.kb i{grid-column:1/-1;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:10.5px;color:var(--mute);line-height:1.2}
+.kb div{display:flex;flex-direction:column;gap:1px}
+.kb b{color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kb i{display:block;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
 .kb i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--acc);transition:width .6s ease}
 .track{flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:2px}
 .card{flex:none;width:204px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 13px;cursor:pointer;display:flex;flex-direction:column;position:relative;transition:border-color .2s,transform .2s}
@@ -658,7 +658,7 @@ function setYear(i){yi=i;const Y=YEARS[i];const el=$('#yr'),a=+el.textContent||Y
   $('#ylbl').textContent=Y.v?'Tầm nhìn – chỉ có định hướng':'Chỉ tiêu quy hoạch';
   document.querySelectorAll('#yrs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   const j=Math.min(i,4),k=(arr)=>Y.v?0:arr[j]/arr[4]*100;
-  $('#kb').innerHTML=[['Dân số',Y.pop==='—'?'—':Y.pop+' tr',k(YNUM.pop)],['GRDP',Y.grdp==='—'?'—':Y.grdp+' tỷ',k(YNUM.grdp)],['GRDP/người',Y.pc==='—'?'—':Y.pc,Y.y===2075?100:k(YNUM.pc)],['VT công cộng',Y.pt,Y.v||YNUM.pt[j]==null?0:YNUM.pt[j]/65*100]]
+  $('#kb').innerHTML=[['Dân số',Y.pop==='—'?'—':Y.pop+' triệu',k(YNUM.pop)],['GRDP (tỷ USD)',Y.grdp,k(YNUM.grdp)],['GRDP/người (USD)',Y.pc,Y.y===2075?100:k(YNUM.pc)],['Vận tải công cộng',Y.pt,Y.v||YNUM.pt[j]==null?0:YNUM.pt[j]/65*100]]
     .map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b><i style="--w:${x[2]}%"></i></div>`).join('');
   if(map&&map.getSource('urb'))map.getSource('urb').setData(FC(URB.map(u=>{const v=Y.y<=2030?u[3]:u[4];const up=Y.y>2030&&u[3]!==u[4];return pt([u[1],u[2]],{n:u[0],t:u[0].replace('Đô thị ',''),i:up?'u2up':v.includes('*')?'u2s':v==='2'?'u2':'u3'})})));
   const t=$('#iKick').textContent;if(t.startsWith('Tổng quan'))overview();else if(t.startsWith('Lộ trình'))roadmap();
