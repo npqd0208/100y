@@ -380,7 +380,7 @@ function hideTip(){tip.style.opacity=0}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ BẢN ĐỒ NỀN ============ */
-const STYLES=['https://tiles.openfreemap.org/styles/dark','https://tiles.openfreemap.org/styles/fiord','https://tiles.openfreemap.org/styles/positron'];
+const STYLES=['https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json','https://tiles.openfreemap.org/styles/dark','https://tiles.openfreemap.org/styles/fiord','https://tiles.openfreemap.org/styles/positron'];
 const LOCAL={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0b141c'}}]};
 async function pickStyle(){for(const u of STYLES){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);if(r.ok){const j=await r.json();return{style:j,remote:true,url:u}}}catch(e){}}return{style:LOCAL,remote:false}}
 const HOME={center:[106.86,10.86],zoom:8.55,pitch:45,bearing:-12};
@@ -395,9 +395,9 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,WIDX=new Map(),hoverW=null,selW=null,scene
   map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,antialias:true,
     maxBounds:[[104.8,7.6],[109.2,12.6]]});
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:REMOTE?'':'Ranh giới: sapnhap.bando.com.vn (qua vietnamese-provinces-database, MIT)'}),'bottom-right');
-  map.on('load',()=>{build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);
+  let built=false;const go=()=>{if(built||!map.isStyleLoaded())return;built=true;build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);
     if(!REMOTE){const n=$('#note');n.textContent='Không tải được nền bản đồ trực tuyến tại đây: đang dùng nền tối giản.';n.style.display='block';setTimeout(()=>n.style.display='none',6000)}
-    intro()});
+    intro()};map.on('load',go);setTimeout(go,9000);setTimeout(go,15000);
 })();
 
 function firstWaterId(){if(!REMOTE)return undefined;const L=map.getStyle().layers;const w=L.find(l=>l['source-layer']==='water'&&l.type==='fill');return w&&w.id}
@@ -405,7 +405,7 @@ function firstSymbolId(){const L=map.getStyle().layers;const s=L.find(l=>l.type=
 function build(){
   const W=firstWaterId(),SYM=firstSymbolId();
   // làm dịu nền
-  if(REMOTE){for(const l of map.getStyle().layers){if(l.type==='symbol'&&/poi|housenumber|transit|aerodrome/.test(l.id))map.setLayoutProperty(l.id,'visibility','none')}}
+  if(REMOTE){for(const l of map.getStyle().layers){if(l.type==='symbol'&&(/poi|housenumber|transit|aerodrome/.test(l.id)||l['source-layer']==='pois'))map.setLayoutProperty(l.id,'visibility','none')}}
   map.addSource('zones',{type:'geojson',data:ZONEF});
   map.addSource('wards',{type:'geojson',data:WARDS});
   map.addSource('city',{type:'geojson',data:CITY});
@@ -423,8 +423,9 @@ function build(){
   map.addLayer({id:'zone-3d',type:'fill-extrusion',source:'zones',layout:{visibility:'none'},paint:{'fill-extrusion-color':zc,'fill-extrusion-opacity':.82,'fill-extrusion-base':0,
     'fill-extrusion-height':['match',['get','zone'],...[1,2,3,4,5,6,7,8,9,10].flatMap(z=>[z,ZONES[z].dens*.9]),0],'fill-extrusion-vertical-gradient':true}},SYM);
   // nhà 3D từ OpenMapTiles
-  if(REMOTE&&map.getSource('openmaptiles'))map.addLayer({id:'bld-3d',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:13.5,
-    paint:{'fill-extrusion-color':'#1d2c3a','fill-extrusion-height':['coalesce',['get','render_height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},SYM);
+  const BL=REMOTE&&map.getStyle().layers.find(l=>/^buildings?$/.test(l['source-layer']||''));
+  if(BL)map.addLayer({id:'bld-3d',type:'fill-extrusion',source:BL.source,'source-layer':BL['source-layer'],minzoom:13.5,
+    paint:{'fill-extrusion-color':'#22313f','fill-extrusion-height':['coalesce',['get','height'],['get','render_height'],10],'fill-extrusion-base':['coalesce',['get','min_height'],['get','render_min_height'],0],'fill-extrusion-opacity':.88}},SYM);
   if(REMOTE&&map.getSource('openmaptiles'))map.addLayer({id:'ward-label',type:'symbol',source:'wards-lbl',layout:{}},undefined);
   // nhãn phường xã (cần glyph của nền)
   if(REMOTE){map.removeLayer('ward-label');
