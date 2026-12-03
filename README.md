@@ -5,11 +5,10 @@ Bản đồ tương tác (canvas, 60 fps) thể hiện 10 vùng quản trị, 5 
 ## Cấu trúc
 
 ```
-public/            Trang web tĩnh (thư mục xuất bản cho Cloudflare Pages)
-  index.html       Toàn bộ giao diện, logic và dữ liệu quy hoạch
-  geo.json         Hình học nền (vùng, ranh thành phố, mặt nước, Côn Đảo)
-  d3.min.js        D3 v7.9.0
-  _headers         Cấu hình cache cho Cloudflare
+index.html         Trang web: toàn bộ giao diện, logic và dữ liệu quy hoạch
+geo.json           Hình học nền (vùng, ranh thành phố, mặt nước, Côn Đảo)
+d3.min.js          D3 v7.9.0
+_headers           Cấu hình cache cho Cloudflare
 data/              Dữ liệu mở để tái sử dụng (WGS84 / EPSG:4326)
   zones.geojson    10 vùng quản trị (vùng 3 chia 3A/3B theo bản vẽ 17)
   city.geojson     Ranh thành phố phần đất liền
@@ -22,12 +21,12 @@ data/              Dữ liệu mở để tái sử dụng (WGS84 / EPSG:4326)
 ## Triển khai lên Cloudflare Pages
 
 1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → chọn repo `100y`.
-2. Framework preset: **None**. Build command: để trống. Build output directory: **`public`**.
+2. Framework preset: **None**. Build command: để trống. Build output directory: để trống hoặc **`/`** (trang nằm ở thư mục gốc).
 3. Deploy. Mỗi lần push lên `main` sẽ tự triển khai lại.
 
-Hoặc bằng CLI: `npx wrangler pages deploy public --project-name=100y`
+Hoặc bằng CLI: `npx wrangler pages deploy . --project-name=100y`
 
-Chạy thử tại máy: `cd public && python3 -m http.server 8000` rồi mở http://localhost:8000 (cần chạy qua server vì trang tải `geo.json` bằng `fetch`).
+Chạy thử tại máy: `python3 -m http.server 8000` rồi mở http://localhost:8000 (cần chạy qua server vì trang tải `geo.json` bằng `fetch`).
 
 ## Nguồn và độ chính xác
 
