@@ -341,7 +341,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   transition:border-color .2s,transform .2s;
 }
 .met:hover{border-color:var(--line-strong)}
-.met b{display:block;font-size:15.5px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.met b{display:block;font-size:15.5px;color:#fff;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .met span{display:block;font-size:11px;color:var(--mute);margin-top:2px}
 
 .fut{
@@ -613,6 +613,8 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 .dots i.on{width:22px;background:var(--acc)}
 
 /* Responsive Breakpoints */
+.ib{white-space:nowrap}
+@media (max-width:1180px){.brand p{display:none}}
 @media (max-width:1200px){
   .info{width:350px}
   .left-dock{width:254px}
@@ -1052,8 +1054,8 @@ async function build(){
   const zc=['match',['get','zone']];for(const z in PAL)zc.push(+z,PAL[z]);zc.push('#888');
   const wz=['match',['get','zone'],11,PAL[3]];for(const z in PAL)wz.push(+z,PAL[z]);wz.push('#888');
   map.addSource('prov',{type:'geojson',data:PROVF});
-  map.addLayer({id:'prov-fill',type:'fill',source:'prov',paint:{'fill-color':'#7dd3fc','fill-opacity':['case',['boolean',['feature-state','hover'],false],.16,['boolean',['feature-state','sel'],false],.2,0]}},W);
-  map.addLayer({id:'prov-line',type:'line',source:'prov',paint:{'line-color':'#8fb3cf','line-width':1.1,'line-dasharray':[3,2],'line-opacity':.45}},W);
+  map.addLayer({id:'prov-fill',type:'fill',source:'prov',paint:{'fill-color':'#7dd3fc','fill-opacity':['case',['boolean',['feature-state','hover'],false],.16,['boolean',['feature-state','sel'],false],.2,0]}},SYM);
+  map.addLayer({id:'prov-line',type:'line',source:'prov',paint:{'line-color':'#8fb3cf','line-width':1.1,'line-dasharray':[3,2],'line-opacity':.45}},SYM);
   map.addLayer({id:'zone-fill',type:'fill',source:'zones',paint:{'fill-color':zc,'fill-opacity':0,'fill-opacity-transition':{duration:700}}},W);
   map.addLayer({id:'ward-fill',type:'fill',source:'wards',paint:{'fill-color':wz,'fill-opacity':0}},W);
   map.addLayer({id:'ward-line',type:'line',source:'wards',paint:{'line-color':'#cfe3f3','line-opacity':['interpolate',['linear'],['zoom'],8,.06,11,.3,14,.55],'line-width':['interpolate',['linear'],['zoom'],8,.3,12,1,15,1.6]}},SYM);
@@ -1223,7 +1225,7 @@ const SC=[
  {n:'168',u:'đơn vị',t:'Phường, xã, đặc khu',s:'113 phường, 54 xã, 1 đặc khu',ic:'edu',v:{wards:1},cam:{center:[106.69,10.79],zoom:11.3,pitch:45,bearing:-15},go:()=>wardsCard()},
  {n:'2125',t:'Lộ trình 100 năm',s:'Dân số, GRDP, chỉ tiêu theo từng mốc',ic:'chip',v:{zones:1,poles:1},cam:HOME,go:()=>roadmap()},
  {n:'5',u:'triệu khách',t:'Đặc khu Côn Đảo',s:'Đảo xanh, di sản, sân bay 4E năm 2050',ic:'plane',v:{zones:1,gates:1},cam:{center:[106.61,8.69],zoom:11,pitch:45,bearing:0},go:()=>openCD(false)},
- {n:'5',u:'tỉnh',t:'Vùng liên kết quanh TP.HCM',s:'Đồng Nai, Tây Ninh, Lâm Đồng, Đồng Tháp, Vĩnh Long',ic:'road',v:{prov:1,gates:1},cam:{center:[106.75,10.95],zoom:7.15,pitch:30,bearing:0},go:()=>regionCard()}];
+ {n:'5',u:'tỉnh',t:'Vùng liên kết quanh TP.HCM',s:'Đồng Nai, Tây Ninh, Lâm Đồng, Đồng Tháp, Vĩnh Long',ic:'road',v:{prov:1,gates:1},cam:{center:[106.9,11.0],zoom:6.75,pitch:25,bearing:0},go:()=>regionCard()}];
 
 function buildCards(){
   const tr=$('#track');
