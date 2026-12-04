@@ -1,5 +1,5 @@
 /gis/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /geo.json
   Cache-Control: public, max-age=86400
   Content-Type: application/json; charset=utf-8

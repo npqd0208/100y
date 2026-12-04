@@ -2,7 +2,7 @@
    - Trang (index.html): lấy mạng trước, mất mạng thì dùng bản đã lưu
    - Dữ liệu, ảnh, bản vẽ, thư viện bản đồ, phông chữ: dùng bản đã lưu, cập nhật ngầm
    - Ô bản đồ nền (CARTO): lưu theo đường dẫn, bỏ qua tên máy chủ con a/b/c/d */
-const V = 'v3';
+const V = 'v4';
 const SHELL = 'shell-' + V, RT = 'rt-' + V, TILES = 'tiles-v1';
 const CORE = ['./', 'index.html', 'gis/wards.geojson', 'gis/zones.geojson', 'gis/city.geojson', 'gis/provinces.geojson',
   'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js'];
@@ -39,6 +39,11 @@ self.addEventListener('fetch', e => {
   if (isPage) {
     e.respondWith(fetch(r).then(res => { const cl = res.clone(); caches.open(SHELL).then(c => c.put('index.html', cl)); return res; })
       .catch(() => caches.match('index.html')));
+    return;
+  }
+  if (url.origin === location.origin && url.pathname.includes('/gis/')) {
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const cl = res.clone(); caches.open(RT).then(c => c.put(r, cl)); } return res; })
+      .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || new Response('', { status: 504 }))));
     return;
   }
   if (url.origin === location.origin || CDN.test(url.hostname)) {
