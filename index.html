@@ -1019,6 +1019,7 @@ body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctr
 .story .st-hd{padding-top:calc(18px + env(safe-area-inset-top))}
 .story{padding-bottom:env(safe-area-inset-bottom)}
 @media (max-width:760px){
+  body:has(.left-dock.mobile-open) .mapdock,body:has(.left-dock.mobile-open) .info,body:has(.left-dock.mobile-open) .info-reopen{opacity:0;pointer-events:none}
   .mob-only{display:inline-flex!important}
   .bar{flex-wrap:nowrap!important;gap:6px!important}
   .bar #storyBtn,.bar #mmBtn,.bar #dwgBtn,.bar #camReset,.bar #viewSeg,.bar .sp{display:none!important}
@@ -1763,7 +1764,7 @@ async function build(){
   const PTS=FC([...MK.map(d=>pt(d.ll,{id:d.id,k:TYPES[d.t],i:ICONOF(d),t:LBL[d.id]||d.n,r:d.t==='pole'?0:d.t==='gate'?1:d.t==='sat'?2:3,rot:d.t==='road'?-Math.atan2(d.ll[1]-10.78,d.ll[0]-106.70)*180/Math.PI:0})),
     ...MSTA.map((s,i)=>pt([s[1],s[2]],{id:'ms'+i,k:'mst',i:'metro',t:s[0],r:2}))]);map.addSource('pts',{type:'geojson',data:PTS});
   map.addLayer({id:'pole-pulse',type:'circle',source:'pts',filter:['==',['get','k'],'poles'],layout:{visibility:'none'},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#38bdf8','circle-stroke-width':2,'circle-stroke-opacity':.6}});
-  map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['get','rot'],'icon-allow-overlap':true,'symbol-sort-key':['get','r']}});
+  map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['get','rot'],'icon-allow-overlap':true,'symbol-sort-key':['get','r']},paint:{'icon-opacity':['interpolate',['linear'],['zoom'],10.6,['case',['==',['get','k'],'mst'],0,1],11.4,1]}});
   PTS.features.forEach(f=>{const p=f.properties;p.l='P_'+p.id;addText(p.l,[{t:p.t,s:p.k==='poles'?13.5:12,w:p.k==='poles'?700:600,c:{poles:'#ffffff',sats:'#cffafe',proj:'#fed7aa',mst:'#fecdd3'}[p.k]||'#e2ecf5'}])});map.getSource('pts').setData(PTS);
   map.addLayer({id:'pts-lbl',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','l'],'icon-anchor':'left','icon-offset':['match',['get','k'],'poles',['literal',[20,0]],['literal',[16,0]]],'icon-padding':2,'symbol-sort-key':['get','r']}});
 
@@ -1977,7 +1978,8 @@ function interact(){
     showTip(e.originalEvent.clientX,e.originalEvent.clientY,`${f.properties.name} · ${SN[f.properties.zone===11?3:f.properties.zone]}`)});
   map.on('mouseleave','ward-fill',()=>{map.getCanvas().style.cursor='';if(hoverW!=null)map.setFeatureState({source:'wards',id:hoverW},{hover:false});hoverW=null;hideTip()});
   map.on('click',e=>{const PG=c=>ping(e.lngLat,c);
-    const p=map.queryRenderedFeatures(e.point,{layers:['pts']})[0];
+    let p=map.queryRenderedFeatures(e.point,{layers:['pts']})[0];
+    if(p&&p.properties.k==='mst'&&map.getZoom()<10.8)p=null;
     if(p){PG();const id=p.properties.id;if(id.startsWith('ms'))return openStation(+id.slice(2));const d=MK.find(m=>m.id===id);if(d)return openMark(d)}
     const u=map.getLayer('urb')&&map.queryRenderedFeatures(e.point,{layers:['urb']})[0];if(u){PG('#ef4444');return openUrb(u.properties.n)}
     const l=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['links','metro'].filter(x=>map.getLayoutProperty(x,'visibility')==='visible')})[0];
