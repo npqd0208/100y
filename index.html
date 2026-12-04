@@ -74,7 +74,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   display:flex;align-items:center;gap:10px;
   background:none;border:0;box-shadow:none;backdrop-filter:none;
   pointer-events:none;
-  animation:slideDown .6s var(--ease) both;
+  animation:slideDown .6s var(--ease) backwards;
 }
 .bar>*{pointer-events:auto}
 @keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -194,7 +194,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   display:flex;flex-direction:column;overflow:hidden;
   z-index:4;
   transition:transform .35s var(--ease),opacity .3s;
-  animation:slideRight .65s var(--ease) .06s both;
+  animation:slideRight .65s var(--ease) .06s backwards;
 }
 @keyframes slideRight{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .left-dock.collapsed{transform:translateX(calc(-100% - 20px));opacity:0;pointer-events:none}
@@ -280,7 +280,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   right:14px;top:74px;bottom:176px;width:396px;
   display:flex;flex-direction:column;overflow:hidden;
   transition:transform .35s var(--ease),opacity .3s;
-  animation:slideLeft .65s var(--ease) .1s both;
+  animation:slideLeft .65s var(--ease) .1s backwards;
 }
 @keyframes slideLeft{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .info.closed{transform:translateX(calc(100% + 20px));opacity:0;pointer-events:none}
@@ -413,7 +413,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   left:14px;right:14px;bottom:14px;height:150px;
   background:none;border:0;box-shadow:none;backdrop-filter:none;
   display:flex;gap:10px;align-items:stretch;
-  animation:slideUp .65s var(--ease) .14s both;
+  animation:slideUp .65s var(--ease) .14s backwards;
 }
 @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
@@ -559,7 +559,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   .ib{height:40px;padding:0 11px}.ib.icon-only{width:40px}
   .left-dock.mobile-open{left:10px;right:10px;width:auto;top:106px;bottom:auto;max-height:52vh}
   .info{
-    left:10px;right:10px;width:auto;top:auto;bottom:164px;
+    left:10px;right:10px;width:auto;top:auto;bottom:212px;
     max-height:46vh;border-radius:18px;
   }
   .info .hd{padding-top:18px;cursor:pointer}
@@ -568,7 +568,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
     width:36px;height:4px;border-radius:99px;background:rgba(148,197,238,.3);
   }
   .info.min .bd{display:none}.info.min .hd{border-bottom:0}
-  .info-reopen{top:auto;bottom:164px;right:10px}
+  .info-reopen{top:auto;bottom:212px;right:10px}
   .scenes{left:10px;right:10px;bottom:10px;height:auto;flex-direction:column;gap:7px}
   .tl{width:auto;padding:7px 10px}.tl .row .lbl{display:none}.kb{display:none}.yr{font-size:19px}
   .card{width:172px;padding:9px 11px}.card .n{font-size:20px}.card .s{display:none}.navb{display:none}
@@ -1124,7 +1124,7 @@ function setScene(i,noFly){
   setDockTab('legend');
 }
 
-const pad=()=>narrow()?{top:114,bottom:280,left:16,right:16}:{top:82,bottom:184,left:(innerWidth>980 && !$('#leftDock').classList.contains('collapsed'))?312:24,right:!info.classList.contains('closed')?(innerWidth>1200?420:374):24};
+const pad=()=>narrow()?{top:114,bottom:300,left:16,right:16}:{top:82,bottom:184,left:(innerWidth>980 && !$('#leftDock').classList.contains('collapsed'))?312:24,right:!info.classList.contains('closed')?(innerWidth>1200?420:374):24};
 function fly(c){map.flyTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:2000,curve:1.35,essential:true})}
 function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,bearing:0,padding:pad()});setScene(0)}
 
