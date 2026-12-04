@@ -2631,9 +2631,10 @@ $('#play').onclick=()=>{
 };
 
 /* ============ NỀN BẢN ĐỒ · NHÀ 3D · VỊ TRÍ CỦA TÔI · SO SÁNH HÔM NAY ↔ 2050 ============ */
-const BMS={real:{tiles:['a','b','c','d'].map(x=>`https://${x}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png`),attr:'© OpenStreetMap · © CARTO',max:19},
-  sat:{tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],attr:'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics',max:19},
-  satl:{tiles:['a','b','c','d'].map(x=>`https://${x}.basemaps.cartocdn.com/rastertiles/dark_only_labels/{z}/{x}/{y}@2x.png`),attr:'© CARTO',max:19}};
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+const BMS={real:{tiles:[ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}'],attr:'Bản đồ: Esri, HERE, Garmin, © OpenStreetMap',max:18},
+  sat:{tiles:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}'],attr:'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics',max:19},
+  satl:{tiles:[ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],attr:'Tên địa danh: Esri, HERE, Garmin, © OpenStreetMap',max:18}};
 let BM='plan',BASE_IDS=[],BLD=true,BMREADY=false;
 function bmBefore(){const L=map.getStyle().layers;const f=L.find(l=>!BASE_IDS.includes(l.id)&&!l.id.startsWith('bm-'));return f&&f.id}
 function bmEnsure(k){const id='bm-'+k;if(map.getSource(id))return id;const b=BMS[k];
