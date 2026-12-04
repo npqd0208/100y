@@ -1766,7 +1766,7 @@ async function build(){
   map.addLayer({id:'pole-pulse',type:'circle',source:'pts',filter:['==',['get','k'],'poles'],layout:{visibility:'none'},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#38bdf8','circle-stroke-width':2,'circle-stroke-opacity':.6}});
   map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['get','rot'],'icon-allow-overlap':true,'symbol-sort-key':['get','r']},paint:{'icon-opacity':['interpolate',['linear'],['zoom'],10.6,['case',['==',['get','k'],'mst'],0,1],11.4,1]}});
   PTS.features.forEach(f=>{const p=f.properties;p.l='P_'+p.id;addText(p.l,[{t:p.t,s:p.k==='poles'?13.5:12,w:p.k==='poles'?700:600,c:{poles:'#ffffff',sats:'#cffafe',proj:'#fed7aa',mst:'#fecdd3'}[p.k]||'#e2ecf5'}])});map.getSource('pts').setData(PTS);
-  map.addLayer({id:'pts-lbl',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','l'],'icon-anchor':'left','icon-offset':['match',['get','k'],'poles',['literal',[20,0]],['literal',[16,0]]],'icon-padding':2,'symbol-sort-key':['get','r']}});
+  map.addLayer({id:'pts-lbl',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','l'],'icon-anchor':'left','icon-offset':['match',['get','k'],'poles',['literal',[20,0]],['literal',[16,0]]],'icon-padding':2,'symbol-sort-key':['get','r']},paint:{'icon-opacity':['interpolate',['linear'],['zoom'],10.6,['case',['==',['get','k'],'mst'],0,1],11.4,1]}});
 
   map.addSource('ins',{type:'geojson',data:FC([])});
   map.addLayer({id:'ins-line',type:'line',source:'ins',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':['get','c'],'line-width':1.8,'line-dasharray':[2,1.6],'line-opacity':.95}});
@@ -2102,7 +2102,8 @@ function callout(ll,title,sub,col,lift){if(FMK){FMK.remove();FMK=null}
   const el=document.createElement('div');el.className='callout';el.style.setProperty('--cc',col);
   el.innerHTML=`<div class="ci"><div class="cb"><i></i><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></div><div class="stem"></div></div>`;
   FMK=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-(lift||0)]}).setLngLat(ll).addTo(map)}
-function dimPts(id){if(!map.getLayer('pts'))return;map.setPaintProperty('pts','icon-opacity',id?['case',['==',['get','id'],id],0,.4]:1);map.setPaintProperty('pts-lbl','icon-opacity',id?['case',['==',['get','id'],id],0,.4]:1)}
+function ptsOp(id){const far=id?['case',['==',['get','id'],id],0,['==',['get','k'],'mst'],0,.4]:['case',['==',['get','k'],'mst'],0,1],near=id?['case',['==',['get','id'],id],0,.4]:1;return ['interpolate',['linear'],['zoom'],10.6,far,11.4,near]}
+function dimPts(id){if(!map.getLayer('pts'))return;map.setPaintProperty('pts','icon-opacity',ptsOp(id));map.setPaintProperty('pts-lbl','icon-opacity',ptsOp(id))}
 function unfocus(){FOC=null;clearInfraSel();if(FMK){FMK.remove();FMK=null}if(FPT){FPT.remove();FPT=null}if(!map||!map.getSource('pop'))return;
   if(unfocus._d)dimPts(null);unfocus._d=0;
   if(unfocus._p){map.getSource('pop').setData(FC([]));map.setPaintProperty('pop-ext','fill-extrusion-height',0);['pop-glow','pop-line'].forEach(l=>map.setPaintProperty(l,'line-opacity',0));map.setPaintProperty('pop-fill','fill-opacity',0)}unfocus._p=0}
@@ -2799,6 +2800,8 @@ $('#brandHome').onclick=()=>{stopPlay();setYear(0);setScene(0)};
 $('#infoHd').onclick=e=>{if(narrow()&&!e.target.closest('#infoX,#infoBack'))info.classList.toggle('min')};
 $('#infoX').onclick=e=>{e.stopPropagation();hideInfoPanel()};
 $('#infoBack').onclick=e=>{e.stopPropagation();cardBack()};
+(()=>{const h=$('#infoHd');let y0=null;h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+  h.addEventListener('touchend',e=>{if(y0==null||!narrow())return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>60){if(info.classList.contains('min'))hideInfoPanel();else info.classList.add('min')}else if(dy<-60)info.classList.remove('min')},{passive:true})})();
 
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function IDX(){return[
