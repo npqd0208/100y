@@ -695,6 +695,14 @@ button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-col
   .left-dock.mobile-open{top:62px;bottom:112px;max-height:none;width:min(300px,42vw);right:auto}
   .maplibregl-ctrl-bottom-right{display:none}
 }
+@media (max-width:760px){
+  .scenes{transition:transform .35s var(--ease),opacity .25s}
+  .info{transition:bottom .35s var(--ease),max-height .35s var(--ease),transform .35s var(--ease),opacity .3s}
+  body.sheet .scenes{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+  body.sheet .info{bottom:calc(10px + env(safe-area-inset-bottom));max-height:50vh}
+  body.sheet .info-reopen{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .info.min .hd::after{content:"Chạm để xem chi tiết";display:block;font-size:11px;color:var(--mute);margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -1328,7 +1336,7 @@ function setScene(i,noFly){
   setDockTab('legend');
 }
 
-const padNarrow=()=>{const bar=document.querySelector('.bar').getBoundingClientRect().bottom,sc=$('#scenes').getBoundingClientRect().top,i=$('#info'),it=i.classList.contains('closed')?sc:i.getBoundingClientRect().top;let top=bar+64,bot=innerHeight-Math.min(sc,it)+18;if(innerHeight-top-bot<90)top=Math.max(bar+8,innerHeight-bot-90);return{top,bottom:Math.max(60,bot),left:16,right:16}};
+const padNarrow=()=>{const bar=document.querySelector('.bar').getBoundingClientRect().bottom,sc=$('#scenes').getBoundingClientRect().top,i=$('#info'),it=i.classList.contains('closed')?sc:i.getBoundingClientRect().top;let top=bar+72,bot=innerHeight-Math.min(sc,it)+18;if(innerHeight-top-bot<90)top=Math.max(bar+8,innerHeight-bot-90);return{top,bottom:Math.max(60,bot),left:16,right:16}};
 const pad=()=>narrow()?padNarrow():{top:82,bottom:198,left:(innerWidth>980 && !$('#leftDock').classList.contains('collapsed'))?312:24,right:!info.classList.contains('closed')?(innerWidth>1200?420:374):24};
 function fly(c){map.flyTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:2000,curve:1.35,essential:true})}
 function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,bearing:0,padding:pad()});setScene(0);
@@ -1365,6 +1373,8 @@ const info=$('#info');
 function showInfoPanel(){info.classList.remove('closed');$('#infoReopen').classList.remove('show')}
 function hideInfoPanel(){info.classList.add('closed');$('#infoReopen').classList.add('show')}
 $('#infoReopen').onclick=showInfoPanel;
+const syncSheet=()=>document.body.classList.toggle('sheet',narrow()&&!info.classList.contains('min')&&!info.classList.contains('closed'));
+new MutationObserver(syncSheet).observe(info,{attributes:true,attributeFilter:['class']});addEventListener('resize',syncSheet);
 
 function hero(key){const m=IMG[key];if(!m)return'';return `<figure class="hero"><img src="img/${m[0]}.jpg" alt="${esc(m[1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>${esc(m[1])}</b> · ${esc(m[2])}</figcaption></figure>`}
 function card(k,t,h,img){
