@@ -1442,7 +1442,7 @@ function openWard(id,fit=true){const f=WIDX.get(id);if(!f)return;clearWard();sel
   const p=f.properties,z=p.zone===11?3:p.zone,Z=ZONES[z];
   focusPoly([f],[p.lx,p.ly],p.name,SN[z]+' · '+fmt(p.area,1)+' km²',PAL[z],p.area>150?2600:p.area>40?1600:900);map.setFeatureState({source:'wards',id},{sel:true});
   card(`${p.type} · Vùng ${z}: ${SN[z]}${p.zone===11?' (3B)':''}`,p.name,`<div class="g2"><div class="met"><b>${fmt(p.area)} km²</b><span>Diện tích (đo trên ranh)</span></div><div class="met"><b><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[z]};margin-right:6px"></i>${esc(SN[z])}</b><span>${esc(ZROLE[z])}</span></div></div>
-    <div class="prev"><b>Hình thành từ:</b> ${esc(p.prev||'—')}</div><p style="margin-top:10px"><b>Định hướng của vùng:</b> ${esc(Z.k)}</p>${wardInsight(f)}
+    <div class="prev"><b>Hình thành từ ${(p.prev||'').split(/,\s*/).filter(Boolean).length||''} đơn vị cũ:</b><ul class="pts" style="margin:4px 0 0">${(p.prev||'—').split(/,\s*/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p style="margin-top:10px"><b>Định hướng của vùng:</b> ${esc(Z.k)}</p>${wardInsight(f)}
     <div class="src">Ranh giới: bản đồ hành chính sau sắp xếp (sapnhap.bando.com.vn, 11/3/2026). Mã ĐVHC ${esc(p.code)}. Vùng gán theo phần diện tích lớn nhất trên bản vẽ 17.</div>`);
   try{history.replaceState(null,'','#w='+p.code)}catch(e){}
   if(fit)fitTo(bbox(f.geometry),{padding:pad(),maxZoom:13.5,duration:1100})}
@@ -1534,7 +1534,7 @@ function openProv(id,fit=true){const v=PROV[id];if(!v)return;clearWard();const f
   if(f){selP=f.id;map.setFeatureState({source:'prov',id:f.id},{sel:true});focusPoly([f],PLAB[id],'Tỉnh '+v.n,fmt(v.p/1e6,2)+' triệu dân · '+fmt(Math.round(v.a),0)+' km²','#38bdf8',14000)}
   const dens=v.p/v.a,hd=HCM.p/HCM.a,gm=v.gate&&MK.find(m=>m.id===v.gate);
   card(v.bd?'Tỉnh giáp TP.HCM · sau sắp xếp 2025':'Tỉnh trong vùng liên kết','Tỉnh '+v.n,locator(id)+`<div class="g2"><div class="met"><b>${fmt(v.a,2)} km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>${fmt(v.p/1e6,2)} triệu</b><span>Dân số</span></div><div class="met"><b>${fmtD(dens)}/km²</b><span>Mật độ · TP.HCM ${fmtD(hd)}/km²</span></div><div class="met"><b>${esc(v.gr)}</b><span>Tăng GRDP · ${esc(v.grn)}</span></div></div>
-   <div class="prev"><b>Hợp nhất từ:</b> ${esc(v.m)}</div>
+   <div class="prev"><b>Hợp nhất từ:</b><ul class="pts" style="margin:4px 0 0">${v.m.split(' + ').map(x=>`<li>Tỉnh ${esc(x)} (cũ)</li>`).join('')}</ul></div>
    ${v.g!=='—'?`<p><b>Quy mô GRDP 2025:</b> ${esc(v.g)}${v.gu?' ('+esc(v.gu)+')':''}${v.pc?'; bình quân '+esc(v.pc):''}.</p>`:''}
    <div class="cmpb">So với TP.HCM: <b style="color:#fff">${Math.round(v.p/HCM.p*100)}%</b> dân số, <b style="color:#fff">${Math.round(v.a/HCM.a*100)}%</b> diện tích<div class="bar2"><i style="width:${Math.min(100,v.p/HCM.p*100)}%"></i></div></div>
    <div class="fut"><h4>Gắn với quy hoạch TP.HCM</h4><ul style="margin:4px 0 0">${v.rel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
