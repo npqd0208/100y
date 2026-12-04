@@ -939,22 +939,12 @@ body.offline .offline-pill{display:block}
 .th-sat{background:radial-gradient(circle at 70% 30%,#c9b78f 0 4px,transparent 6px),linear-gradient(140deg,#29452d,#3b5a37 40%,#2c4f63 70%,#1e3a4f)}
 .mapdock .me.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctrl-attrib{color:#cbd5e1}
-body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5)}
 @media (max-width:1560px){.mapdock .dt span{display:none}.mapdock .dt{padding:0 10px}}
 @media (min-width:761px){.mapdock .dt.me span{display:inline}.mapdock .dt.me{padding:0 12px 0 10px;color:#bfdbfe}}
 @media (max-width:760px){
   .mapdock{left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(164px + env(safe-area-inset-top));bottom:auto;transform:none;flex-direction:column;padding:4px;border-radius:14px;animation:none}
   .mapdock .bm{flex-direction:column}.mapdock button span{display:none}.mapdock button{padding:0 6px;height:40px;justify-content:center}.mapdock .dsep{width:24px;height:1px;margin:2px 0}
   body.sheet .mapdock{opacity:0;pointer-events:none}}
-/* ===== So sánh hôm nay ↔ 2050 ===== */
-#cmpWrap{position:fixed;inset:0;z-index:2;pointer-events:none}
-#cmpMap{position:absolute;inset:0}
-.cmp-line{position:absolute;top:0;bottom:0;width:0;border-left:2px solid #facc15;box-shadow:0 0 18px rgba(250,204,21,.65);pointer-events:none}
-#cmpHandle{position:absolute;top:50%;left:-23px;width:44px;height:44px;border-radius:50%;border:2px solid #facc15;background:#0b1622;color:#facc15;display:grid;place-items:center;cursor:ew-resize;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:hnd 2.4s ease-in-out infinite}
-@keyframes hnd{50%{box-shadow:0 0 0 10px rgba(250,204,21,.12),0 6px 20px rgba(0,0,0,.5)}}
-.cmp-t{position:absolute;top:84px;padding:6px 12px;border-radius:99px;font-weight:700;font-size:12px;background:rgba(6,12,20,.85);border:1px solid rgba(250,204,21,.4);color:#fde68a}
-.cmp-t.l{left:calc(50% - 300px)}.cmp-t.r{right:calc(50% - 300px)}
-@media (max-width:760px){.cmp-t{top:auto;bottom:calc(240px + env(safe-area-inset-bottom))}.cmp-t.l{left:12px}.cmp-t.r{right:12px}}
 /* ===== Hiệu ứng chạm ===== */
 .ping{position:relative;width:0;height:0;pointer-events:none}
 .ping i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2.5px solid var(--cc);opacity:0;animation:pingR 1.3s var(--ease) forwards}
@@ -1007,14 +997,57 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
 .mm.allmode .mm-panel,.mm.allmode #mmOpenAll,.mm.allmode #mmCollapse,.mm.allmode #mmFitB,.mm.allmode #mmPlay{display:none}
 @media (max-width:1100px){.ma-grid{grid-template-columns:1fr 1fr}.ma-hero{grid-column:1/-1;grid-row:1}.ma-svg{display:none}}
 @media (max-width:640px){.mm-all{padding:10px 12px 20px}.ma-grid{grid-template-columns:1fr}.ma-k{grid-template-columns:1fr 1fr}.ma-hero h3{font-size:20px}}
+
+/* ===== Nút quay lại trong thẻ ===== */
+.info .bk{position:absolute;left:10px;top:10px;height:34px;padding:0 11px 0 7px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.1);color:#bae6fd;border-radius:10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;cursor:pointer;z-index:2;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:bkIn .35s var(--ease)}
+.info .bk[hidden]{display:none}.info .bk:hover{background:rgba(56,189,248,.2);color:#fff}
+@keyframes bkIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.info.hasback .hd{padding-top:52px}
+/* ===== Bản quyền ===== */
+.copyr{position:fixed;z-index:6;left:calc(14px + env(safe-area-inset-left));bottom:calc(181px + env(safe-area-inset-bottom));font-size:10.5px;font-weight:600;color:rgba(203,213,225,.75);background:rgba(6,13,21,.6);padding:2px 8px;border-radius:6px;pointer-events:none;display:none}
+.maplibregl-ctrl-attrib b{color:#e2e8f0;font-weight:700}
+.mob-only{display:none!important}
+.mobmenu{position:absolute;z-index:30;right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));width:min(280px,calc(100vw - 20px));border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;animation:slideDown .25s var(--ease)}
+.mobmenu[hidden]{display:none}
+.mobmenu button{display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border:0;background:none;color:#e2ecf5;font-size:15px;border-radius:12px;text-align:left;cursor:pointer}
+.mobmenu button:active{background:rgba(56,189,248,.14)}
+.mobmenu b{width:24px;text-align:center;font-size:17px}.mobmenu span{flex:1}
+.mobmenu i{width:38px;height:22px;border-radius:99px;background:#1e293b;position:relative;transition:background .2s}
+.mobmenu i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#94a3b8;transition:transform .2s,background .2s}
+.mobmenu button[aria-pressed="true"] i{background:#0ea5e9}.mobmenu button[aria-pressed="true"] i::after{transform:translateX(16px);background:#fff}
+.sc-tog{display:none}
+.story .st-hd{padding-top:calc(18px + env(safe-area-inset-top))}
+.story{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:760px){
+  .mob-only{display:inline-flex!important}
+  .bar{flex-wrap:nowrap!important;gap:6px!important}
+  .bar #storyBtn,.bar #mmBtn,.bar #dwgBtn,.bar #camReset,.bar #viewSeg,.bar .sp{display:none!important}
+  .brand{padding:5px!important;flex:none}.brand>div:last-child{display:none}
+  .srch{order:0!important;flex:1 1 auto!important;width:auto!important;min-width:0}
+  .srch input{height:40px!important;font-size:16px}
+  #layBtn span{display:none}#layBtn{width:40px;padding:0;justify-content:center}
+  .left-dock.mobile-open{top:calc(60px + env(safe-area-inset-top))!important;max-height:calc(100vh - 140px - env(safe-area-inset-top))!important}
+  .mapdock{top:calc(62px + env(safe-area-inset-top))!important}
+  .story .st-hd{padding-top:calc(12px + env(safe-area-inset-top))}
+  .copyr{display:block;left:50%;transform:translateX(-50%);bottom:calc(1px + env(safe-area-inset-bottom));font-size:9.5px;background:none;white-space:nowrap}
+  .scenes{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .sc-tog{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0e1c2b;color:#cfe0ee;margin-left:auto;transition:transform .3s}
+  .tl .row{display:flex;align-items:center;gap:8px}
+  body.scmin .scenes .track-wrap,body.scmin .scenes .yrs{display:none!important}
+  body.scmin .sc-tog{transform:rotate(180deg)}
+  body.scmin .scenes{padding:4px}
+  body.scmin .tl{padding:5px 8px}
+  .info{bottom:calc(var(--scH,216px) + 26px + env(safe-area-inset-bottom))!important}
+  body.sheet .info{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+  .info-reopen{bottom:calc(var(--scH,216px) + 26px + env(safe-area-inset-bottom))!important}
+  .info .bk{top:12px}
+  .info.hasback .hd{padding-top:54px}
+}
 </style>
 </head>
 <body>
 
 <div id="map" aria-label="Bản đồ quy hoạch tổng thể TP.HCM"></div>
-<div id="cmpWrap" hidden><div id="cmpMap"></div><div class="cmp-line" id="cmpLine"><button id="cmpHandle" aria-label="Kéo để so sánh">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
-  <span class="cmp-t l">Quy hoạch 2050</span><span class="cmp-t r">Hôm nay · ảnh vệ tinh</span></div>
 <div class="mapdock glass" id="mapDock" role="toolbar" aria-label="Kiểu bản đồ">
   <div class="bm" role="group" aria-label="Nền bản đồ">
     <button data-bm="plan" aria-pressed="true" title="Nền tối để đọc quy hoạch"><i class="th th-plan"></i><span>Quy hoạch</span></button>
@@ -1023,7 +1056,6 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
   </div>
   <span class="dsep"></span>
   <button class="dt" id="bldBtn" aria-pressed="true" title="Nhà cao tầng dựng khối 3D (phóng to để thấy)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l6 3v14M16 21v-9l3 1.5V21"/></svg><span>Nhà 3D</span></button>
-  <button class="dt" id="cmpBtn" aria-pressed="false" title="Kéo thanh giữa: một bên quy hoạch 2050, một bên ảnh vệ tinh hôm nay"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg><span>Hôm nay ↔ 2050</span></button>
   <button class="dt me" id="meBtn" aria-pressed="false" title="Xem bạn đang ở đâu trong quy hoạch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Tôi ở đây</span></button>
 </div>
 
@@ -1077,6 +1109,7 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
   </button>
 
+  <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="ib glass" id="layBtn" aria-expanded="false">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
     <span>Lớp</span>
@@ -1119,6 +1152,7 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
 
 <section class="pnl info glass" id="info" aria-live="polite">
   <button class="x" id="infoX" aria-label="Đóng">×</button>
+  <button class="bk" id="infoBack" aria-label="Quay lại" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button>
   <div class="hd" id="infoHd">
     <div class="kick" id="iKick">Đang tải</div>
     <h3 id="iTitle">Đang dựng bản đồ…</h3>
@@ -1137,6 +1171,7 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
         <svg id="playI" width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></svg>
       </button>
     </div>
+    <button class="sc-tog" id="scTog" aria-label="Thu gọn, mở rộng thanh dưới"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="yrs" id="yrs" role="group" aria-label="Mốc thời gian"></div>
     <div class="kb" id="kb"></div>
   </div>
@@ -1148,7 +1183,16 @@ body.cmp-on .mapdock #cmpBtn{background:rgba(250,204,21,.16);border-color:rgba(2
   <button class="navb glass" id="nextS" aria-label="Thẻ sau">›</button>
 </section>
 
+<div class="mobmenu glass" id="mobMenu" hidden>
+  <button data-mm="storyBtn"><b>📖</b><span>Hiểu nhanh 3 phút</span></button>
+  <button data-mm="mmBtn"><b>🧠</b><span>Sơ đồ tư duy</span></button>
+  <button data-mm="dwgBtn"><b>🗺️</b><span>25 bản vẽ gốc</span></button>
+  <button data-mm="camReset"><b>🏠</b><span>Về toàn cảnh</span></button>
+  <button data-mm="v3d" id="mm3d"><b>🧊</b><span>Chế độ 3D</span><i></i></button>
+  <button data-mm="trustBtn"><b>ℹ️</b><span>Nguồn & độ tin cậy</span></button>
+</div>
 <div class="tip" id="tip"></div>
+<div class="copyr" id="copyr">© Phòng Đầu tư · Công ty CP Đầu tư Betrimex</div>
 <div class="offline-pill">Đang ngoại tuyến · dùng dữ liệu đã lưu</div>
 
 <!-- SƠ ĐỒ TƯ DUY -->
@@ -1455,7 +1499,7 @@ async function addInfra(){
   L('rl-lrt','rl',['==',['get','k'],'lrt'],{'line-color':['get','c'],'line-width':Z(.8,1.3,2.2),'line-opacity':.8},null,{minzoom:10.3});
   L('rl-mrt-case','rl',['==',['get','k'],'mrt'],{'line-color':'#05101a','line-width':Z(2.4,3.8,6)});
   L('rl-mrt','rl',['==',['get','k'],'mrt'],{'line-color':['get','c'],'line-width':Z(1.3,2.3,3.8)});
-  map.addLayer({id:'rl-sta',type:'circle',source:'rls',minzoom:11.5,layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],11.5,1.8,14,4.2],'circle-color':'#ffffff','circle-stroke-color':'#05101a','circle-stroke-width':1.1}},'pole-pulse');
+  map.addLayer({id:'rl-sta',type:'circle',source:'rls',minzoom:11.5,layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],11.5,2.8,14,5.5],'circle-color':'#ffffff','circle-stroke-color':'#05101a','circle-stroke-width':1.4}},'pole-pulse');
   nodeIcon('ND_N','N');nodeIcon('ND_B','B');bridgeIcon('ND_X');
   map.addLayer({id:'cr',type:'symbol',source:'cr',minzoom:8.5,layout:{visibility:'none','icon-image':'ND_X','icon-size':['interpolate',['linear'],['zoom'],8.5,.7,13,1.1],'icon-allow-overlap':true}},'pole-pulse');
   map.addLayer({id:'nd-n',type:'symbol',source:'nd',filter:['==',['get','k'],'N'],minzoom:9.8,layout:{visibility:'none','icon-image':'ND_N','icon-size':['interpolate',['linear'],['zoom'],9.8,.7,13,1.05],'icon-allow-overlap':true}},'pole-pulse');
@@ -1539,13 +1583,13 @@ function openInfraLine(f){const p=f.properties;clearWard();if(typeof unfocus==='
   bindAll()}
 function infraLegend(){let h='<p class="ex">Bấm một tuyến để làm nổi cả tuyến.</p>';
   if(VIS.road)h+=`<h2>Vành đai & cao tốc</h2><div class="lgg">`+[['VD2','Vành đai 2'],['CT40','Vành đai 3'],['CT41','Vành đai 4'],['VD5','Vành đai 5 (nghiên cứu)']].map(([id,n])=>`<button class="lg" data-rd="${id}"><span class="ln" style="border-color:${roadCol(id)};border-top-width:4px"></span><span>${n}</span></button>`).join('')+
-    `<div class="lg"><span class="ln" style="border-color:#94a3b8;opacity:.6"></span><span>Vành đai 2,5 · 3,5 · 4,5 (nghiên cứu)</span></div>`+
+    `<button class="lg" data-rds="VD2.5,VD3.5,VD4.5"><span class="ln" style="border-color:#94a3b8;opacity:.6"></span><span>Vành đai 2,5 · 3,5 · 4,5 (nghiên cứu)</span><em>xem</em></button>`+
     ['CT01','CT29','CT30','CT31','CT33','CT28','CT02'].map(id=>`<button class="lg" data-rd="${id}"><span class="ln" style="border-color:${RAD_C}"></span><span>${RDN[id][0]} · ${esc(RDN[id][1].replace('Cao tốc ',''))}</span></button>`).join('')+
-    `<div class="lg"><span class="ln" style="border-color:#fb923c;border-top-width:4px"></span><span>Đang có / cải tạo</span></div><div class="lg"><span class="rdp"><b></b></span><span>Xây mới</span></div></div>`;
+    `<button class="lg" data-rdk="ct0"><span class="ln" style="border-color:#fb923c;border-top-width:4px"></span><span>Đang có / cải tạo</span><em>xem</em></button><button class="lg" data-rdk="ct1"><span class="rdp"><b></b></span><span>Xây mới</span><em>xem</em></button></div>`;
   if(VIS.ql)h+=`<h2>Quốc lộ</h2><div class="lgg">`+['1','13','22','50','51','55','56','56B','13B'].map(q=>`<button class="lg" data-ql="${q}"><span class="ln" style="border-color:#fca5a5"></span><span>Quốc lộ ${q}</span></button>`).join('')+`</div>`;
   if(VIS.metro){const mrt=Object.keys(MRTC).sort((a,b)=>parseInt(a)-parseInt(b));
     h+=`<h2>Metro</h2>`+METRO.slice(0,1).map(m=>`<button class="lg" data-m="${m.id}"><span class="ln" style="border-color:${m.c};border-top-width:4px"></span><span>${esc(m.n)}</span><em>vận hành</em></button>`).join('')+
-    `<div class="mrtg">${mrt.map(g=>`<button data-mrt="${g}" title="MRT ${g}"><i style="background:${MRTC[g]}"></i>${g}</button>`).join('')}</div><div class="lg"><span class="ln" style="border-color:#a3e635;border-top-width:2px"></span><span>LRT / Tramway</span></div><div class="lg"><i style="background:#fff;border-radius:50%;width:9px;height:9px"></i><span>Nhà ga</span></div>`}
+    `<div class="mrtg">${mrt.map(g=>`<button data-mrt="${g}" title="MRT ${g}"><i style="background:${MRTC[g]}"></i>${g}</button>`).join('')}</div><button class="lg" data-lrt="1"><span class="ln" style="border-color:#a3e635;border-top-width:2px"></span><span>LRT / Tramway</span><em>xem</em></button><button class="lg" data-sta="1"><i style="background:#fff;border-radius:50%;width:9px;height:9px"></i><span>Nhà ga</span><em>xem</em></button>`}
   if(VIS.rail)h+=`<h2>Đường sắt quốc gia</h2><button class="lg" data-rl="rail"><span class="ln" style="border-color:#ef4444;border-top-style:dashed"></span><span>Quy hoạch</span></button><button class="lg" data-rl="rail0"><span class="ln" style="border-color:#cbd5e1;border-top-style:dashed"></span><span>Hiện trạng</span></button><div class="lg">${ic('train')}<span>Ga chính</span></div>`;
   if(VIS.water)h+=`<h2>Đường thủy nội địa</h2><div class="lgg">`+[1,2,3,4,5,6].map(l=>`<button class="lg" data-ww="${l}"><span class="ln" style="border-color:${WW_C[l]};border-top-style:dashed;border-top-width:${l<3?4:3}px"></span><span>Cấp ${l}</span></button>`).join('')+`</div>`;
   if(VIS.nodes)h+=`<h2>Nút giao & bến xe</h2><div class="lg"><img src="${nodeURL('N')}" alt=""><span>Nút giao khác mức</span></div><div class="lg"><img src="${nodeURL('B')}" alt=""><span>Bến xe</span></div>`;
@@ -1555,11 +1599,20 @@ function infraLegend(){let h='<p class="ex">Bấm một tuyến để làm nổi
   return h}
 function brURL(){const c=document.createElement('canvas');c.width=c.height=40;const g=c.getContext('2d');g.beginPath();g.arc(20,20,18,0,7);g.fillStyle='#0b2a3d';g.fill();g.lineWidth=3;g.strokeStyle='#7dd3fc';g.stroke();g.strokeStyle='#e0f2fe';g.lineWidth=3;g.beginPath();g.moveTo(8,24);g.lineTo(32,24);g.moveTo(10,24);g.quadraticCurveTo(20,6,30,24);g.stroke();return c.toDataURL()}
 function nodeURL(k){const c=document.createElement('canvas');c.width=c.height=40;const g=c.getContext('2d');g.translate(20,20);g.beginPath();g.arc(0,0,17,0,7);g.fillStyle=k==='N'?'#f8fafc':'#0f172a';g.fill();g.lineWidth=3;g.strokeStyle=k==='N'?'#0f172a':'#fbbf24';g.stroke();g.fillStyle=k==='N'?'#0f172a':'#fbbf24';g.font='800 18px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(k==='N'?'N':'BX',0,1);return c.toDataURL()}
-function bindInfraLegend(L){L.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>openRoadId(b.dataset.rd));
+function bindInfraLegend(L){L.querySelectorAll('[data-rdk]').forEach(b=>b.onclick=()=>openRoadKind(b.dataset.rdk));L.querySelectorAll('[data-lrt]').forEach(b=>b.onclick=openLrtAll);L.querySelectorAll('[data-sta]').forEach(b=>b.onclick=openStaAll);L.querySelectorAll('[data-rds]').forEach(b=>b.onclick=()=>{const ids=b.dataset.rds.split(','),fs=INFRA.road.features.filter(f=>ids.includes(f.properties.id));card('Vành đai','Vành đai 2,5 · 3,5 · 4,5',`<p>Ba vòng đệm giữa các vành đai chính, QĐ 7308 ghi ở mức <b>nghiên cứu</b>.</p><div class="chips">${ids.map(id=>`<button data-rd="${id}">${esc(RDN[id][1])}</button>`).join('')}</div>`,'L4');$('#iBody').querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>openRoadId(x.dataset.rd));selInfra(fs,'#cbd5e1')});L.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>openRoadId(b.dataset.rd));
   L.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{const f=INFRA.road&&INFRA.road.features.find(x=>x.properties.ql===b.dataset.ql);f&&openInfraLine(f)});
   L.querySelectorAll('[data-mrt]').forEach(b=>b.onclick=()=>{const f=INFRA.rail&&INFRA.rail.features.find(x=>x.properties.k==='mrt'&&x.properties.g===b.dataset.mrt);f&&openInfraLine(f)});
   L.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const f=INFRA.rail&&INFRA.rail.features.find(x=>x.properties.k===b.dataset.rl);f&&openInfraLine(f)});
   L.querySelectorAll('[data-ww]').forEach(b=>b.onclick=()=>{const f=INFRA.ww&&INFRA.ww.features.find(x=>x.properties.lv===+b.dataset.ww);f&&openInfraLine(f)})}
+function openRoadKind(k){if(!INFRA.road)return;if(!VIS.road){VIS.road=1;apply()}const fs=INFRA.road.features.filter(f=>f.properties.k===k&&f.properties.id),ids=[...new Set(fs.map(f=>f.properties.id))].filter(id=>RDN[id]);
+  card('Vành đai & cao tốc',k==='ct0'?'Tuyến đang có, cải tạo':'Tuyến xây mới',`<div class="g2"><div class="met"><b>~${fmt(kmOf(fs),0)} km</b><span>Trên bản đồ</span></div><div class="met"><b>${ids.length}</b><span>Tuyến</span></div></div><p>${k==='ct0'?'Các đoạn đã có hoặc đang xây, quy hoạch nâng cấp, mở rộng.':'Các đoạn mở mới hoàn toàn theo quy hoạch.'} Bấm tên tuyến để xem riêng:</p><div class="chips">${ids.map(id=>`<button data-rd="${id}" style="--c:${roadCol(id)}">${esc(RDN[id][0])}</button>`).join('')}</div>`,'L4');
+  $('#iBody').querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>openRoadId(b.dataset.rd));fs.forEach(f=>{f.properties.c=f.properties.c||roadCol(f.properties.id)});selInfra(fs,'#fb923c')}
+function openLrtAll(){if(!INFRA.rail)return;if(!VIS.metro){VIS.metro=1;apply()}const fs=INFRA.rail.features.filter(f=>f.properties.k==='lrt'),gs=[...new Set(fs.map(f=>f.properties.g))].sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+  card('Đường sắt đô thị','LRT / Tramway',`<div class="g2"><div class="met"><b>~450 km</b><span>Toàn mạng 2050</span></div><div class="met"><b>${gs.length}</b><span>Tuyến trên bản đồ</span></div></div><ul class="pts"><li>Đường sắt nhẹ, tàu điện mặt đất gom khách từ khu dân cư về ga MRT</li><li>Phóng to bản đồ để thấy rõ từng tuyến; bấm tên tuyến để xem riêng</li></ul><div class="chips">${gs.map(g=>{const c=(fs.find(f=>f.properties.g===g).properties.c)||'#a3e635';return `<button data-lg="${g}" style="--c:${c}">${esc(g)}</button>`}).join('')}</div>`,'METRO');
+  $('#iBody').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const f=fs.find(x=>x.properties.g===b.dataset.lg);f&&openInfraLine(f)});selInfra(fs,'#a3e635')}
+function openStaAll(){if(!INFRA.rail)return;if(!VIS.metro){VIS.metro=1;apply()}const n=INFRA.sta?INFRA.sta.features.length:0;
+  card('Đường sắt đô thị','Nhà ga metro',`<div class="g2"><div class="met"><b>${n}</b><span>Ga trên bản đồ</span></div><div class="met"><b>${MSTA.length}</b><span>Ga có tên (Metro 1, 2)</span></div></div><ul class="pts"><li>Chấm trắng trên tuyến là nhà ga; phóng to tới cấp phường để thấy</li><li>Bấm vào một ga để xem các tuyến đi qua</li></ul><div class="chips">${MSTA.map((x,i)=>`<button data-ms="${i}" style="--c:#e11d48">${esc(x[0].replace(/^Ga /,''))}</button>`).join('')}</div>`,'METRO');
+  $('#iBody').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>openStation(+b.dataset.ms));selInfra(INFRA.rail.features.filter(f=>f.properties.k==='mrt'),'#e11d48',true);goTo({center:[106.70,10.78],zoom:Math.max(map.getZoom(),12),padding:pad(),duration:1200})}
 function openRoadId(id){if(!INFRA.road)return;const f=INFRA.road.features.find(x=>x.properties.id===id);if(f){if(!VIS.road){VIS.road=1;apply()}openInfraLine(f)}}
 /* Bản vẽ gốc chồng lên bản đồ (ảnh đã nắn theo tọa độ) */
 function setOverlay(d,o){if(o!=null)OV.o=o;if(d)OV.s.has(d)?OV.s.delete(d):OV.s.add(d);
@@ -1647,7 +1700,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   const [st,zj,wj,cj,pj]=await Promise.all([pickStyle(),fetch('gis/zones.geojson').then(r=>r.json()),fetch('gis/wards.geojson').then(r=>r.json()),fetch('gis/city.geojson').then(r=>r.json()),fetch('gis/provinces.geojson').then(r=>r.json()).catch(()=>({type:'FeatureCollection',features:[]}))]);
   REMOTE=st.remote;ZONEF=zj;WARDS=wj;CITY=cj;PROVF=pj;WARDS.features.forEach((f,i)=>{f.id=i;WIDX.set(i,f)});
   map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
-  map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
+  map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'<b>Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</b> · Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;await build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);intro()};
   map.on('load',go);map.on('styledata',go);map.on('idle',go);[3000,8000,15000].forEach(t=>setTimeout(go,t));
 })();
@@ -1930,7 +1983,7 @@ function interact(){
     const l=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['links','metro'].filter(x=>map.getLayoutProperty(x,'visibility')==='visible')})[0];
     if(l){PG(l.properties.c);return l.layer.id==='links'?openLink(LINKS.find(x=>x.id===l.properties.id)):openMetro(METRO.find(x=>x.id===l.properties.id))}
     const iv=INFRA_L.click.filter(x=>map.getLayer(x)&&map.getLayoutProperty(x,'visibility')==='visible');
-    const q=iv.length&&map.queryRenderedFeatures([[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]],{layers:iv})[0];
+    const T=narrow()?15:7,q=iv.length&&map.queryRenderedFeatures([[e.point.x-T,e.point.y-T],[e.point.x+T,e.point.y+T]],{layers:iv})[0];
     if(q){PG(typeof q.properties.c==='string'?q.properties.c:'#fbbf24');return openInfraLine(q.layer.id==='rd-ham'?{properties:{k:'ham',n:'Hầm vượt biển Cần Giờ – Vũng Tàu'},geometry:{coordinates:HAM_CGVT}}:{properties:Object.assign({},q.properties),geometry:q.geometry})}
     if(ISEL){clearInfraSel();return}
     const w=map.queryRenderedFeatures(e.point,{layers:['ward-fill']})[0];if(w){PG('#cfe3f3');return openWard(w.id,false)}
@@ -1963,7 +2016,14 @@ function bulletize(root){root.querySelectorAll('p').forEach(p=>{if(p.closest('.i
   const c=clauses(h);if(c.length<2&&!lab)return;
   const ul=`<ul class="pts">${c.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   const d=document.createElement('div');d.className='pl';d.innerHTML=(lab?`<div class="plh">${lab}</div>`:'')+ul;if(p.getAttribute('style'))d.setAttribute('style',p.getAttribute('style'));p.replaceWith(d)})}
+const CHIS=[];let chCur=null,chSkip=false;
+function chSnap(){const s=map&&map.getSource&&map.getSource('isel');return {sel:s&&s._data?JSON.parse(JSON.stringify(s._data)):null,cam:map?{center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}:null}}
+function chBtn(){const b=$('#infoBack');if(!b)return;b.hidden=!CHIS.length;info.classList.toggle('hasback',!!CHIS.length);if(CHIS.length){const t=CHIS[CHIS.length-1].t;b.title='Quay lại: '+t;b.querySelector('span').textContent=narrow()?'Quay lại':'Quay lại · '+(t.length>26?t.slice(0,25)+'…':t)}}
+function cardBack(){const s=CHIS.pop();if(!s)return;chSkip=true;card(s.k,s.t,s.h,s.img);chSkip=false;chCur=s;bindAll();
+  const src=map.getSource('isel');if(src&&s.sel){src.setData(s.sel);ISEL=s.sel.features&&s.sel.features.length?1:null;infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(s.sel.features);else{ISF=null;const fl=map.getSource('iflow');fl&&fl.setData(FC([]))}}
+  if(typeof unfocus==='function')unfocus();if(s.cam)map.easeTo({...s.cam,duration:RM?0:900});chBtn()}
 function card(k,t,h,img){
+  if(!chSkip){if(chCur&&!(chCur.k===k&&chCur.t===t)){Object.assign(chCur,chSnap());CHIS.push(chCur);if(CHIS.length>25)CHIS.shift()}chCur={k,t,h,img}}
   showInfoPanel();
   $('#iKick').textContent=k;$('#iTitle').textContent=t;
   $('#iBody').innerHTML=(img?hero(img):'')+h;bulletize($('#iBody'));$('#iBody').querySelectorAll('[data-dwg]').forEach(b=>b.onclick=e=>{e.stopPropagation();openDwg(b.dataset.dwg)});
@@ -1971,6 +2031,7 @@ function card(k,t,h,img){
   if(!RM){const hd=$('#infoHd');hd.classList.remove('flash');void hd.offsetWidth;hd.classList.add('flash')}
   $('#iBody').scrollTop=0;
   if(!RM)$('#iBody').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});
+  chBtn();
 }
 const futHtml=fu=>{if(!fu)return'';const y=YEARS[yi].y,ks=Object.keys(fu).map(Number).sort();const cur=ks.filter(v=>v<=y).pop()??ks[0];return `<div class="fut"><h4>Theo mốc thời gian</h4>${ks.map(v=>`<div style="opacity:${v===cur?1:.55};margin-top:3px"><b>${v}:</b> ${esc(fu[v])}</div>`).join('')}</div>`};
 function rank(sel,key,lbl,f){const zs=[1,2,3,4,5,6,7,8,9,10].sort((a,b)=>ZONES[b][key]-ZONES[a][key]),mx=ZONES[zs[0]][key];
@@ -2695,24 +2756,10 @@ function locateMe(){const b=$('#meBtn');if(!navigator.geolocation){card('Vị tr
   if(ME){goTo({center:ME.ll,zoom:Math.max(map.getZoom(),14.2),padding:pad(),duration:RM?0:1200});meCard();ping(ME.ll,'#3b82f6');b.classList.remove('busy');return}
   navigator.geolocation.getCurrentPosition(ok,bad,{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
   if(meWatch==null)meWatch=navigator.geolocation.watchPosition(p=>{if(ME){ME={ll:[p.coords.longitude,p.coords.latitude],acc:p.coords.accuracy||50};meDraw()}},()=>{},{enableHighAccuracy:true,maximumAge:15000})}
-/* So sánh: kéo thanh giữa để thấy hôm nay (ảnh vệ tinh) và quy hoạch 2050 */
-let CMP=null,cmpX=.5;
-function cmpSync(){if(!CMP)return;CMP.jumpTo({center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()})}
-function cmpPos(x){cmpX=Math.max(.04,Math.min(.96,x));const W=innerWidth;$('#cmpMap').style.clipPath=`inset(0 0 0 ${cmpX*W}px)`;$('#cmpLine').style.left=(cmpX*W)+'px'}
-function setCmp(on){const w=$('#cmpWrap');$('#cmpBtn').setAttribute('aria-pressed',on);w.hidden=!on;document.body.classList.toggle('cmp-on',on);
-  if(on){if(!CMP){CMP=new maplibregl.Map({container:'cmpMap',interactive:false,attributionControl:false,maxPitch:70,
-      style:{version:8,sources:{s:{type:'raster',tiles:BMS.sat.tiles,tileSize:256,maxzoom:19},l:{type:'raster',tiles:BMS.satl.tiles,tileSize:256,maxzoom:19}},layers:[{id:'s',type:'raster',source:'s'},{id:'l',type:'raster',source:'l'}]},
-      center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()});map.on('move',cmpSync)}
-    else CMP.resize();cmpSync();cmpPos(cmpX);
-    if(!RM){const t0=performance.now();const a=n=>{const u=Math.min(1,(n-t0)/900);cmpPos(.5+.18*Math.sin(u*Math.PI*2)*(1-u));if(u<1)requestAnimationFrame(a)};requestAnimationFrame(a)}}}
-(()=>{const h=$('#cmpHandle');let drag=false;const mv=e=>{if(!drag)return;const x=(e.touches?e.touches[0].clientX:e.clientX)/innerWidth;cmpPos(x);e.preventDefault()};
-  h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',mv);h.addEventListener('pointerup',()=>drag=false);h.addEventListener('pointercancel',()=>drag=false);
-  h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')cmpPos(cmpX-.04);if(e.key==='ArrowRight')cmpPos(cmpX+.04)});
-  addEventListener('resize',()=>{if(CMP&&!$('#cmpWrap').hidden){CMP.resize();cmpPos(cmpX)}})})();
 document.querySelectorAll('#mapDock [data-bm]').forEach(b=>b.onclick=()=>{setBasemap(b.dataset.bm);b.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'})});
 function placeDock(){const d=$('#mapDock');if(!d)return;if(innerWidth<=760){d.style.left='';return}const ld=$('#leftDock'),L=ld&&!ld.classList.contains('collapsed')&&ld.offsetParent?ld.getBoundingClientRect().right:0,R=info.classList.contains('closed')?innerWidth:info.getBoundingClientRect().left;d.style.left=Math.round((L+R)/2)+'px'}
 addEventListener('resize',placeDock);new MutationObserver(()=>setTimeout(placeDock,380)).observe(info,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>setTimeout(placeDock,380)).observe($('#leftDock'),{attributes:true,attributeFilter:['class']});setTimeout(placeDock,800);
-$('#bldBtn').onclick=()=>setBld(!BLD);$('#meBtn').onclick=locateMe;$('#cmpBtn').onclick=()=>setCmp($('#cmpWrap').hidden);
+$('#bldBtn').onclick=()=>setBld(!BLD);$('#meBtn').onclick=locateMe;
 /* Dòng chảy trên tuyến đang chọn */
 let ISF=null,iDash=0,iLast=0;const DASH=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
 function iflowPrep(fs){ISF=fs.slice(0,120).map(f=>{const c=f.geometry.coordinates;const L=[0];for(let i=1;i<c.length;i++)L.push(L[i-1]+kmD(c[i],c[i-1]));const T=L[L.length-1];return{c,L,T,N:Math.max(1,Math.min(6,Math.round(T/3))),col:(f.properties&&typeof f.properties.c==='string'&&f.properties.c[0]==='#')?f.properties.c:'#ffffff'}}).filter(x=>x.T>.2);if(!ISF.length)ISF=null}
@@ -2720,6 +2767,19 @@ function iflowTick(now){if(now-iLast<55)return;iLast=now;
   if(map.getLayer('isel-core')){iDash=(iDash+1)%DASH.length;map.setPaintProperty('isel-core','line-dasharray',DASH[iDash]);map.setPaintProperty('isel-glow','line-opacity',.38+.26*Math.sin(now/420))}
   if(ISF&&map.getSource('iflow')){const pts=[];for(const f of ISF)for(let j=0;j<f.N;j++){const u=(now/(7000+f.T*120)+j/f.N)%1;const d=u*f.T;let i=1;while(i<f.L.length-1&&f.L[i]<d)i++;const a=f.c[i-1],b=f.c[i],t=(d-f.L[i-1])/((f.L[i]-f.L[i-1])||1);pts.push(pt([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],{c:f.col}))}map.getSource('iflow').setData(FC(pts))}}
 
+
+/* ===== Di động: menu, thu gọn thanh dưới ===== */
+(()=>{const mb=$('#menuBtn'),mm=$('#mobMenu');
+  const sync3d=()=>$('#mm3d').setAttribute('aria-pressed',is3d);
+  mb.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;mb.setAttribute('aria-expanded',!mm.hidden);sync3d()};
+  mm.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{const id=b.dataset.mm;if(id==='v3d'){set3d(!is3d);sync3d();return}mm.hidden=true;mb.setAttribute('aria-expanded','false');const t=document.getElementById(id);t&&t.click()});
+  document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('#mobMenu,#menuBtn')){mm.hidden=true;mb.setAttribute('aria-expanded','false')}});
+  {const r=document.querySelector('.tl .row');r&&r.appendChild($('#scTog'))}
+  const sc=$('#scenes');const setH=()=>document.documentElement.style.setProperty('--scH',sc.offsetHeight+'px');
+  if(window.ResizeObserver)new ResizeObserver(setH).observe(sc);setH();
+  if(innerWidth<=760)document.body.classList.add('scmin');
+  $('#scTog').onclick=e=>{e.stopPropagation();document.body.classList.toggle('scmin');setTimeout(setH,50)};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)mm.hidden=true})})();
 /* ============ 2D / 3D, RESET CAMERA, ĐÓNG THẺ, TÌM KIẾM ============ */
 function set3d(on){
   is3d=on;
@@ -2734,8 +2794,9 @@ $('#v3d').onclick=()=>set3d(true);
 $('#camReset').onclick=()=>{stopPlay();fly(SC[scene].cam)};
 $('#brandHome').onclick=()=>{stopPlay();setYear(0);setScene(0)};
 
-$('#infoHd').onclick=e=>{if(narrow()&&e.target.id!=='infoX')info.classList.toggle('min')};
-$('#infoX').onclick=e=>{e.stopPropagation();if(narrow())info.classList.toggle('min');else hideInfoPanel()};
+$('#infoHd').onclick=e=>{if(narrow()&&!e.target.closest('#infoX,#infoBack'))info.classList.toggle('min')};
+$('#infoX').onclick=e=>{e.stopPropagation();hideInfoPanel()};
+$('#infoBack').onclick=e=>{e.stopPropagation();cardBack()};
 
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function IDX(){return[
