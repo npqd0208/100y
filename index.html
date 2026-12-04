@@ -1358,8 +1358,12 @@ function goTo(o){if(RM){map.jumpTo(o);return}map.stop();const tc=maplibregl.LngL
   const near=p.x>-W*.25&&p.x<W*1.25&&p.y>-H*.25&&p.y<H*1.25&&dz<2.6;
   if(near)map.easeTo({...o,duration:o.duration?Math.min(o.duration,1000):900,easing:t=>1-Math.pow(1-t,3)});
   else map.flyTo({...o,curve:1.15,speed:1.5,maxDuration:2200,essential:true})}
-function fitTo(b,o){if(RM){map.fitBounds(b,{...o,duration:0});return}map.stop();const cam=map.cameraForBounds(b,{padding:o.padding,maxZoom:o.maxZoom});if(!cam){map.fitBounds(b,o);return}
-  goTo({center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:cam.zoom,padding:o.padding,pitch:o.pitch??map.getPitch(),bearing:o.bearing??map.getBearing(),duration:o.duration||1200})}
+function fitTo(b,o){const p=o.padding||{top:0,bottom:0,left:0,right:0},cv=map.getCanvas(),W=Math.max(60,cv.clientWidth-p.left-p.right),H=Math.max(60,cv.clientHeight-p.top-p.bottom);
+  const mx=l=>(l+180)/360,my=a=>{const r=Math.sin(a*Math.PI/180);return .5-Math.log((1+r)/(1-r))/(4*Math.PI)};
+  const dx=Math.abs(mx(b[1][0])-mx(b[0][0]))||1e-6,dy=Math.abs(my(b[1][1])-my(b[0][1]))||1e-6;
+  let z=Math.log2(Math.min(W/(dx*512),H/(dy*512)))-(is3d?.15:0);z=Math.max(5,Math.min(o.maxZoom||16,z));
+  const cy=my((b[0][1]+b[1][1])/2),cyl=(()=>{const yy=(my(b[0][1])+my(b[1][1]))/2,n=Math.PI-2*Math.PI*yy;return 180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n)))})();
+  goTo({center:[(b[0][0]+b[1][0])/2,cyl],zoom:z,padding:p,pitch:o.pitch??map.getPitch(),bearing:o.bearing??map.getBearing(),duration:o.duration||1200})}
 function fly(c){goTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:1800})}
 function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,bearing:0,padding:pad()});setScene(0);
   setTimeout(()=>{if(fromHash())return;let seen=null;try{seen=localStorage.getItem('hcm100_story')}catch(e){}if(!seen)openStory()},2400)}
