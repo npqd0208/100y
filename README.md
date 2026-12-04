@@ -88,3 +88,7 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 ## Cập nhật 04/12/2026 (17h) – Nối các chỗ nét đứt
 - ~350 chỗ hở (193 đoạn đường bộ, 159 đoạn đường sắt) trên vành đai, cao tốc, quốc lộ, MRT, đường sắt được nối bằng cách tìm đường đi theo đúng màu nét trên bản vẽ 07/08 (vượt qua vòng nút giao, nhãn tên, ký hiệu ga). Đoạn nối có thuộc tính `fill:1`.
 - Lớp "Chỗ nét còn đứt" còn 5 chỗ trong ranh TP (QL13, QL13B, Vành đai 5).
+
+## Cập nhật 04/12/2026 (21h) – Vẽ tay chỗ còn thiếu, bấm đâu cũng hiện tuyến
+- Vẽ tay (chấm từng điểm trên ảnh gốc 300 dpi) 21 đoạn: Vành đai 4 phía Đông (Tân Uyên → Long Thành → Phú Mỹ), Vành đai 5 (Tân Hải), QL13, QL13B (4 đoạn), QL13C, QL22, QL22C, QL51, QL56, QL56B, MRT số 2 (Bến Thành – Tham Lương), MRT số 5, đường sắt quốc gia qua Tân Kiên. Thuộc tính `fill:2`.
+- Bấm ga Metro số 1, ga MRT (chấm trắng), nút giao, bến xe, điểm vượt sông, tuyến metro: luôn làm nổi tuyến liên quan (mỗi tuyến đúng màu của nó).
