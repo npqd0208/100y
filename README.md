@@ -51,3 +51,9 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - **5 tỉnh lân cận** (`gis/provinces.geojson`, rút gọn từ cùng nguồn ranh giới): diện tích, dân số theo NQ 202/2025/QH15; GRDP ước 2025 theo Cục Thống kê và UBND tỉnh.
 - **Nơi này trong quy hoạch**: chọn một phường, xã để xem khoảng cách tới cực động lực, vệ tinh, hai sân bay, metro, ga, cảng (vẽ trực tiếp trên bản đồ).
 - Lăn chuột dọc để cuộn ngang các dải thẻ; kéo bằng chuột; liên kết chia sẻ `#w=<mã phường>`, `#p=<tỉnh>`, `#m=<điểm>`.
+
+## Cập nhật (12/2026, đợt 2)
+- **Thư viện 25 bản vẽ gốc** (`dwg/NN.jpg` 4000 px, `dwg/NNs.jpg` ảnh nhỏ): phóng to, kéo, chụm hai ngón. Chú thích ảnh có "bản vẽ NN" đều có nút mở bản vẽ đó.
+- **Nhãn độ tin cậy**: mỗi điểm ghi rõ "vị trí thực tế", "theo ký hiệu trên bản vẽ 08" hay "điểm đại diện"; mỗi ảnh ghi "ảnh hiện trạng", "phối cảnh minh họa" hay "trích bản vẽ". Thẻ "Nguồn & độ tin cậy" trong tab Lớp.
+- **Ngoại tuyến**: `sw.js` + `manifest.webmanifest`. Nút "Dùng khi không có mạng" tải sẵn ~1.000 ô bản đồ nền khu vực, ảnh, bản vẽ (~25 MB).
+- Ga Thủ Thiêm, An Bình, Tân Kiên, cảng Cần Giờ: tọa độ đọc lại từ ký hiệu trên bản vẽ 08.
