@@ -1336,7 +1336,7 @@ function setScene(i,noFly){
   setDockTab('legend');
 }
 
-const padNarrow=()=>{const bar=document.querySelector('.bar').getBoundingClientRect().bottom,sc=$('#scenes').getBoundingClientRect().top,i=$('#info'),it=i.classList.contains('closed')?sc:i.getBoundingClientRect().top;let top=bar+72,bot=innerHeight-Math.min(sc,it)+18;if(innerHeight-top-bot<90)top=Math.max(bar+8,innerHeight-bot-90);return{top,bottom:Math.max(60,bot),left:16,right:16}};
+const padNarrow=()=>{const bar=document.querySelector('.bar').getBoundingClientRect().bottom,sc=$('#scenes').getBoundingClientRect().top,i=$('#info'),cl=i.classList.contains('closed'),mn=i.classList.contains('min'),it=cl?sc:mn?Math.min(sc,i.getBoundingClientRect().top):innerHeight-10-Math.min(Math.max(i.scrollHeight,i.offsetHeight),innerHeight*.5);let top=bar+72,bot=innerHeight-(cl||mn?Math.min(sc,it):it)+18;if(innerHeight-top-bot<90)top=Math.max(bar+8,innerHeight-bot-90);return{top,bottom:Math.max(60,bot),left:16,right:16}};
 const pad=()=>narrow()?padNarrow():{top:82,bottom:198,left:(innerWidth>980 && !$('#leftDock').classList.contains('collapsed'))?312:24,right:!info.classList.contains('closed')?(innerWidth>1200?420:374):24};
 function fly(c){map.flyTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:2000,curve:1.35,essential:true})}
 function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,bearing:0,padding:pad()});setScene(0);
