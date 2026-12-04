@@ -70,3 +70,10 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - Khớp tọa độ: đa thức bậc 2 theo bờ biển, ranh giới, sông (rms ~0,36 km); kiểm tra Tân Sơn Nhất lệch < 0,4 km.
 - Thêm sân bay Côn Đảo (thực tế), Đất Đỏ, Gò Găng, Dầu Tiếng (gần đúng), hầm vượt biển Cần Giờ – Vũng Tàu.
 - Sơ đồ tư duy có chế độ **Thẻ** (mặc định): mỗi lần một tầng, breadcrumb, ← → chuyển ý, vuốt trên điện thoại.
+
+## Cập nhật 04/12/2026 (tối) – Hạ tầng dễ đọc hơn
+- Mỗi vành đai một màu (VĐ2 vàng, VĐ3 cam, VĐ4 đỏ, VĐ5 tím), cao tốc hướng tâm màu xanh, tuyến nghiên cứu xám mảnh. Nhánh nối, quốc lộ, LRT, nhà ga, nút giao chỉ hiện khi phóng to.
+- Bấm một tuyến: tuyến đó nổi lên, các tuyến khác mờ đi.
+- Lớp mới: Đường sắt quốc gia, Quốc lộ (có số hiệu), Đường thủy nội địa cấp 1–6 (`gis/water08.geojson`), Nút giao & bến xe (`gis/nodes07.geojson`).
+- `ov/NN/{z}/{x}/{y}.webp`: 7 bản vẽ gốc (07, 08, 10–14) nắn theo tọa độ, cắt theo ranh TP, chọn trong tab Lớp → "Bản vẽ gốc chồng lên bản đồ".
+- Bỏ hai trục metro vẽ tay (Thủ Thiêm – Long Thành, trục vùng Bình Dương – BR-VT) vì đã có mạng số hóa từ bản vẽ 08.
