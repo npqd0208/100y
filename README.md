@@ -57,3 +57,9 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - **Nhãn độ tin cậy**: mỗi điểm ghi rõ "vị trí thực tế", "theo ký hiệu trên bản vẽ 08" hay "điểm đại diện"; mỗi ảnh ghi "ảnh hiện trạng", "phối cảnh minh họa" hay "trích bản vẽ". Thẻ "Nguồn & độ tin cậy" trong tab Lớp.
 - **Ngoại tuyến**: `sw.js` + `manifest.webmanifest`. Nút "Dùng khi không có mạng" tải sẵn ~1.000 ô bản đồ nền khu vực, ảnh, bản vẽ (~25 MB).
 - Ga Thủ Thiêm, An Bình, Tân Kiên, cảng Cần Giờ: tọa độ đọc lại từ ký hiệu trên bản vẽ 08.
+
+## Sơ đồ tư duy (12/2026)
+- Nút **Sơ đồ** trên thanh trên cùng, hoặc liên kết `#view=mm`.
+- Cấu trúc theo sơ đồ tư duy của người dùng: 8 nhánh (① Phạm vi & quy mô → Điều 2 · Tổ chức thực hiện), công thức nhớ 1 · 3 · 5-5-5-10 · 27 · 8+5, chi tiết theo QĐ 7308 và KH 643.
+- Dữ liệu ở hằng `MM` trong `index.html` (mỗi nút: `t` tên, `s` dòng phụ, `k` số liệu, `d` gạch đầu dòng, `tb` bảng, `go` hành động trên bản đồ, `dw` bản vẽ gốc).
+- Hai chế độ: Sơ đồ (bung nhánh có hoạt ảnh, kéo, phóng to) và Danh sách (mặc định trên điện thoại). Có Kể chuyện tự động, Mở hết, Thu gọn, tìm kiếm.

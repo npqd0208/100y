@@ -784,6 +784,16 @@ body.offline .offline-pill{display:block}
 .mmt tr.hl td{background:rgba(250,204,21,.1);color:#fef3c7}
 @media (max-width:760px){.mm-fx{top:8px;left:8px;right:8px;max-width:none;flex-direction:row;overflow-x:auto;scrollbar-width:none}.mm-fx .fxh{display:none}.mm-fx button{flex:none}.mm-fx small{display:none}}
 
+
+.mm-fx.inl{position:static;flex-direction:row;flex-wrap:wrap;max-width:none;margin:0 0 12px}.mm-fx.inl button{flex:0 0 auto}
+.mlc{animation:mlIn .35s var(--ease) both}
+@keyframes mlIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ml{display:block;position:relative}
+.mli{position:absolute;right:44px;top:9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);background:#0b1622;color:var(--acc2);font:700 12px "Be Vietnam Pro",serif;cursor:pointer}
+.ml>.mlh{padding-right:84px}
+.mm.listmode .mm-hint{display:none}
+@media (max-width:760px){.mm-fx button{grid-template-columns:auto auto;padding:5px 10px;column-gap:7px}.mm-fx strong{grid-row:auto;font-size:16px;min-width:0}.mm-fx span{font-size:11px}}
+
 /* Responsive Breakpoints */
 .ib{white-space:nowrap}
 @media (max-width:1180px){.brand p{display:none}}
@@ -2111,11 +2121,12 @@ function mmGo(g){const [k,v]=g.split(':');closeMM();
   if(k==='scene')setScene(+v);else if(k==='mark'){const m=MK.find(x=>x.id===v);m&&openMark(m)}else if(k==='zone')openZone(+v);
   else if(k==='link')openLink(LINKS.find(l=>l.id===v));else if(k==='prov')openProv(v);else if(k==='year'){setScene(11);setYear(+v)}}
 /* Dạng danh sách (đọc trên điện thoại) */
-function mmList(){const L=$('#mmList');const row=n=>`<div class="ml d${Math.min(n.depth,2)}" style="--c:${n.col}"><button class="mlh" data-id="${n.id}">${n.c&&n.c.length?`<span class="car${n.open?' on':''}">›</span>`:'<span class="dot"></span>'}<span class="mlt"><b>${esc(n.t)}</b>${n.s?`<small>${esc(n.s)}</small>`:''}</span>${n.c&&n.c.length?`<em>${n.c.length}</em>`:''}</button>${n.c&&n.c.length&&n.open?`<div class="mlc">${n.c.map(row).join('')}</div>`:''}</div>`;
-  L.innerHTML=row(MMR);const byId={};mmVisible().forEach(n=>byId[n.id]=n);(function idx(n){byId[n.id]=n;if(n.c&&Array.isArray(n.c))n.c.forEach(idx)})(MMR);
-  L.querySelectorAll('.mlh').forEach(b=>b.onclick=()=>{const n=byId[b.dataset.id];if(n.c&&n.c.length){n.open=!n.open;mmUpdate();mmList()}mmSelect(n);if(innerWidth>760)return});mmListSync()}
+function mmList(){const L=$('#mmList');const row=n=>`<div class="ml d${Math.min(n.depth,2)}" style="--c:${n.col}"><button class="mlh" data-id="${n.id}">${n.c&&n.c.length?`<span class="car${n.open?' on':''}">›</span>`:'<span class="dot"></span>'}<span class="mlt"><b>${esc(n.t)}</b>${n.s?`<small>${esc(n.s)}</small>`:''}</span>${n.c&&n.c.length?`<em>${n.c.length}</em>`:''}</button>${n.c&&n.c.length?`<button class="mli" data-id="${n.id}" aria-label="Xem chi tiết">i</button>`:''}${n.c&&n.c.length&&n.open?`<div class="mlc">${n.c.map(row).join('')}</div>`:''}</div>`;
+  L.innerHTML='<div class="mm-fx inl" id="mmFxL"></div>'+row(MMR);mmFx($('#mmFxL'));const byId={};mmVisible().forEach(n=>byId[n.id]=n);(function idx(n){byId[n.id]=n;if(n.c&&Array.isArray(n.c))n.c.forEach(idx)})(MMR);
+  L.querySelectorAll('.mlh').forEach(b=>b.onclick=()=>{const n=byId[b.dataset.id];if(n.c&&n.c.length){n.open=!n.open;mmUpdate();mmList();if(innerWidth>760)mmSelect(n);else{mmSel=n;mmListSync()}}else mmSelect(n)});
+  L.querySelectorAll('.mli').forEach(b=>b.onclick=e=>{e.stopPropagation();mmSelect(byId[b.dataset.id])});mmListSync()}
 function mmListSync(){document.querySelectorAll('#mmList .mlh.sel').forEach(e=>e.classList.remove('sel'));if(mmSel){const b=document.querySelector(`#mmList .mlh[data-id="${mmSel.id}"]`);b&&b.classList.add('sel')}}
-function mmSetMode(m){mmMode=m;$('#mmStage').hidden=m!=='map';$('#mmList').hidden=m!=='list';document.querySelectorAll('#mmMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(m==='list')mmList();else{mmUpdate();setTimeout(()=>mmFit(),50)}}
+function mmSetMode(m){mmMode=m;$('#mm').classList.toggle('listmode',m==='list');$('#mmStage').hidden=m!=='map';$('#mmList').hidden=m!=='list';document.querySelectorAll('#mmMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(m==='list')mmList();else{mmUpdate();setTimeout(()=>mmFit(),50)}}
 /* Kể chuyện: tự bung từng nhánh */
 function mmStop(){if(mmTour){clearTimeout(mmTour.t);mmTour=null}$('#mmPlay').classList.remove('on');$('#mmPlay').innerHTML='▶ Kể chuyện';$('#mmProg').style.width='0'}
 function mmPlay(){if(mmTour)return mmStop();const L=MMR.c,steps=[];L.forEach(b=>{steps.push([b,'open']);(b.c||[]).slice(0,6).forEach(c=>steps.push([c,'sel']))});
@@ -2129,11 +2140,11 @@ function mmSearch(q){const R=$('#mmRes');q=norm(q.trim());if(!q){R.hidden=true;r
   R.innerHTML=hits.slice(0,10).map((n,i)=>`<button data-i="${i}"><b>${esc(n.t)}</b><small>${esc(mmPath(n).slice(1,-1).map(m=>m.t).join(' › ')||'Gốc')}</small></button>`).join('')||'<div class="none">Không thấy nhánh phù hợp</div>';R.hidden=false;
   R.querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=hits[+b.dataset.i];mmPath(n).slice(0,-1).forEach(m=>m.open=true);mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.parent||n,1.05)},80);R.hidden=true;$('#mmQ').value='';if(mmMode==='list')mmList()})}
 function mmByKey(k){let f=null;(function w(n){if(n.key===k)f=n;if(!f&&n.c&&Array.isArray(n.c))n.c.forEach(w)})(MMR);return f}
-function mmFx(){const F=$('#mmFx');F.innerHTML='<b class="fxh">Công thức nhớ</b>'+MMF.map((f,i)=>`<button data-k="${f[3]}" style="animation-delay:${.15+i*.12}s"><strong>${f[0]}</strong><span>${f[1]}</span><small>${f[2]}</small></button>`).join('');
-  F.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=mmByKey(b.dataset.k);if(!n)return;if(mmMode==='list'){mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmList();mmSelect(n);return}mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.open?n:(n.parent||n),1.05)},90);F.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})}
+function mmFx(F){F=F||$('#mmFx');F.innerHTML='<b class="fxh">Công thức nhớ</b>'+MMF.map((f,i)=>`<button data-k="${f[3]}" style="animation-delay:${.15+i*.12}s"><strong>${f[0]}</strong><span>${f[1]}</span><small>${f[2]}</small></button>`).join('');
+  F.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=mmByKey(b.dataset.k);if(!n)return;if(mmMode==='list'){mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmList();mmSelect(n);return}mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.open?n:(n.parent||n),1.05)},90);document.querySelectorAll('.mm-fx button').forEach(x=>x.classList.toggle('on',x.dataset.k===b.dataset.k))})}
 function openMM(){stopPlay&&stopPlay();if(!MMR){mmIdx=0;MMR=MM;mmHydrate(MMR,0,null,'#38bdf8');MMR.open=false}
   $('#mm').classList.add('open');document.body.classList.add('mm-on');try{history.replaceState(null,'','#view=mm')}catch(e){}
-  if(!MMR.el){mmFx();mmVS={s:1,x:0,y:0};const {W,H}=mmStage();mmVS.x=W/2;mmVS.y=H/2;mmApply();mmUpdate();mmSelect(MMR);setTimeout(()=>{MMR.open=true;mmUpdate();setTimeout(()=>mmFit(null,1),620)},350)}
+  if(!MMR.el){mmFx();if(innerWidth<=760){MMR.open=true;mmSetMode('list');mmSelect(MMR);$('#mmPanel').classList.add('closed');return}mmVS={s:1,x:0,y:0};const {W,H}=mmStage();mmVS.x=W/2;mmVS.y=H/2;mmApply();mmUpdate();mmSelect(MMR);setTimeout(()=>{MMR.open=true;mmUpdate();setTimeout(()=>mmFit(null,1),620)},350)}
   if(innerWidth<=760&&mmMode==='map'&&!openMM._asked){openMM._asked=1}}
 function closeMM(){mmStop();$('#mm').classList.remove('open');document.body.classList.remove('mm-on');try{history.replaceState(null,'','#')}catch(e){}}
 (()=>{const st=$('#mmStage'),P=new Map();let last=null,down=null;
