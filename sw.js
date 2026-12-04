@@ -1,8 +1,9 @@
+/* E-map Quy hoạch TP.HCM · Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Cấm sao chép, tải về, sử dụng lại. Liên hệ: ptda@btmi.com.vn */
 /* Service worker – E-map Quy hoạch TP.HCM
    - Trang (index.html): lấy mạng trước, mất mạng thì dùng bản đã lưu
    - Dữ liệu, ảnh, bản vẽ, thư viện bản đồ, phông chữ: dùng bản đã lưu, cập nhật ngầm
    - Ô bản đồ nền (CARTO): lưu theo đường dẫn, bỏ qua tên máy chủ con a/b/c/d */
-const V = 'v8';
+const V = 'v9';
 const SHELL = 'shell-' + V, RT = 'rt-' + V, TILES = 'tiles-v1';
 const CORE = ['./', 'index.html', 'gis/wards.geojson', 'gis/zones.geojson', 'gis/city.geojson', 'gis/provinces.geojson',
   'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js'];

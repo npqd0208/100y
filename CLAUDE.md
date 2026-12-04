@@ -1,0 +1,17 @@
+## Quy tắc commit và deploy (Cloudflare Pages, gói Free 500 build/tháng)
+
+Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên web.
+
+1. Làm việc trên branch `dev`. Chưa có thì tạo từ `main`.
+2. Mọi commit trên `dev` bắt đầu bằng `[CF-Pages-Skip]`.
+   Ví dụ: `[CF-Pages-Skip] sửa form đăng nhập`
+3. Không commit thẳng hoặc push lên `main` khi tôi chưa yêu cầu.
+4. Gom các thay đổi liên quan thành một đợt, chạy thử ở máy trước khi push.
+5. Khi tôi nói "deploy":
+   - Chạy build ở máy, lỗi thì sửa trước.
+   - Cho tôi xem danh sách thay đổi và chờ tôi đồng ý.
+   - Merge `dev` vào `main` bằng `git merge --no-ff`, message của merge commit
+     KHÔNG có flag skip.
+   - Push `main` một lần.
+6. Thay đổi chỉ gồm tài liệu mà phải đưa lên `main` thì thêm `[CF-Pages-Skip]`.
+7. Không ghi mật khẩu, API key, token vào code hoặc commit.
