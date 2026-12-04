@@ -86,5 +86,5 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - `gis/cross.geojson`: 83 điểm vượt sông (cầu/hầm) suy ra từ chỗ cao tốc, vành đai, quốc lộ, MRT, đường sắt cắt sông rộng.
 
 ## Cập nhật 04/12/2026 (17h) – Nối các chỗ nét đứt
-- 172 chỗ hở trên vành đai, cao tốc, quốc lộ, MRT, đường sắt được nối bằng cách tìm đường đi theo đúng màu nét trên bản vẽ 07/08 (vượt qua vòng nút giao, nhãn tên, ký hiệu ga). Đoạn nối có thuộc tính `fill:1`.
-- Lớp "Chỗ nét còn đứt" hiện không còn chỗ hở nào trong phạm vi máy dò được (hở 0,1–5 km giữa hai đoạn cùng tuyến đối diện nhau).
+- ~350 chỗ hở (193 đoạn đường bộ, 159 đoạn đường sắt) trên vành đai, cao tốc, quốc lộ, MRT, đường sắt được nối bằng cách tìm đường đi theo đúng màu nét trên bản vẽ 07/08 (vượt qua vòng nút giao, nhãn tên, ký hiệu ga). Đoạn nối có thuộc tính `fill:1`.
+- Lớp "Chỗ nét còn đứt" còn 5 chỗ trong ranh TP (QL13, QL13B, Vành đai 5).
