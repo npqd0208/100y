@@ -84,3 +84,7 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - 13 ga Metro số 1 có tên (vị trí gần đúng).
 - `gis/local07.geojson`: ~3.100 km đường tỉnh + đường cấp đô thị (chỉ hiện khi phóng to).
 - `gis/cross.geojson`: 83 điểm vượt sông (cầu/hầm) suy ra từ chỗ cao tốc, vành đai, quốc lộ, MRT, đường sắt cắt sông rộng.
+
+## Cập nhật 04/12/2026 (17h) – Nối các chỗ nét đứt
+- 172 chỗ hở trên vành đai, cao tốc, quốc lộ, MRT, đường sắt được nối bằng cách tìm đường đi theo đúng màu nét trên bản vẽ 07/08 (vượt qua vòng nút giao, nhãn tên, ký hiệu ga). Đoạn nối có thuộc tính `fill:1`.
+- Lớp "Chỗ nét còn đứt" hiện không còn chỗ hở nào trong phạm vi máy dò được (hở 0,1–5 km giữa hai đoạn cùng tuyến đối diện nhau).
