@@ -15,3 +15,8 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
    - Push `main` một lần.
 6. Thay đổi chỉ gồm tài liệu mà phải đưa lên `main` thì thêm `[CF-Pages-Skip]`.
 7. Không ghi mật khẩu, API key, token vào code hoặc commit.
+
+### Ngoại lệ đã được chủ repo chấp thuận
+- Khóa CARTO (nền bản đồ) là khóa công khai dùng phía trình duyệt, được giữ trong `index.html`
+  theo quyết định của chủ repo. Khóa được giới hạn tên miền `100y.pages.dev` tại trang quản lý của CARTO.
+  Không thêm khóa, token hay mật khẩu nào khác vào code.
