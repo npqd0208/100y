@@ -727,11 +727,11 @@ body.offline .offline-pill{display:block}
 .mmn.d0 .bx{fill:url(#mmg);stroke:#bae6fd;stroke-width:2;stroke-opacity:.9}
 .mmn.d1 .bx{fill:color-mix(in srgb,var(--c) 20%,#0c1826);stroke-opacity:.85}
 .mmn .ac{fill:var(--c)}
-.mmn .tt{fill:#f1f6fa;font:600 13px "Be Vietnam Pro",sans-serif}
-.mmn.d1 .tt{font:700 14.5px "Be Vietnam Pro",sans-serif}
-.mmn.d0 .tt{font:700 19px "Be Vietnam Pro",sans-serif;fill:#fff}
-.mmn .ts{fill:#97adc2;font:500 11px "Be Vietnam Pro",sans-serif}
-.mmn.d1 .ts{font-size:11.5px;fill:#b5c7d8}.mmn.d0 .ts{font-size:12.5px;fill:#e0f2fe}
+.mmn .tt{fill:#f1f6fa;font:600 14px "Be Vietnam Pro",sans-serif}
+.mmn.d1 .tt{font:700 16px "Be Vietnam Pro",sans-serif}
+.mmn.d0 .tt{font:700 21px "Be Vietnam Pro",sans-serif;fill:#fff}
+.mmn .ts{fill:#a9bdd0;font:500 12px "Be Vietnam Pro",sans-serif}
+.mmn.d1 .ts{font-size:12.5px;fill:#c3d3e2}.mmn.d0 .ts{font-size:13.5px;fill:#e0f2fe}
 .mmn .kn circle{fill:#0b1622;stroke:var(--c);stroke-width:1.8;transition:fill .2s}
 .mmn .kn text{fill:var(--c);font:700 11px "Be Vietnam Pro",sans-serif}
 .mmn .kn.on circle{fill:var(--c)}.mmn .kn.on text{fill:#04121d;font-size:14px}
@@ -772,7 +772,8 @@ body.offline .offline-pill{display:block}
 }
 
 
-.mm-fx{position:absolute;left:16px;top:14px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:250px}
+.mm-fx{position:absolute;left:16px;top:12px;z-index:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - min(390px,42%) - 50px)}
+.mm-fx .fxh{width:100%}
 .mm-fx .fxh{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#facc15;font-weight:700}
 .mm-fx button{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;border:1px solid rgba(250,204,21,.35);background:rgba(22,20,8,.82);border-radius:12px;padding:6px 11px;cursor:pointer;animation:fxIn .5s cubic-bezier(.34,1.56,.64,1) both;transition:border-color .2s,transform .2s var(--ease),background .2s}
 .mm-fx button:hover,.mm-fx button.on{border-color:#facc15;background:rgba(60,50,8,.9);transform:translateX(3px)}
@@ -782,6 +783,7 @@ body.offline .offline-pill{display:block}
 .mmt{font-size:12px;margin:10px 0}.mmt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);text-align:left;padding:5px 6px 5px 0;border-bottom:1px solid var(--line-strong);font-weight:700}
 .mmt td{padding:6px 6px 6px 0;text-align:left;font-weight:500;color:#dbe7f3;vertical-align:top}.mmt td:first-child{color:#fff;font-weight:600}
 .mmt tr.hl td{background:rgba(250,204,21,.1);color:#fef3c7}
+@media (max-width:1600px){.mm-fx small{display:none}.mm-fx button{grid-template-columns:auto auto}.mm-fx strong{grid-row:auto;font-size:17px}}
 @media (max-width:760px){.mm-fx{top:8px;left:8px;right:8px;max-width:none;flex-direction:row;overflow-x:auto;scrollbar-width:none}.mm-fx .fxh{display:none}.mm-fx button{flex:none}.mm-fx small{display:none}}
 
 
@@ -1896,7 +1898,7 @@ const MM={t:'TP.HCM 2025–2050',s:'Tầm nhìn 100 năm · từ đô thị đ�
     d:['Dân số gồm thường trú, tạm trú trên 6 tháng và dân số quy đổi','Lao động qua đào tạo có bằng cấp, chứng chỉ trên 65%'],src:SRC_QD},
    {t:'Cơ cấu sử dụng đất',s:'Đất đô thị tăng, đất nông nghiệp giảm',dw:'15',
     tb:{h:['Khu vực (nghìn ha)','2030','2040','2050'],r:[['Đô thị','175–200','200–220','240–265'],['Khu chức năng','47–52','62–69','78–98'],['Nông thôn, nông nghiệp','295–330','245–265','185–205'],['Quốc phòng, an ninh','17,6–19,6','17,6–21,5','17,6–21,5']]},
-    d:['Đất xây dựng đô thị: dân dụng 50–55% (đơn vị ở 30–35%), ngoài dân dụng 45–50%','Khu trọng điểm phát triển đô thị 65.000–85.000 ha theo 4 trụ cột: đổi mới sáng tạo cốt lõi; công nghệ đột phá; hạ tầng nền tảng; chất lượng sống','Cây xanh công cộng 19.000–20.000 ha (2050)'],src:SRC_QD}]},
+    d:['Đất xây dựng đô thị: dân dụng 50–55% (đơn vị ở 30–35%), ngoài dân dụng 45–50%','Khu trọng điểm phát triển đô thị 65.000–85.000 ha, theo 4 trụ cột:','1. Đổi mới sáng tạo cốt lõi: dịch vụ số – AI, tài chính, sản xuất tiên tiến','2. Công nghệ đột phá: sinh học – dược, robot, kinh tế tầm thấp, trung tâm dữ liệu','3. Hạ tầng nền tảng: năng lượng, logistics, xây dựng','4. Chất lượng sống: du lịch, giải trí cao cấp, bán lẻ, giáo dục, y tế','Cây xanh công cộng 19.000–20.000 ha (2050)'],src:SRC_QD}]},
 
  {t:'② Mục tiêu & tầm nhìn',s:'Định vị theo từng mốc đến 2075',key:'goals',go:'scene:11',c:[
    {t:'Tầm nhìn 100 năm',s:'Đô thị toàn cầu, đáng sống',key:'vision',go:'year:6',d:['"Đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới"'],src:SRC_QD},
@@ -2044,11 +2046,11 @@ function mmHydrate(n,depth,par,col){n.id='n'+(mmIdx++);n.depth=depth;n.parent=pa
   if(n.from){const m=MK.find(x=>x.id===n.from);if(m){n.s=n.s||m.s;n.d=n.d||[m.d,...(m.li||[])];n.src=n.src||m.src;if(IMG[m.id])n.img=m.id;n.fu=m.fu;n.w8=m.w}}
   if(n.fromL){const l=LINKS.find(x=>x.id===n.fromL);if(l){n.d=[l.d,...l.li];n.src=l.src;n.img=l.id+'d';n.col=l.c}}
   if(n.fromP){const v=PROV[n.fromP];n.s='Hợp nhất từ '+v.m;n.k=[[fmt(v.p/1e6,2)+' triệu','Dân số'],[fmt(Math.round(v.a),0)+' km²','Diện tích'],[v.gr,'Tăng GRDP 2025']];n.d=v.rel;n.src=v.src}
-  if(n.c==='ZONES')n.c=[1,2,3,4,5,6,7,8,9,10].map(z=>{const Z=ZONES[z];return{t:z+'. '+MMZN[z-1],s:ZROLE[z],col:PAL[z],k:[[Z.p+' tr','Dân số dự kiến'],[Z.a+' ha','Diện tích'],[fmtD(Z.dens)+'/km²','Mật độ']],d:[Z.d,'Định hướng: '+Z.k],go:'zone:'+z,img:IMG['Z'+z]?'Z'+z:null,src:'QĐ 7308, tr.16–18'}});
+  if(n.c==='ZONES')n.c=[1,2,3,4,5,6,7,8,9,10].map(z=>{const Z=ZONES[z];return{t:z+'. '+MMZN[z-1],s:({5:'Tiểu vùng Bắc – Tây Bắc; Đông Nam',6:'Hóc Môn – Củ Chi; Nhà Bè – Hiệp Phước'})[z]||ZROLE[z],col:PAL[z],k:[[Z.p+' tr','Dân số dự kiến'],[Z.a+' ha','Diện tích'],[fmtD(Z.dens)+'/km²','Mật độ']],d:[Z.d,'Định hướng: '+Z.k],go:'zone:'+z,img:IMG['Z'+z]?'Z'+z:null,src:'QĐ 7308, tr.16–18'}});
   if(!n.img&&n.go&&n.go.startsWith('mark:')&&IMG[n.go.slice(5)])n.img=n.go.slice(5);
-  const F=depth===0?['700 19px','500 12.5px',296]:depth===1?['700 14.5px','500 11.5px',214]:['600 13px','500 11px',206];
+  const F=depth===0?['700 21px','500 13.5px',310]:depth===1?['700 16px','500 12.5px',236]:['600 14px','500 12px',220];
   n.w=F[2];n.tl=mmWrap(n.t,n.w-30-(n.c?14:0),F[0]+' "Be Vietnam Pro"',3);n.sl=n.s?mmWrap(n.s,n.w-30,F[1]+' "Be Vietnam Pro"',2):[];
-  n.lhT=depth===0?24:depth===1?19:17;n.lhS=depth===0?17:15;n.h=18+n.tl.length*n.lhT+(n.sl.length?n.sl.length*n.lhS+4:0);
+  n.lhT=depth===0?26:depth===1?21:18;n.lhS=depth===0?18:16;n.h=18+n.tl.length*n.lhT+(n.sl.length?n.sl.length*n.lhS+4:0);
   n.open=depth===0;n.px=null;
   if(Array.isArray(n.c))n.c.forEach((c,i)=>mmHydrate(c,depth+1,n,depth===0?MMCOL[i%MMCOL.length]:n.col))}
 function mmVisible(){const out=[];const w=n=>{out.push(n);if(n.open&&n.c)n.c.forEach(w)};w(MMR);return out}
@@ -2088,7 +2090,7 @@ function mmUpdate(focus){mmLayout();const vis=mmVisible(),ids=new Set(vis.map(n=
     if(busy)mmAnim=requestAnimationFrame(step)};mmAnim=requestAnimationFrame(step);
   if(focus)mmFocus(focus)}
 function mmBBox(n){let a=[n.x-n.w/2,n.y-n.h/2,n.x+n.w/2,n.y+n.h/2];if(n.open&&n.c)n.c.forEach(c=>{a=[Math.min(a[0],c.x-c.w/2),Math.min(a[1],c.y-c.h/2),Math.max(a[2],c.x+c.w/2),Math.max(a[3],c.y+c.h/2)]});return a}
-function mmStage(){const r=$('#mmStage').getBoundingClientRect(),pan=!$('#mmPanel').classList.contains('closed')&&innerWidth>760?Math.min(400,r.width*.42):0,bot=innerWidth<=760&&!$('#mmPanel').classList.contains('closed')?r.height*.42:0;return{W:r.width-pan,H:r.height-bot,r,L:innerWidth>760?268:0,T:innerWidth>760?0:64}}
+function mmStage(){const r=$('#mmStage').getBoundingClientRect(),pan=!$('#mmPanel').classList.contains('closed')&&innerWidth>760?Math.min(400,r.width*.42):0,bot=innerWidth<=760&&!$('#mmPanel').classList.contains('closed')?r.height*.42:0;return{W:r.width-pan,H:r.height-bot,r,L:0,T:($('#mmFx').offsetHeight||50)+16}}
 function mmCam(to,dur=600){const fr={...mmVS},t0=performance.now(),e=t=>1-Math.pow(1-t,3);const st=t=>{const u=RM?1:Math.min(1,(t-t0)/dur),k=e(u);mmVS.s=fr.s+(to.s-fr.s)*k;mmVS.x=fr.x+(to.x-fr.x)*k;mmVS.y=fr.y+(to.y-fr.y)*k;mmApply();if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function mmApply(){$('#mmVP').setAttribute('transform',`translate(${mmVS.x},${mmVS.y}) scale(${mmVS.s})`)}
 function mmFit(n,maxS){const {W,H,L,T}=mmStage(),b=n?mmBBox(n):(()=>{let a=[1e9,1e9,-1e9,-1e9];mmVisible().forEach(m=>{a=[Math.min(a[0],m.x-m.w/2),Math.min(a[1],m.y-m.h/2),Math.max(a[2],m.x+m.w/2),Math.max(a[3],m.y+m.h/2)]});return a})();
@@ -2113,7 +2115,7 @@ function mmSelect(n){mmSel=n;document.querySelectorAll('.mmn.sel').forEach(e=>e.
   const g=B.querySelector('[data-go]');if(g)g.onclick=()=>mmGo(n.go);const d=B.querySelector('[data-dw]');if(d)d.onclick=()=>openDwg(n.dw);
   B.querySelectorAll('.dwl').forEach(b=>b.onclick=()=>openDwg(b.dataset.dwg));
   if(mmMode==='list')mmListSync()}
-function mmClick(n,noToggle){if(n.c&&n.c.length&&!noToggle){n.open=!n.open;if(!n.open)(function cl(m){if(m.c&&Array.isArray(m.c))m.c.forEach(x=>{x.open=false;cl(x)})})(n);mmUpdate(n.open?n:null)}
+function mmClick(n,noToggle){const hn=document.querySelector('.mm-hint');hn&&hn.remove();if(n.c&&n.c.length&&!noToggle){n.open=!n.open;if(!n.open)(function cl(m){if(m.c&&Array.isArray(m.c))m.c.forEach(x=>{x.open=false;cl(x)})})(n);mmUpdate(n.open?n:null)}
   else if(noToggle&&n.c&&n.c.length&&!n.open){n.open=true;mmUpdate(n)}
   mmSelect(n);if(!n.c||!n.c.length||noToggle)mmFocus(n)}
 function mmSetAll(open){const w=n=>{if(n.c&&Array.isArray(n.c)){n.open=open||n.depth===0;n.c.forEach(w)}};w(MMR);mmUpdate();setTimeout(()=>mmFit(null,open?.9:1.1),open?650:420);if(mmMode==='list')mmList()}
@@ -2134,7 +2136,7 @@ function mmPlay(){if(mmTour)return mmStop();const L=MMR.c,steps=[];L.forEach(b=>
   const go=()=>{if(!mmTour)return;if(mmTour.i>=steps.length){mmStop();mmSetAll(false);mmSelect(MMR);return}const [n,a]=steps[mmTour.i];
     if(a==='open'){MMR.c.forEach(x=>{if(x!==n&&x.open){x.open=false;(function cl(m){if(m.c&&Array.isArray(m.c))m.c.forEach(y=>{y.open=false;cl(y)})})(x)}});n.open=true;mmUpdate();setTimeout(()=>mmFit(n,1.05),80);mmSelect(n)}
     else{mmSelect(n)}
-    $('#mmProg').style.width=((mmTour.i+1)/steps.length*100)+'%';mmTour.i++;mmTour.t=setTimeout(go,a==='open'?3600:2200)};go()}
+    $('#mmProg').style.width=((mmTour.i+1)/steps.length*100)+'%';mmTour.i++;mmTour.t=setTimeout(go,a==='open'?4500:3200)};go()}
 /* Tìm trong sơ đồ */
 function mmSearch(q){const R=$('#mmRes');q=norm(q.trim());if(!q){R.hidden=true;return}const hits=[];(function w(n){if(norm(n.t+' '+(n.s||'')).includes(q))hits.push(n);if(n.c&&Array.isArray(n.c))n.c.forEach(w)})(MMR);
   R.innerHTML=hits.slice(0,10).map((n,i)=>`<button data-i="${i}"><b>${esc(n.t)}</b><small>${esc(mmPath(n).slice(1,-1).map(m=>m.t).join(' › ')||'Gốc')}</small></button>`).join('')||'<div class="none">Không thấy nhánh phù hợp</div>';R.hidden=false;
