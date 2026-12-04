@@ -77,3 +77,10 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - Lớp mới: Đường sắt quốc gia, Quốc lộ (có số hiệu), Đường thủy nội địa cấp 1–6 (`gis/water08.geojson`), Nút giao & bến xe (`gis/nodes07.geojson`).
 - `ov/NN/{z}/{x}/{y}.webp`: 7 bản vẽ gốc (07, 08, 10–14) nắn theo tọa độ, cắt theo ranh TP, chọn trong tab Lớp → "Bản vẽ gốc chồng lên bản đồ".
 - Bỏ hai trục metro vẽ tay (Thủ Thiêm – Long Thành, trục vùng Bình Dương – BR-VT) vì đã có mạng số hóa từ bản vẽ 08.
+
+## Cập nhật 04/12/2026 (16h) – Bổ sung các phần còn thiếu
+- MRT/LRT khu trung tâm vẽ lại từ bản vẽ 08 ở độ phân giải 400dpi (nối qua ký hiệu ga), LRT tăng từ ~204 lên ~281 km; tuyến 2 tách khỏi tuyến 11 theo hành lang Bến Thành – Tham Lương.
+- `gis/nodes07.geojson`: 27/28 bến xe có tên (đọc từ chú thích "BX." trên bản vẽ 07).
+- 13 ga Metro số 1 có tên (vị trí gần đúng).
+- `gis/local07.geojson`: ~3.100 km đường tỉnh + đường cấp đô thị (chỉ hiện khi phóng to).
+- `gis/cross.geojson`: 83 điểm vượt sông (cầu/hầm) suy ra từ chỗ cao tốc, vành đai, quốc lộ, MRT, đường sắt cắt sông rộng.
