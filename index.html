@@ -1036,7 +1036,6 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   const [st,zj,wj,cj,pj]=await Promise.all([pickStyle(),fetch('gis/zones.geojson').then(r=>r.json()),fetch('gis/wards.geojson').then(r=>r.json()),fetch('gis/city.geojson').then(r=>r.json()),fetch('gis/provinces.geojson').then(r=>r.json()).catch(()=>({type:'FeatureCollection',features:[]}))]);
   REMOTE=st.remote;ZONEF=zj;WARDS=wj;CITY=cj;PROVF=pj;WARDS.features.forEach((f,i)=>{f.id=i;WIDX.set(i,f)});
   map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,maxBounds:[[104.8,7.6],[109.2,12.6]]});
-  window.__map=map;
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;await build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);intro()};
   map.on('load',go);map.on('styledata',go);map.on('idle',go);[3000,8000,15000].forEach(t=>setTimeout(go,t));
@@ -1056,7 +1055,7 @@ async function build(){
   const wz=['match',['get','zone'],11,PAL[3]];for(const z in PAL)wz.push(+z,PAL[z]);wz.push('#888');
   map.addSource('prov',{type:'geojson',data:PROVF});
   map.addLayer({id:'prov-fill',type:'fill',source:'prov',paint:{'fill-color':'#7dd3fc','fill-opacity':['case',['boolean',['feature-state','hover'],false],.16,['boolean',['feature-state','sel'],false],.2,0]}},SYM);
-  map.addLayer({id:'prov-line',type:'line',source:'prov',paint:{'line-color':'#8fb3cf','line-width':1.1,'line-dasharray':[3,2],'line-opacity':.45}},SYM);
+  map.addLayer({id:'prov-line',type:'line',source:'prov',paint:{'line-color':'#a9cde8','line-width':1.1,'line-dasharray':[3,2],'line-opacity':.45}},SYM);
   map.addLayer({id:'zone-fill',type:'fill',source:'zones',paint:{'fill-color':zc,'fill-opacity':0,'fill-opacity-transition':{duration:700}}},W);
   map.addLayer({id:'ward-fill',type:'fill',source:'wards',paint:{'fill-color':wz,'fill-opacity':0}},W);
   map.addLayer({id:'ward-line',type:'line',source:'wards',paint:{'line-color':'#cfe3f3','line-opacity':['interpolate',['linear'],['zoom'],8,.06,11,.3,14,.55],'line-width':['interpolate',['linear'],['zoom'],8,.3,12,1,15,1.6]}},SYM);
@@ -1420,7 +1419,8 @@ function regionCard(){const rows=[['hcm',HCM],...Object.entries(PROV)];
    <table class="ptab"><tr><th>Địa phương</th><th>Dân số</th><th>km²</th><th>Tăng GRDP</th></tr>${rows.map(([k,v])=>`<tr${k!=='hcm'?` data-pv="${k}"`:''}><td><b>${esc(v.n)}</b></td><td>${fmt(v.p/1e6,2)} tr</td><td>${fmt(Math.round(v.a),0)}</td><td>${esc(v.gr.replace('bình quân ','~').replace('/năm','*').replace('chưa công bố riêng','—'))}</td></tr>`).join('')}</table>
    <p style="font-size:12px;color:var(--mute)">Tăng trưởng GRDP ước năm 2025; (*) Đồng Tháp: bình quân 2021–2025. Bấm một dòng để mở thẻ tỉnh.</p>
    <div class="src">Diện tích, dân số: NQ 202/2025/QH15. Tăng trưởng: Cục Thống kê và UBND các tỉnh (ước 2025). TP.HCM 7,53%, hoặc 8,03% nếu không tính dầu thô.</div>`);
-  document.querySelectorAll('#iBody [data-pv]').forEach(r=>r.onclick=()=>openProv(r.dataset.pv))}
+  document.querySelectorAll('#iBody [data-pv]').forEach(r=>r.onclick=()=>openProv(r.dataset.pv));
+  setTimeout(()=>map.fitBounds([[105.5,9.6],[108.6,12.5]],{padding:pad(),pitch:is3d?25:0,bearing:0,duration:RM?0:1800}),60)}
 
 /* ============ TAB HẠ TẦNG: ẢNH + GIẢI THÍCH NGẮN ============ */
 let infraBuilt=false;
