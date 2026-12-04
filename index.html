@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>E-map Quy hoạch TP.HCM · 2025–2050</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%284%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%222.4%22%20d%3D%22M2%2017.5h20M8%204.5v13M16%204.5v13%22/%3E%3Cpath%20stroke-width%3D%221.4%22%20d%3D%22M8%205.5L3%2017.5M8%205.5l4%2012M16%205.5l-4%2012M16%205.5l5%2012%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -612,9 +615,40 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:99px;background:rgba(148,197,238,.25);transition:width .25s var(--ease),background .25s}
 .dots i.on{width:22px;background:var(--acc)}
 
+
+/* ===== Điểm đang chọn: nhãn nổi ===== */
+.maplibregl-marker{position:absolute;top:0;left:0;will-change:transform}
+.callout{pointer-events:none;transform-origin:50% 100%;animation:coIn .55s cubic-bezier(.34,1.56,.64,1) both}
+.callout .cb{display:flex;align-items:center;gap:9px;background:#f4f8fb;color:#06101a;border-radius:13px;padding:7px 12px 7px 8px;box-shadow:0 12px 30px -6px rgba(0,0,0,.6),0 0 0 3px var(--cc,#38bdf8);white-space:nowrap;max-width:min(320px,78vw)}
+.callout .cb i{width:10px;height:10px;border-radius:50%;background:var(--cc,#38bdf8);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--cc,#38bdf8) 30%,transparent)}
+.callout .cb span{display:flex;flex-direction:column;min-width:0}
+.callout b{font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.callout small{font-size:11px;color:#3d5468;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.callout .stem{width:2px;height:16px;margin:0 auto;background:linear-gradient(var(--cc,#38bdf8),transparent)}
+@keyframes coIn{0%{opacity:0;transform:translateY(14px) scale(.6)}100%{opacity:1;transform:none}}
+.info .hd.flash{animation:hdFlash 1s var(--ease)}
+@keyframes hdFlash{0%{background:rgba(56,189,248,.32)}100%{background:rgba(7,15,24,.55)}}
+button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
 /* Responsive Breakpoints */
 .ib{white-space:nowrap}
 @media (max-width:1180px){.brand p{display:none}}
+.bar{top:calc(14px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right))}
+.scenes{bottom:calc(14px + env(safe-area-inset-bottom));left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right))}
+@media (max-width:1100px){
+  .ib.story-btn span{display:none}.ib.story-btn{width:44px;padding:0;justify-content:center}
+  .srch{flex:1;width:auto;max-width:340px}.bar .sp{flex:0 0 0}
+  .brand h1{font-size:13.5px}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .info{width:340px}
+  .tl{width:250px}.card{width:196px}
+}
+@media (min-width:761px) and (max-width:900px){
+  .brand>div:last-child{display:none}.brand{padding:7px}
+  .tl{width:220px}.kb{grid-template-columns:1fr}.kb div:nth-child(n+3){display:none}
+  .info{width:320px}
+}
 @media (max-width:1200px){
   .info{width:350px}
   .left-dock{width:254px}
@@ -627,12 +661,13 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 @media (max-width:760px){
   .brand p,.srch kbd{display:none}
   .brand{padding:6px 11px 6px 6px}.brand h1{font-size:13.5px}.logo{width:30px;height:30px}
-  .bar{flex-wrap:wrap;gap:8px;left:10px;right:10px;top:10px}
-  .srch{order:9;width:100%}.srch input{height:40px}
+  .bar{flex-wrap:wrap;gap:8px;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top))}
+  .callout b{font-size:13px}.callout .cb{padding:6px 10px 6px 7px}
+  .srch{order:9;width:100%;max-width:none;flex:none}.srch input{height:42px;font-size:16px}
   .ib{height:40px;padding:0 11px}.ib.icon-only{width:40px}
   .left-dock.mobile-open{left:10px;right:10px;width:auto;top:106px;bottom:auto;max-height:52vh}
   .info{
-    left:10px;right:10px;width:auto;top:auto;bottom:226px;
+    left:10px;right:10px;width:auto;top:auto;bottom:calc(226px + env(safe-area-inset-bottom));
     max-height:46vh;border-radius:18px;
   }
   .info .hd{padding-top:18px;cursor:pointer}
@@ -641,12 +676,23 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
     width:36px;height:4px;border-radius:99px;background:rgba(148,197,238,.3);
   }
   .info.min .bd{display:none}.info.min .hd{border-bottom:0}
-  .info-reopen{top:auto;bottom:226px;right:10px}
+  .info-reopen{top:auto;bottom:calc(226px + env(safe-area-inset-bottom));right:10px}
   .ib.story-btn span{display:none}
   .st-hd{padding:14px 14px 6px}.st-hd h2{font-size:16px}.st-hd p{display:none}.st-rail{padding:8px 14px 10px;gap:10px}
-  .scenes{left:10px;right:10px;bottom:10px;height:auto;flex-direction:column;gap:7px;padding:6px;border-radius:16px}
+  .scenes{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));height:auto;flex-direction:column;gap:7px;padding:6px;border-radius:16px}
+  .info .bd p,.info li{font-size:14px}.met b{font-size:15px}
+  .left-dock.mobile-open{top:calc(110px + env(safe-area-inset-top))}
   .tl{width:auto;padding:7px 10px}.tl .row .lbl{display:none}.kb{display:none}.yr{font-size:19px}
   .card{width:172px;padding:9px 11px}.card .n{font-size:20px}.card .s{display:none}.navb{display:none}
+  .maplibregl-ctrl-bottom-right{display:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .bar{top:calc(8px + env(safe-area-inset-top))}.brand p{display:none}
+  .scenes{height:auto;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;flex-direction:row}
+  .tl{width:210px;padding:6px 9px;gap:4px}.kb,.tl .lbl{display:none}.yr{font-size:18px}.yrs button{height:22px;font-size:10px}
+  .card{width:170px;padding:7px 10px}.card .n{font-size:18px;margin-top:2px}.card .s{display:none}.navb{display:none}
+  .info{top:calc(62px + env(safe-area-inset-top));bottom:calc(112px + env(safe-area-inset-bottom));left:auto;right:10px;width:min(360px,46vw);max-height:none}
+  .left-dock.mobile-open{top:62px;bottom:112px;max-height:none;width:min(300px,42vw);right:auto}
   .maplibregl-ctrl-bottom-right{display:none}
 }
 </style>
@@ -1011,15 +1057,16 @@ function urbSvg(t,fill,big){const r=big?11:9;return `<svg xmlns="http://www.w3.o
 const ICONS={...Object.fromEntries(Object.keys(IP).map(k=>[k,badge(k)])),pole1:poleSvg(1),pole2:poleSvg(2),pole3:poleSvg(3),pole4:poleSvg(4),pole5:poleSvg(5),sat:satSvg,
  u2:urbSvg('2',0),u3:urbSvg('3',0),u2up:urbSvg('2',1),u2s:urbSvg('2',0,1)};
 const iconURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICONS[k]);
-function loadIcons(){return Promise.all(Object.keys(ICONS).map(k=>new Promise(res=>{const im=new Image(64,64);im.onload=()=>{try{map.addImage(k,im,{pixelRatio:2})}catch(e){}res()};im.onerror=res;im.src=iconURL(k)})))}
+const DPR=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||2)));
+function loadIcons(){return Promise.all(Object.keys(ICONS).map(k=>new Promise(res=>{const im=new Image();im.onload=()=>{try{const w=Math.round(im.naturalWidth*DPR/2),h=Math.round(im.naturalHeight*DPR/2),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);map.addImage(k,{width:w,height:h,data:new Uint8Array(x.getImageData(0,0,w,h).data.buffer)},{pixelRatio:DPR})}catch(e){try{map.addImage(k,im,{pixelRatio:2})}catch(_){}}res()};im.onerror=res;im.src=iconURL(k)})))}
 
 /* ============ NHÃN BẢN ĐỒ ============ */
-function textImage(lines){const pr=2,c=document.createElement('canvas'),x=c.getContext('2d');const f=l=>`${l.w||600} ${l.s}px "Be Vietnam Pro",sans-serif`;
+function textImage(lines){const pr=DPR,c=document.createElement('canvas'),x=c.getContext('2d');const f=l=>`${l.w||600} ${l.s}px "Be Vietnam Pro",sans-serif`;
   let w=0,h=0;for(const l of lines){x.font=f(l);w=Math.max(w,x.measureText(l.t).width);h+=l.s*1.3}
   const W=Math.ceil(w+10),H=Math.ceil(h+6);c.width=W*pr;c.height=H*pr;x.scale(pr,pr);x.textBaseline='top';x.lineJoin='round';let y=3;
   for(const l of lines){x.font=f(l);const xx=l.a==='center'?(W-x.measureText(l.t).width)/2:5;x.lineWidth=3.4;x.strokeStyle='rgba(5,14,22,.92)';x.strokeText(l.t,xx,y);x.fillStyle=l.c;x.fillText(l.t,xx,y);y+=l.s*1.3}
   return{width:c.width,height:c.height,data:new Uint8Array(x.getImageData(0,0,c.width,c.height).data.buffer)}}
-function addText(id,lines){if(!map.hasImage(id))map.addImage(id,textImage(lines),{pixelRatio:2})}
+function addText(id,lines){if(!map.hasImage(id))map.addImage(id,textImage(lines),{pixelRatio:DPR})}
 const REG=[['Vĩnh Long',106.18,9.98],['Tây Ninh',106.05,11.15],['Đồng Nai',107.15,11.05],['Lâm Đồng',107.75,11.45],['Đồng Tháp',106.15,10.45],['Campuchia',105.75,11.55],['Biển Đông',107.55,10.05],['Sông Sài Gòn',106.52,11.12],['Sông Đồng Nai',106.93,10.92]];
 function addLabels(){REG.forEach((r,i)=>addText('R_'+i,[{t:r[0],s:r[0].startsWith('Sông')?11:12.5,w:r[0].startsWith('Sông')?500:600,c:r[0].startsWith('Sông')||r[0]==='Biển Đông'?'#7cc4e8':'#8ea3b6'}]));
   map.addSource('reg',{type:'geojson',data:FC(REG.map((r,i)=>pt([r[1],r[2]],{l:'R_'+i})))});map.addLayer({id:'reg',type:'symbol',source:'reg',layout:{'icon-image':['get','l'],'icon-padding':6}})}
@@ -1107,6 +1154,15 @@ async function build(){
   map.addLayer({id:'ins-line',type:'line',source:'ins',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':['get','c'],'line-width':1.8,'line-dasharray':[2,1.6],'line-opacity':.95}});
   map.addLayer({id:'ins-end',type:'circle',source:'ins',filter:['==',['get','e'],1],paint:{'circle-radius':4,'circle-color':['get','c'],'circle-stroke-color':'#06101a','circle-stroke-width':2}});
   map.addLayer({id:'ins-lbl',type:'symbol',source:'ins',filter:['has','l'],layout:{'icon-image':['get','l'],'icon-padding':2}});
+  map.addSource('pop',{type:'geojson',data:FC([])});map.addSource('focus',{type:'geojson',data:FC([])});
+  map.addLayer({id:'pop-fill',type:'fill',source:'pop',paint:{'fill-color':['get','c'],'fill-opacity':0}},'pole-pulse');
+  map.addLayer({id:'pop-ext',type:'fill-extrusion',source:'pop',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-opacity':.62,'fill-extrusion-height':0,'fill-extrusion-vertical-gradient':true}},'pole-pulse');
+  map.addLayer({id:'pop-glow',type:'line',source:'pop',paint:{'line-color':['get','c'],'line-width':12,'line-blur':9,'line-opacity':0}},'pole-pulse');
+  map.addLayer({id:'pop-line',type:'line',source:'pop',paint:{'line-color':'#ffffff','line-width':2.4,'line-opacity':0}},'pole-pulse');
+  map.addLayer({id:'foc-shadow',type:'circle',source:'focus',paint:{'circle-radius':9,'circle-color':'#000','circle-opacity':.45,'circle-blur':.8}});
+  ['foc-ring1','foc-ring2'].forEach(id=>map.addLayer({id,type:'circle',source:'focus',paint:{'circle-radius':12,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':['get','c'],'circle-stroke-width':2.5,'circle-stroke-opacity':0}}));
+  map.addLayer({id:'foc-halo',type:'circle',source:'focus',paint:{'circle-radius':22,'circle-color':['get','c'],'circle-opacity':.28,'circle-blur':.55}});
+  map.addLayer({id:'foc-icon',type:'symbol',source:'focus',filter:['has','i'],layout:{'icon-image':['get','i'],'icon-size':1,'icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-translate':[0,0]}});
   addLabels();prepFlow();buildCards();buildYears();buildLayers();interact();setYear(0);
 }
 function satLinks(){const poles=MK.filter(m=>m.t==='pole');return MK.filter(m=>m.t==='sat').map(s=>{const p=poles.reduce((a,b)=>Math.hypot(b.ll[0]-s.ll[0],b.ll[1]-s.ll[1])<Math.hypot(a.ll[0]-s.ll[0],a.ll[1]-s.ll[1])?b:a);return line([s.ll,p.ll])})}
@@ -1123,6 +1179,7 @@ function tick(now){
       for(let j=0;j<f.N;j++){let u=(now/(f.kind==='link'?16000:22000)+j/f.N)%(f.pp?2:1);if(u>1)u=2-u;pts.push(pt(at(f,u),{c:f.col}))}}
       const s=map.getSource('flow');if(s)s.setData(FC(pts))}
     if(pulseOn&&map.getLayer('pole-pulse')){const u=(now%2600)/2600,g=[1,1.15,1.3,1.45,1.6,1.7,1.8][yi];map.setPaintProperty('pole-pulse','circle-radius',16+u*22*g);map.setPaintProperty('pole-pulse','circle-stroke-opacity',.7*(1-u))}}
+  if(FOC&&map)focTick(now);
   requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 
@@ -1277,7 +1334,7 @@ function intro(){const s=SC[0];map.jumpTo({...s.cam,zoom:s.cam.zoom-1.2,pitch:0,
   setTimeout(()=>{if(fromHash())return;let seen=null;try{seen=localStorage.getItem('hcm100_story')}catch(e){}if(!seen)openStory()},2400)}
 
 /* ============ TƯƠNG TÁC BẢN ĐỒ ============ */
-function clearWard(){if(selW!=null)map.setFeatureState({source:'wards',id:selW},{sel:false});selW=null;const s=map&&map.getSource('ins');s&&s.setData(FC([]));if(selP!=null){map.setFeatureState({source:'prov',id:selP},{sel:false});selP=null}}
+function clearWard(){unfocus();if(selW!=null)map.setFeatureState({source:'wards',id:selW},{sel:false});selW=null;const s=map&&map.getSource('ins');s&&s.setData(FC([]));if(selP!=null){map.setFeatureState({source:'prov',id:selP},{sel:false});selP=null}}
 let selP=null;
 function interact(){
   map.on('mousemove','ward-fill',e=>{const f=e.features[0];if(!f||map.queryRenderedFeatures(e.point,{layers:['pts']}).length)return;map.getCanvas().style.cursor='pointer';
@@ -1314,6 +1371,7 @@ function card(k,t,h,img){
   $('#iKick').textContent=k;$('#iTitle').textContent=t;
   $('#iBody').innerHTML=(img?hero(img):'')+h;
   info.classList.remove('min');
+  if(!RM){const hd=$('#infoHd');hd.classList.remove('flash');void hd.offsetWidth;hd.classList.add('flash')}
   $('#iBody').scrollTop=0;
   if(!RM)$('#iBody').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});
 }
@@ -1328,11 +1386,12 @@ function bindAll(){document.querySelectorAll('#iBody .rr[data-z]').forEach(b=>b.
 function openMark(d){if(!VIS[TYPES[d.t]]){VIS[TYPES[d.t]]=1;apply()}
   card(d.s,LBL[d.id]&&d.t!=='road'?LBL[d.id]:d.n,`<p>${esc(d.d)}</p>${d.li?`<ul>${d.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${futHtml(d.fu)}${d.w?`<div class="warn">${esc(d.w)}</div>`:''}<div class="src">Nguồn: ${esc(d.src)} · ${d.ll[1].toFixed(4)}° B, ${d.ll[0].toFixed(4)}° Đ</div>`,d.id);
   try{history.replaceState(null,'','#m='+d.id)}catch(e){}
+  clearWard();focusPoint(d.ll,ICONOF(d),LBL[d.id]||d.n,d.s,d.t==='pole'?'#38bdf8':d.t==='sat'?'#22d3ee':ICOL[ICONOF(d)]||'#38bdf8',d.id);
   map.flyTo({center:d.ll,zoom:Math.max(map.getZoom(),d.t==='road'?9.4:d.t==='pole'?10.5:12),pitch:is3d?55:0,padding:pad(),duration:1500});bindAll()}
-function openStation(i){const s=MSTA[i];card('Ga metro',s[0],hero('ms'+i)+`<p>${esc(s[3])}.</p><p>Metro số 1 (Bến Thành – Suối Tiên) đang vận hành; Metro số 2 (Bến Thành – Tham Lương) đang xây dựng.</p><div class="src">Vị trí ga gần đúng.</div>`,'METRO');map.flyTo({center:[s[1],s[2]],zoom:Math.max(map.getZoom(),13),padding:pad(),duration:1300})}
-function openUrb(n){const u=URB.find(x=>x[0]===n);if(!u)return;const a=u[3].replace('*',''),b=u[4].replace('*','');
+function openStation(i){const s=MSTA[i];card('Ga metro',s[0],hero('ms'+i)+`<p>${esc(s[3])}.</p><p>Metro số 1 (Bến Thành – Suối Tiên) đang vận hành; Metro số 2 (Bến Thành – Tham Lương) đang xây dựng.</p><div class="src">Vị trí ga gần đúng.</div>`,'METRO');clearWard();focusPoint([s[1],s[2]],'metro',s[0],'Ga metro · '+s[3],'#e11d48','ms'+i);map.flyTo({center:[s[1],s[2]],zoom:Math.max(map.getZoom(),13),padding:pad(),duration:1300})}
+function openUrb(n){const u=URB.find(x=>x[0]===n);if(!u)return;const a=u[3].replace('*',''),b=u[4].replace('*','');clearWard();focusPoint([u[1],u[2]],null,n,a!==b?`Loại ${a} → loại ${b} sau 2030`:`Đô thị loại ${a}`,'#ef4444');
   card('Hệ thống đô thị',n,`<div class="g2"><div class="met"><b>Loại ${a}</b><span>Đến năm 2030</span></div><div class="met"><b>Loại ${b}</b><span>Sau năm 2030</span></div></div><p>${a!==b?'Được định hướng nâng lên đô thị loại 2 sau năm 2030.':'Giữ nguyên loại đô thị.'}${u[3].includes('*')?' Chỉ tiêu được tính theo đô thị loại 1, đặc biệt.':''}</p><div class="src">Nguồn: bản vẽ 05 (QH20)</div>`)}
-function openZone(z){if(z===10)return openCD(true);const Z=ZONES[z];const ws=WARDS.features.filter(f=>(f.properties.zone===11?3:f.properties.zone)===z);const km=ws.reduce((s,f)=>s+f.properties.area,0);
+function openZone(z){if(z===10)return openCD(true);const Z=ZONES[z];{clearWard();const zf=ZONEF.features.filter(x=>x.properties.zone===z),big=zf.reduce((a,b)=>JSON.stringify(b.geometry).length>JSON.stringify(a.geometry).length?b:a);focusPoly(zf,[big.properties.lx,big.properties.ly],SN[z],'Vùng '+z+'/10 · '+Z.p+' triệu dân (dự kiến)',PAL[z],Z.ha>100000?9000:Z.ha>40000?6000:3500)}const ws=WARDS.features.filter(f=>(f.properties.zone===11?3:f.properties.zone)===z);const km=ws.reduce((s,f)=>s+f.properties.area,0);
   card(`Vùng quản trị ${z}/10 · ${ZROLE[z]}`,Z.n,`<div class="g2"><div class="met"><b>${Z.a} ha</b><span>Diện tích theo QĐ</span></div><div class="met"><b>${fmt(km,0)} km²</b><span>Tổng ${ws.length} phường, xã</span></div><div class="met"><b>${Z.p} tr</b><span>Dân số dự kiến</span></div><div class="met"><b>${fmtD(Z.dens)}</b><span>Người/km²</span></div></div>
    <p>${esc(Z.d)}</p><p><b>Định hướng:</b> ${esc(Z.k)}</p>${Z.w?`<div class="warn">${esc(Z.w)}</div>`:''}
    <div class="rk"><h4>${ws.length} phường, xã trong vùng</h4><div class="chips">${ws.map(o=>`<button data-w="${o.id}">${esc(o.properties.name.replace(/^(Phường|Xã) /,''))}</button>`).join('')}</div></div>
@@ -1341,6 +1400,7 @@ function openZone(z){if(z===10)return openCD(true);const Z=ZONES[z];const ws=WAR
   map.fitBounds([[Math.min(...bs.map(b=>b[0][0])),Math.min(...bs.map(b=>b[0][1]))],[Math.max(...bs.map(b=>b[1][0])),Math.max(...bs.map(b=>b[1][1]))]],{padding:pad(),pitch:is3d?45:0,duration:1500})}
 function openWard(id,fit=true){const f=WIDX.get(id);if(!f)return;clearWard();selW=id;map.setFeatureState({source:'wards',id},{sel:true});
   const p=f.properties,z=p.zone===11?3:p.zone,Z=ZONES[z];
+  focusPoly([f],[p.lx,p.ly],p.name,SN[z]+' · '+fmt(p.area,1)+' km²',PAL[z],p.area>150?2600:p.area>40?1600:900);map.setFeatureState({source:'wards',id},{sel:true});
   card(`${p.type} · Vùng ${z}: ${SN[z]}${p.zone===11?' (3B)':''}`,p.name,`<div class="g2"><div class="met"><b>${fmt(p.area)} km²</b><span>Diện tích (đo trên ranh)</span></div><div class="met"><b><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[z]};margin-right:6px"></i>${esc(SN[z])}</b><span>${esc(ZROLE[z])}</span></div></div>
     <div class="prev"><b>Hình thành từ:</b> ${esc(p.prev||'—')}</div><p style="margin-top:10px"><b>Định hướng của vùng:</b> ${esc(Z.k)}</p>${wardInsight(f)}
     <div class="src">Ranh giới: bản đồ hành chính sau sắp xếp (sapnhap.bando.com.vn, 11/3/2026). Mã ĐVHC ${esc(p.code)}. Vùng gán theo phần diện tích lớn nhất trên bản vẽ 17.</div>`);
@@ -1349,7 +1409,7 @@ function openWard(id,fit=true){const f=WIDX.get(id);if(!f)return;clearWard();sel
 function openLink(l){selLink=l.id;if(!VIS.links){VIS.links=1;apply()}map.setPaintProperty('links','line-opacity',['case',['==',['get','id'],l.id],1,.12]);map.setPaintProperty('links-glow','line-opacity',['case',['==',['get','id'],l.id],.55,.04]);
   card('Hệ liên kết chiến lược',l.n,`<p>${esc(l.d)}</p><ul>${l.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${hero(l.id+'d')}<div class="warn">Đường trên bản đồ là sơ đồ nối các cực và cửa ngõ mà liên kết đi qua, không phải tim tuyến.</div><div class="src">Nguồn: ${esc(l.src)}; bản vẽ 19</div>`,l.id)}
 function openMetro(m){card('Đường sắt',m.n,`<p><b>Trạng thái:</b> ${esc(m.st)}</p><div class="g2"><div class="met"><b>18 tuyến · ~960 km</b><span>MRT đến 2050</span></div><div class="met"><b>~450 km</b><span>LRT/tramway đến 2050</span></div></div><p>Hướng tuyến, nhà ga xác định ở quy hoạch chuyên ngành và phân khu.</p><div class="src">Nguồn: QĐ 7308, tr.57; bản vẽ 08, 20. Tuyến 1, 2 theo tọa độ gần đúng; tuyến còn lại là sơ đồ.</div>`,'METRO')}
-function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);
+function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);if(fl&&f){clearWard();focusPoly([f],[f.properties.lx,f.properties.ly],'Đặc khu Côn Đảo','Vùng 10 · đảo xanh, di sản',PAL[10],900)}
   card('Vùng 10 · Trung tâm vệ tinh','Đặc khu Côn Đảo',hero('Z10')+`<div class="g2"><div class="met"><b>7.500–8.100 ha</b><span>Diện tích theo QĐ</span></div><div class="met"><b>65–70 nghìn</b><span>Dân số dự kiến</span></div></div><p>Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử, nghỉ dưỡng chất lượng cao, bảo tồn thiên nhiên; gắn quốc phòng, an ninh; đảo xanh phát thải thấp.</p><div class="fut"><h4>2050</h4>Cảng hàng không Côn Đảo cấp 4E, công suất thiết kế 5 triệu khách/năm.</div><div class="src">Nguồn: QĐ 7308, tr.14, 18, 55</div>`);
   if(fl&&f)map.fitBounds(bbox(f.geometry),{padding:pad(),pitch:is3d?45:0,duration:2000})}
 
@@ -1370,6 +1430,35 @@ function wardsCard(){const n={P:0,X:0};WARDS.features.forEach(f=>f.properties.ty
   const big=[...WARDS.features].sort((a,b)=>b.properties.area-a.properties.area).slice(0,6);
   card('Hành chính','168 phường, xã, đặc khu',`<div class="g2"><div class="met"><b>${n.P} phường</b><span>${n.X} xã · 1 đặc khu</span></div><div class="met"><b>${fmt(WARDS.features.reduce((s,f)=>s+f.properties.area,0),0)} km²</b><span>Tổng diện tích đo trên ranh</span></div></div><p>Chạm vào bất kỳ đâu trên bản đồ để biết phường, xã đó thuộc vùng nào và được sáp nhập từ đâu. Gõ tên vào ô tìm kiếm để bay tới.</p><div class="rk"><h4>Lớn nhất theo diện tích</h4><div class="chips">${big.map(o=>`<button data-w="${o.id}">${esc(o.properties.name)} · ${fmt(o.properties.area,0)} km²</button>`).join('')}</div></div><div class="src">Ranh giới: Bản đồ đơn vị hành chính sau sắp xếp (sapnhap.bando.com.vn), bản 11/3/2026, qua dự án vietnamese-provinces-database (MIT).</div>`);bindAll()}
 
+
+
+/* ============ LÀM NỔI ĐIỂM / VÙNG ĐANG CHỌN ============ */
+let FOC=null,FMK=null;
+const eob=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function callout(ll,title,sub,col,lift){if(FMK){FMK.remove();FMK=null}
+  const el=document.createElement('div');el.className='callout';el.style.setProperty('--cc',col);
+  el.innerHTML=`<div class="cb"><i></i><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></div><div class="stem"></div>`;
+  FMK=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-(lift||0)]}).setLngLat(ll).addTo(map)}
+function dimPts(id){const o=id?['case',['==',['get','id'],id],1,.38]:1;map.setPaintProperty('pts','icon-opacity',o);map.setPaintProperty('pts-lbl','icon-opacity',id?['case',['==',['get','id'],id],0,.38]:1)}
+function unfocus(){FOC=null;if(FMK){FMK.remove();FMK=null}if(!map||!map.getSource('focus'))return;map.getSource('focus').setData(FC([]));map.getSource('pop').setData(FC([]));dimPts(null);
+  ['pop-glow','pop-line'].forEach(l=>map.setPaintProperty(l,'line-opacity',0));map.setPaintProperty('pop-fill','fill-opacity',0);map.setPaintProperty('pop-ext','fill-extrusion-height',0)}
+function focusPoint(ll,icon,title,sub,col,id){unfocus();col=col||'#38bdf8';
+  map.getSource('focus').setData(FC([pt(ll,icon?{i:icon,c:col}:{c:col})]));if(id)dimPts(id);
+  callout(ll,title,sub,col,icon?40:18);FOC={k:'pt',t0:performance.now(),icon:!!icon}}
+function focusPoly(feats,ll,title,sub,col,H){unfocus();col=col||'#38bdf8';
+  map.getSource('pop').setData(FC(feats.map(f=>({type:'Feature',properties:{c:col},geometry:f.geometry}))));
+  callout(ll,title,sub,col,6);FOC={k:'poly',t0:performance.now(),H:H||1500}}
+function focTick(now){const t=(now-FOC.t0)/1000,a=Math.min(1,t/.75),e=eob(a);
+  if(FOC.k==='pt'){
+    if(FOC.icon){map.setLayoutProperty('foc-icon','icon-size',a<1?.4+e*1.05:1.45+Math.sin(t*3)*.04);map.setPaintProperty('foc-icon','icon-translate',[0,-Math.min(1,e)*16-Math.sin(t*3)*2])}
+    map.setPaintProperty('foc-shadow','circle-radius',8+Math.min(1,e)*5);
+    [0,.5].forEach((ph,i)=>{const u=((t/1.8)+ph)%1;map.setPaintProperty('foc-ring'+(i+1),'circle-radius',14+u*46);map.setPaintProperty('foc-ring'+(i+1),'circle-stroke-opacity',.85*(1-u))});
+    map.setPaintProperty('foc-halo','circle-radius',20+Math.sin(t*3)*3)}
+  else{const p=.5+.5*Math.sin(t*3.2);
+    if(a<1||t<1.2)map.setPaintProperty('pop-ext','fill-extrusion-height',FOC.H*Math.max(0,e));
+    map.setPaintProperty('pop-glow','line-opacity',.35+.45*p);map.setPaintProperty('pop-line','line-opacity',.95);
+    map.setPaintProperty('pop-fill','fill-opacity',is3d?0:.18+.14*p)}
+  if(t>1.2&&RM)FOC.t0=now-1200}
 
 /* ============ KHOẢNG CÁCH & "NƠI NÀY TRONG QUY HOẠCH" ============ */
 const hv=(a,b)=>{const t=Math.PI/180,dA=(b[1]-a[1])*t,dO=(b[0]-a[0])*t,x=Math.sin(dA/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin(dO/2)**2;return 12742*Math.asin(Math.sqrt(x))};
@@ -1402,8 +1491,8 @@ function locator(sel,W=360,H=200,mini=false){const b=mini&&sel?(()=>{const f=PRO
     h+=`<text x="${X(106.78).toFixed(0)}" y="${Y(10.72).toFixed(0)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbeafe">TP.HCM</text>`}
   return `<svg class="${mini?'':'loc'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid ${mini?'slice':'meet'}" role="img" aria-label="Vị trí">${mini?`<rect width="${W}" height="${H}" fill="#081420"/>`:''}${h}</svg>`}
 function openProv(id,fit=true){const v=PROV[id];if(!v)return;clearWard();const f=PROVF.features.find(x=>x.properties.id===id);
-  if(f){selP=f.id;map.setFeatureState({source:'prov',id:f.id},{sel:true})}
   if(!VIS.prov){VIS.prov=1;apply()}
+  if(f){selP=f.id;map.setFeatureState({source:'prov',id:f.id},{sel:true});focusPoly([f],PLAB[id],'Tỉnh '+v.n,fmt(v.p/1e6,2)+' triệu dân · '+fmt(Math.round(v.a),0)+' km²','#38bdf8',14000)}
   const dens=v.p/v.a,hd=HCM.p/HCM.a,gm=v.gate&&MK.find(m=>m.id===v.gate);
   card(v.bd?'Tỉnh giáp TP.HCM · sau sắp xếp 2025':'Tỉnh trong vùng liên kết','Tỉnh '+v.n,locator(id)+`<div class="g2"><div class="met"><b>${fmt(v.a,2)} km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>${fmt(v.p/1e6,2)} triệu</b><span>Dân số</span></div><div class="met"><b>${fmtD(dens)}/km²</b><span>Mật độ · TP.HCM ${fmtD(hd)}/km²</span></div><div class="met"><b>${esc(v.gr)}</b><span>Tăng GRDP · ${esc(v.grn)}</span></div></div>
    <div class="prev"><b>Hợp nhất từ:</b> ${esc(v.m)}</div>
