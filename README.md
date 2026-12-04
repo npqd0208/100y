@@ -92,3 +92,6 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 ## Cập nhật 04/12/2026 (21h) – Vẽ tay chỗ còn thiếu, bấm đâu cũng hiện tuyến
 - Vẽ tay (chấm từng điểm trên ảnh gốc 300 dpi) 21 đoạn: Vành đai 4 phía Đông (Tân Uyên → Long Thành → Phú Mỹ), Vành đai 5 (Tân Hải), QL13, QL13B (4 đoạn), QL13C, QL22, QL22C, QL51, QL56, QL56B, MRT số 2 (Bến Thành – Tham Lương), MRT số 5, đường sắt quốc gia qua Tân Kiên. Thuộc tính `fill:2`.
 - Bấm ga Metro số 1, ga MRT (chấm trắng), nút giao, bến xe, điểm vượt sông, tuyến metro: luôn làm nổi tuyến liên quan (mỗi tuyến đúng màu của nó).
+- Nối 71 đoạn LRT/MRT vùng ven (Củ Chi, Hóc Môn, Bình Dương, Cần Giờ…) bằng cách dò theo màu tuyến giữa các ký hiệu ga liền kề (`fill:3`).
+- Ẩn 238 ký hiệu "ga" không nằm gần tuyến nào (đa số là ký hiệu khác bị nhận nhầm); còn 611 ga, ga nào bấm vào cũng làm nổi tuyến đi qua.
+- Kiểm tra tự động (MapLibre giả lập): bấm thử toàn bộ 102 nút giao, 28 bến xe, 110 điểm vượt sông, 300 ga → chỉ 1 nút giao không tìm được tuyến gần.
