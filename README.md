@@ -44,3 +44,10 @@ Chạy thử tại máy: `python3 -m http.server 8000` rồi mở http://localho
 - Hồ sơ bản vẽ ghi "đang rà soát, hoàn thiện để đóng dấu xác nhận". Nên đối chiếu với bản chính thức trước khi dùng cho mục đích công bố.
 
 Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
+
+## Cập nhật lớn (12/2026)
+- **Hiểu nhanh**: 9 chương ngắn giải thích ý nghĩa quy hoạch 100 năm, mỗi chương mở đúng lớp bản đồ.
+- **Tab Hạ tầng**: mọi cực, vệ tinh, sân bay, cảng, cửa ngõ, ga, dự án, hệ liên kết đều có ảnh hoặc trích bản vẽ (03, 07, 11, 18, 19, 20, 21, 26) kèm một dòng giải thích.
+- **5 tỉnh lân cận** (`gis/provinces.geojson`, rút gọn từ cùng nguồn ranh giới): diện tích, dân số theo NQ 202/2025/QH15; GRDP ước 2025 theo Cục Thống kê và UBND tỉnh.
+- **Nơi này trong quy hoạch**: chọn một phường, xã để xem khoảng cách tới cực động lực, vệ tinh, hai sân bay, metro, ga, cảng (vẽ trực tiếp trên bản đồ).
+- Lăn chuột dọc để cuộn ngang các dải thẻ; kéo bằng chuột; liên kết chia sẻ `#w=<mã phường>`, `#p=<tỉnh>`, `#m=<điểm>`.
