@@ -675,8 +675,8 @@ button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-col
 .dv-load.done{opacity:0}
 .hero .dwl{float:right;border:0;background:none;color:var(--acc2);font-weight:600;font-size:11px;cursor:pointer;padding:0 0 0 8px}
 .hero .dwl:hover{text-decoration:underline}
-.mrtg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 8px}.mrtg span{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--mute);font-weight:600}.mrtg i{width:12px;height:4px;border-radius:2px;flex:none}
-.rdb{display:inline-block;width:26px;height:8px;border-radius:3px;background:#16a34a;position:relative;flex:none}.rdb b{position:absolute;left:2px;right:2px;top:3px;height:2px;background:#ef4444}.rdb.pl{opacity:.7}.rdb.pl b{background:repeating-linear-gradient(90deg,#fca5a5 0 4px,transparent 4px 7px)}.rdb.sm{width:18px}
+.mrtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px;margin:6px 0 8px}.mrtg span{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--mute);font-weight:600}.mrtg i{width:12px;height:4px;border-radius:2px;flex:none}
+.lg .rdb{flex:none;width:26px}.lg .rdb.sm{width:18px}.rdb{display:inline-block;width:26px;height:8px;border-radius:3px;background:#16a34a;position:relative;flex:none}.rdb b{position:absolute;left:2px;right:2px;top:3px;height:2px;background:#ef4444}.rdb.pl{opacity:.7}.rdb.pl b{background:repeating-linear-gradient(90deg,#fca5a5 0 4px,transparent 4px 7px)}.rdb.sm{width:18px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}.btnrow .btn-dwg{margin:6px 0 0}
 .btn-dwg{display:inline-flex;align-items:center;gap:7px;margin:10px 0 2px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.1);color:var(--acc2);border-radius:10px;padding:8px 12px;font-weight:600;font-size:12.5px;cursor:pointer}
 .btn-dwg:hover{background:rgba(56,189,248,.2)}
@@ -1748,7 +1748,7 @@ function bbox(g){let a=[999,999,-999,-999];const w=c=>{if(typeof c[0]==='number'
 /* ============ THẺ PHÂN TÍCH BÊN PHẢI ============ */
 const info=$('#info');
 function showInfoPanel(){info.classList.remove('closed');$('#infoReopen').classList.remove('show')}
-function hideInfoPanel(){info.classList.add('closed');$('#infoReopen').classList.add('show')}
+function hideInfoPanel(){info.classList.add('closed');clearInfraSel();$('#infoReopen').classList.add('show')}
 $('#infoReopen').onclick=showInfoPanel;
 const syncSheet=()=>document.body.classList.toggle('sheet',narrow()&&!info.classList.contains('min')&&!info.classList.contains('closed'));
 new MutationObserver(syncSheet).observe(info,{attributes:true,attributeFilter:['class']});addEventListener('resize',syncSheet);
@@ -1840,7 +1840,7 @@ function callout(ll,title,sub,col,lift){if(FMK){FMK.remove();FMK=null}
   el.innerHTML=`<div class="ci"><div class="cb"><i></i><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></div><div class="stem"></div></div>`;
   FMK=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-(lift||0)]}).setLngLat(ll).addTo(map)}
 function dimPts(id){if(!map.getLayer('pts'))return;map.setPaintProperty('pts','icon-opacity',id?['case',['==',['get','id'],id],0,.4]:1);map.setPaintProperty('pts-lbl','icon-opacity',id?['case',['==',['get','id'],id],0,.4]:1)}
-function unfocus(){FOC=null;if(FMK){FMK.remove();FMK=null}if(FPT){FPT.remove();FPT=null}if(!map||!map.getSource('pop'))return;
+function unfocus(){FOC=null;clearInfraSel();if(FMK){FMK.remove();FMK=null}if(FPT){FPT.remove();FPT=null}if(!map||!map.getSource('pop'))return;
   if(unfocus._d)dimPts(null);unfocus._d=0;
   if(unfocus._p){map.getSource('pop').setData(FC([]));map.setPaintProperty('pop-ext','fill-extrusion-height',0);['pop-glow','pop-line'].forEach(l=>map.setPaintProperty(l,'line-opacity',0));map.setPaintProperty('pop-fill','fill-opacity',0)}unfocus._p=0}
 function focusPoint(ll,icon,title,sub,col,id){unfocus();col=col||'#38bdf8';

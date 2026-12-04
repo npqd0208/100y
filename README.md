@@ -63,3 +63,10 @@ Tệp PDF và ảnh bản vẽ gốc **không** được đưa vào repo.
 - Cấu trúc theo sơ đồ tư duy của người dùng: 8 nhánh (① Phạm vi & quy mô → Điều 2 · Tổ chức thực hiện), công thức nhớ 1 · 3 · 5-5-5-10 · 27 · 8+5, chi tiết theo QĐ 7308 và KH 643.
 - Dữ liệu ở hằng `MM` trong `index.html` (mỗi nút: `t` tên, `s` dòng phụ, `k` số liệu, `d` gạch đầu dòng, `tb` bảng, `go` hành động trên bản đồ, `dw` bản vẽ gốc).
 - Hai chế độ: Sơ đồ (bung nhánh có hoạt ảnh, kéo, phóng to) và Danh sách (mặc định trên điện thoại). Có Kể chuyện tự động, Mở hết, Thu gọn, tìm kiếm.
+
+## Cập nhật 04/12/2026 (chiều) – Hạ tầng số hóa & chế độ Thẻ
+- `gis/road07.geojson`: cao tốc, vành đai (dải xanh viền đỏ; nét liền = hiện trạng/cải tạo, nét đứt = xây mới), quốc lộ – số hóa từ bản vẽ 07, gắn mã CT.01…CT.41, VĐ2…VĐ5, 51C.
+- `gis/rail08.geojson`, `gis/stations08.geojson`: 16 nhóm màu MRT, 14 LRT, đường sắt quốc gia quy hoạch/hiện trạng, 849 điểm ga – số hóa từ bản vẽ 08.
+- Khớp tọa độ: đa thức bậc 2 theo bờ biển, ranh giới, sông (rms ~0,36 km); kiểm tra Tân Sơn Nhất lệch < 0,4 km.
+- Thêm sân bay Côn Đảo (thực tế), Đất Đỏ, Gò Găng, Dầu Tiếng (gần đúng), hầm vượt biển Cần Giờ – Vũng Tàu.
+- Sơ đồ tư duy có chế độ **Thẻ** (mặc định): mỗi lần một tầng, breadcrumb, ← → chuyển ý, vuốt trên điện thoại.
