@@ -1332,14 +1332,14 @@ async function addInfra(){
   map.addSource('rd',{type:'geojson',data:d});map.addSource('rl',{type:'geojson',data:r});map.addSource('rls',{type:'geojson',data:st});map.addSource('ww',{type:'geojson',data:ww});map.addSource('nd',{type:'geojson',data:nd});
   map.addSource('rdham',{type:'geojson',data:FC([line(HAM_CGVT,{n:'Hầm vượt biển Cần Giờ – Vũng Tàu',k:'ham'})])});
   const Z=(a,b,c)=>['interpolate',['linear'],['zoom'],7,a,10,b,13,c];
-  const L=(id,src,filter,paint,lay,extra)=>map.addLayer(Object.assign({id,type:'line',source:src,filter,layout:Object.assign({visibility:'none','line-join':'round','line-cap':'round'},lay||{}),paint},extra||{}),B);
+  const L=(id,src,filter,paint,lay,extra)=>map.addLayer(Object.assign({id,type:'line',source:src},filter?{filter}:{},{layout:Object.assign({visibility:'none','line-join':'round','line-cap':'round'},lay||{}),paint},extra||{}),B);
   // Đường thủy (dưới cùng)
-  L('ww','ww',null,{'line-color':['match',['get','lv'],1,WW_C[1],2,WW_C[2],3,WW_C[3],4,WW_C[4],5,WW_C[5],WW_C[6]],'line-width':['match',['get','lv'],1,Z(1.6,2.6,4),2,Z(1.4,2.2,3.4),Z(.8,1.4,2.4)],'line-dasharray':[2,1.4],'line-opacity':.95},{'line-cap':'butt'});
+  L('ww','ww',null,{'line-color':['match',['get','lv'],1,WW_C[1],2,WW_C[2],3,WW_C[3],4,WW_C[4],5,WW_C[5],WW_C[6]],'line-width':['interpolate',['linear'],['zoom'],7,['match',['get','lv'],1,1.6,2,1.4,.8],10,['match',['get','lv'],1,2.6,2,2.2,1.4],13,['match',['get','lv'],1,4,2,3.4,2.4]],'line-dasharray':[2,1.4],'line-opacity':.95},{'line-cap':'butt'});
   // Quốc lộ: chỉ hiện khi phóng to
   L('rd-ql0','rd',['==',['get','k'],'ql0'],{'line-color':'#fca5a5','line-width':Z(.6,1.3,2.4),'line-opacity':.85},null,{minzoom:9.3});
   L('rd-ql1','rd',['==',['get','k'],'ql1'],{'line-color':'#fca5a5','line-width':Z(.6,1.3,2.4),'line-opacity':.85,'line-dasharray':[2.4,1.6]},{'line-cap':'butt'},{minzoom:9.3});
   // Cao tốc, vành đai: nhánh nối chỉ hiện khi phóng to; vành đai nghiên cứu mảnh, xám
-  const W=['match',['get','cls'],'r',Z(2.4,3.6,6),'x',Z(1.8,2.8,4.6),'s',Z(1,1.6,2.6),Z(.8,1.4,2.4)];
+  const M=(r,x,st,u)=>['match',['get','cls'],'r',r,'x',x,'s',st,u];const W=['interpolate',['linear'],['zoom'],7,M(2.4,1.8,1,.8),10,M(3.6,2.8,1.6,1.4),13,M(6,4.6,2.6,2.4)];
   L('rd-s','rd',['==',['get','cls'],'s'],{'line-color':['get','c'],'line-width':W,'line-opacity':.8,'line-dasharray':[1.2,1.6]},{'line-cap':'butt'});
   L('rd-xu','rd',['all',['==',['get','k'],'ct0'],['==',['get','cls'],'u']],{'line-color':['get','c'],'line-width':W,'line-opacity':.8},null,{minzoom:10});
   L('rd-pu','rd',['all',['==',['get','k'],'ct1'],['==',['get','cls'],'u']],{'line-color':['get','c'],'line-width':W,'line-opacity':.8,'line-dasharray':[2.2,1.3]},{'line-cap':'butt'},{minzoom:10});
