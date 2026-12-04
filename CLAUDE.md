@@ -20,3 +20,10 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
 - Khóa CARTO (nền bản đồ) là khóa công khai dùng phía trình duyệt, được giữ trong `index.html`
   theo quyết định của chủ repo. Khóa được giới hạn tên miền `100y.pages.dev` tại trang quản lý của CARTO.
   Không thêm khóa, token hay mật khẩu nào khác vào code.
+
+### Cấu hình Cloudflare Pages hiện tại (đã chỉnh trên dashboard)
+- Production branch: `main` (tự build khi push).
+- Preview branch: chỉ `redesign` được build. Push lên `dev` hay branch khác KHÔNG tốn lượt build.
+- Build watch paths: include `*`, exclude `*.md`, `LICENSE`. Push chỉ sửa tài liệu không build.
+- Vì vậy: commit và push `dev` thoải mái để lưu; mỗi lần "deploy" (merge vào `main`) tốn 1 lượt.
+  Muốn xem thử trước khi lên `main` thì đẩy lên `redesign` (thêm 1 lượt), chỉ làm khi tôi yêu cầu.
