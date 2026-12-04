@@ -1434,7 +1434,7 @@ function setOverlay(d,o){if(o!=null)OV.o=o;if(d!=null)OV.d=d;Object.keys(OVD).fo
   if(OV.d){const id='ov-'+OV.d;if(!map.getSource(id)){map.addSource(id,{type:'raster',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'ov/'+OV.d+'/{z}/{x}/{y}.webp'],tileSize:256,minzoom:8,maxzoom:12,bounds:[106.3,10.3,107.62,11.62]});
       map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':OV.o,'raster-fade-duration':200}},map.getLayer('ww')?'ww':map.getLayer('metro-case')?'metro-case':undefined)}
     map.setPaintProperty(id,'raster-opacity',OV.o)}
-  const s=$('#ovSel');if(s&&s.value!==OV.d)s.value=OV.d;legend()}
+  const s=$('#ovSel');if(s&&s.value!==OV.d)s.value=OV.d;if(d!=null)apply();else legend()}
 function openInfraSummary(){if(!INFRA.road){document.body.dataset.infraPending=1;return}delete document.body.dataset.infraPending;
   const R=INFRA.rail.features,D=INFRA.road.features,K=k=>kmOf(R.filter(f=>f.properties.k===k)),C=k=>kmOf(D.filter(f=>f.properties.k===k));
   card('Hạ tầng giao thông','Bản đồ đã vẽ những gì?',`<div class="g2"><div class="met"><b>~${fmt(K('mrt'),0)} / 960 km</b><span>MRT (16 nhóm màu / 18 tuyến)</span></div><div class="met"><b>~${fmt(K('lrt'),0)} / 450 km</b><span>LRT, Tramway</span></div><div class="met"><b>~${fmt(K('rail'),0)} km</b><span>Đường sắt quốc gia quy hoạch</span></div><div class="met"><b>~${fmt(C('ct0')+C('ct1'),0)} km</b><span>Cao tốc, vành đai (cả ngoài ranh)</span></div><div class="met"><b>~${fmt(C('ql0')+C('ql1'),0)} km</b><span>Quốc lộ</span></div><div class="met"><b>~${fmt(kmOf(INFRA.ww.features),0)} km</b><span>Đường thủy nội địa</span></div><div class="met"><b>${INFRA.nodes.features.filter(f=>f.properties.k==='N').length} · ${INFRA.nodes.features.filter(f=>f.properties.k==='B').length}</b><span>Nút giao khác mức · bến xe</span></div><div class="met"><b>6</b><span>Sân bay, cảng hàng không</span></div><div class="met"><b>7</b><span>Bản vẽ gốc chồng được lên bản đồ</span></div></div>
@@ -1657,7 +1657,7 @@ function apply(){
   let activeCnt=0;
   document.querySelectorAll('.lay').forEach(b=>{const on=!!VIS[b.dataset.k];if(on)activeCnt++;b.setAttribute('aria-pressed',on)});
   $('#layCount').textContent=activeCnt;
-  map.setPaintProperty('zone-fill','fill-opacity',VIS.d3?0:VIS.zones?.36:(scene===10?0:.1));
+  map.setPaintProperty('zone-fill','fill-opacity',VIS.d3||OV.d?0:VIS.zones?.36:(scene===10?0:.1));
   map.setPaintProperty('ward-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.55,['boolean',['feature-state','hover'],false],.34,scene===10?.2:0]);
   setV('zone-line',VIS.zones);setV('zone-3d',VIS.d3);setV('bld-3d',is3d&&!VIS.d3);setV('zlab',VIS.zlab);
   setV('ward-line',VIS.wards);setV('wlab',VIS.wards);
