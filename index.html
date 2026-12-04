@@ -1634,7 +1634,9 @@ function addLabels(){REG.forEach((r,i)=>addText('R_'+i,[{t:r[0],s:r[0].startsWit
   map.addSource('reg',{type:'geojson',data:FC(REG.map((r,i)=>pt([r[1],r[2]],{l:'R_'+i})))});map.addLayer({id:'reg',type:'symbol',source:'reg',layout:{'icon-image':['get','l'],'icon-padding':6}})}
 
 /* ============ KHỞI TẠO BẢN ĐỒ ============ */
-const STYLES=['https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json','https://tiles.openfreemap.org/styles/dark'];
+const CARTO_KEY='cb1_5l2g_1_895d6d1192ac3d0e3a8dc727';
+const withKey=u=>/cartocdn\.com/.test(u)&&!/[?&]key=/.test(u)?u+(u.includes('?')?'&':'?')+'key='+CARTO_KEY:u;
+const STYLES=[withKey('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'),'https://tiles.openfreemap.org/styles/dark'];
 const LOCAL={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0b141c'}}]};
 async function pickStyle(){for(const u of STYLES){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);if(r.ok)return{style:await r.json(),remote:true}}catch(e){}}return{style:LOCAL,remote:false}}
 const HOME={center:[106.86,10.86],zoom:8.55,pitch:45,bearing:-12};
@@ -1644,7 +1646,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   if(!window.maplibregl){$('#loading .ld-txt').textContent='Không tải được thư viện bản đồ. Kiểm tra kết nối mạng.';return}
   const [st,zj,wj,cj,pj]=await Promise.all([pickStyle(),fetch('gis/zones.geojson').then(r=>r.json()),fetch('gis/wards.geojson').then(r=>r.json()),fetch('gis/city.geojson').then(r=>r.json()),fetch('gis/provinces.geojson').then(r=>r.json()).catch(()=>({type:'FeatureCollection',features:[]}))]);
   REMOTE=st.remote;ZONEF=zj;WARDS=wj;CITY=cj;PROVF=pj;WARDS.features.forEach((f,i)=>{f.id=i;WIDX.set(i,f)});
-  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,maxBounds:[[104.8,7.6],[109.2,12.6]]});
+  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;await build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);intro()};
   map.on('load',go);map.on('styledata',go);map.on('idle',go);[3000,8000,15000].forEach(t=>setTimeout(go,t));
@@ -2632,9 +2634,9 @@ $('#play').onclick=()=>{
 
 /* ============ NỀN BẢN ĐỒ · NHÀ 3D · VỊ TRÍ CỦA TÔI · SO SÁNH HÔM NAY ↔ 2050 ============ */
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const BMS={real:{tiles:[ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}'],attr:'Bản đồ: Esri, HERE, Garmin, © OpenStreetMap',max:18},
+const BMS={real:{tiles:[withKey('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png')],attr:'© OpenStreetMap · © CARTO',max:19},
   sat:{tiles:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}'],attr:'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics',max:19},
-  satl:{tiles:[ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],attr:'Tên địa danh: Esri, HERE, Garmin, © OpenStreetMap',max:18}};
+  satl:{tiles:[withKey('https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png')],attr:'Tên địa danh: © OpenStreetMap · © CARTO',max:19}};
 let BM='plan',BASE_IDS=[],BLD=true,BMREADY=false;
 function bmBefore(){const L=map.getStyle().layers;const f=L.find(l=>!BASE_IDS.includes(l.id)&&!l.id.startsWith('bm-'));return f&&f.id}
 function bmEnsure(k){const id='bm-'+k;if(map.getSource(id))return id;const b=BMS[k];
