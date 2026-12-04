@@ -1004,7 +1004,7 @@ body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctr
 @keyframes bkIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .info.hasback .hd{padding-top:52px}
 /* ===== Bản quyền ===== */
-.copyr{position:fixed;z-index:6;left:calc(14px + env(safe-area-inset-left));bottom:calc(181px + env(safe-area-inset-bottom));font-size:10.5px;font-weight:600;color:rgba(203,213,225,.75);background:rgba(6,13,21,.6);padding:2px 8px;border-radius:6px;pointer-events:none;display:none}
+.copyr{position:fixed;z-index:6;left:calc(14px + env(safe-area-inset-left));bottom:calc(181px + env(safe-area-inset-bottom));font-size:10.5px;font-weight:600;color:rgba(203,213,225,.8);background:rgba(6,13,21,.6);padding:1px 8px;border-radius:6px;pointer-events:none;display:block;white-space:nowrap}
 .maplibregl-ctrl-attrib b{color:#e2e8f0;font-weight:700}
 .mob-only{display:none!important}
 .mobmenu{position:absolute;z-index:30;right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));width:min(280px,calc(100vw - 20px));border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;animation:slideDown .25s var(--ease)}
@@ -1193,7 +1193,7 @@ body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctr
   <button data-mm="trustBtn"><b>ℹ️</b><span>Nguồn & độ tin cậy</span></button>
 </div>
 <div class="tip" id="tip"></div>
-<div class="copyr" id="copyr">© Phòng Đầu tư · Công ty CP Đầu tư Betrimex</div>
+<div class="copyr" id="copyr">Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</div>
 <div class="offline-pill">Đang ngoại tuyến · dùng dữ liệu đã lưu</div>
 
 <!-- SƠ ĐỒ TƯ DUY -->
@@ -1701,7 +1701,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   const [st,zj,wj,cj,pj]=await Promise.all([pickStyle(),fetch('gis/zones.geojson').then(r=>r.json()),fetch('gis/wards.geojson').then(r=>r.json()),fetch('gis/city.geojson').then(r=>r.json()),fetch('gis/provinces.geojson').then(r=>r.json()).catch(()=>({type:'FeatureCollection',features:[]}))]);
   REMOTE=st.remote;ZONEF=zj;WARDS=wj;CITY=cj;PROVF=pj;WARDS.features.forEach((f,i)=>{f.id=i;WIDX.set(i,f)});
   map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
-  map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'<b>Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</b> · Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
+  map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;await build();$('#loading').style.opacity=0;setTimeout(()=>$('#loading').remove(),600);intro()};
   map.on('load',go);map.on('styledata',go);map.on('idle',go);[3000,8000,15000].forEach(t=>setTimeout(go,t));
 })();
