@@ -771,6 +771,19 @@ body.offline .offline-pill{display:block}
   .mm-hint{display:none}
 }
 
+
+.mm-fx{position:absolute;left:16px;top:14px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:250px}
+.mm-fx .fxh{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#facc15;font-weight:700}
+.mm-fx button{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;border:1px solid rgba(250,204,21,.35);background:rgba(22,20,8,.82);border-radius:12px;padding:6px 11px;cursor:pointer;animation:fxIn .5s cubic-bezier(.34,1.56,.64,1) both;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.mm-fx button:hover,.mm-fx button.on{border-color:#facc15;background:rgba(60,50,8,.9);transform:translateX(3px)}
+.mm-fx strong{grid-row:span 2;font-size:20px;font-weight:700;color:#facc15;letter-spacing:-.02em;min-width:30px}
+.mm-fx span{font-size:12px;font-weight:700;color:#fef3c7}.mm-fx small{font-size:10.5px;color:#d6c98f;line-height:1.3}
+@keyframes fxIn{from{opacity:0;transform:translateX(-14px) scale(.9)}to{opacity:1;transform:none}}
+.mmt{font-size:12px;margin:10px 0}.mmt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);text-align:left;padding:5px 6px 5px 0;border-bottom:1px solid var(--line-strong);font-weight:700}
+.mmt td{padding:6px 6px 6px 0;text-align:left;font-weight:500;color:#dbe7f3;vertical-align:top}.mmt td:first-child{color:#fff;font-weight:600}
+.mmt tr.hl td{background:rgba(250,204,21,.1);color:#fef3c7}
+@media (max-width:760px){.mm-fx{top:8px;left:8px;right:8px;max-width:none;flex-direction:row;overflow-x:auto;scrollbar-width:none}.mm-fx .fxh{display:none}.mm-fx button{flex:none}.mm-fx small{display:none}}
+
 /* Responsive Breakpoints */
 .ib{white-space:nowrap}
 @media (max-width:1180px){.brand p{display:none}}
@@ -992,6 +1005,7 @@ body.offline .offline-pill{display:block}
   <div class="mm-body">
     <div class="mm-stage" id="mmStage">
       <svg id="mmSvg" width="100%" height="100%"><defs><linearGradient id="mmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><g id="mmVP"><g id="mmLinks"></g><g id="mmNodes"></g></g></svg>
+      <div class="mm-fx" id="mmFx"></div>
       <div class="mm-hint">Số trong vòng tròn ở mép mỗi nhánh là số ý con. Bấm để bung, bấm lần nữa để thu.</div>
     </div>
     <div class="mm-list" id="mmList" hidden></div>
@@ -1853,72 +1867,165 @@ $('#offBtn').onclick=async()=>{if(offBusy)return;if(!('serviceWorker' in navigat
     txt.textContent=`Xong: ${sum}${fail?`, ${fail} tệp lỗi`:''}. Lần sau mất mạng vẫn mở được.`;setTimeout(()=>pg.style.width='0',1500)}
   catch(e){txt.textContent='Chưa tải được, thử lại khi có mạng ổn định'}offBusy=false};
 
-/* ============ SƠ ĐỒ TƯ DUY: DỮ LIỆU ============
-   t: tên nút · s: dòng phụ ngắn · k: [[số, nhãn]] · d: gạch đầu dòng · src: nguồn
-   go: hành động "Xem trên bản đồ" (scene:N | mark:id | zone:N | link:id | prov:id | ms:N)
-   dw: bản vẽ gốc liên quan · c: nhánh con */
-const MM={t:'Quy hoạch tổng thể TP.HCM',s:'2025–2050 · tầm nhìn 100 năm',k:[['6.772,59 km²','Diện tích'],['14 triệu','Dân số 2025'],['27 triệu','Dân số 2050'],['168','Phường, xã, đặc khu']],
- d:['Thành phố sau hợp nhất với Bình Dương và Bà Rịa – Vũng Tàu','Quy hoạch có chỉ tiêu cụ thể cho 2025–2050; mốc 2075, 2125 là định hướng','Mô hình siêu đô thị đa cực: 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết, 10 vùng'],
- src:'QĐ 7308/QĐ-UBND; NQ 123/NQ-HĐND; NQ 202/2025/QH15',go:'scene:0',dw:'06',c:[
- {t:'Tầm nhìn & mục tiêu',s:'Từ 2030 đến 2125',ic:'star',go:'scene:11',d:['Đô thị toàn cầu, đáng sống, thông minh, hiện đại','Trung tâm kinh tế, tài chính quốc tế của châu Á'],c:[
-   {t:'Mốc 2030',s:'18 triệu dân · 200–225 tỷ USD',k:[['18 triệu','Dân số'],['200–225','GRDP, tỷ USD'],['≥14.500 USD','GRDP/người'],['35–50%','Vận tải công cộng']],d:['Đô thị nổi trội Đông Nam Á; top 100 thành phố đáng sống','Kinh tế số 30–40% GRDP; HDI trên 0,8','200.000 căn nhà ở xã hội','Xử lý nước thải sinh hoạt tập trung ~70%'],src:'QĐ 7308, tr.4–7',go:'year:0'},
-   {t:'Mốc 2035',s:'20,5 triệu dân · 400–450 tỷ USD',k:[['20,5 triệu','Dân số'],['400–450','GRDP, tỷ USD'],['≥25.000 USD','GRDP/người'],['50–60%','Vận tải công cộng']],d:['Kinh tế số khoảng 60% GRDP','HDI tối thiểu 0,9','Sân bay Long Thành ~100 triệu khách/năm'],src:'QĐ 7308',go:'year:1'},
-   {t:'Mốc 2045',s:'25 triệu dân · phát thải ròng 0',k:[['25 triệu','Dân số'],['1.300–1.700','GRDP, tỷ USD'],['≥75.000 USD','GRDP/người'],['65%','Vận tải công cộng']],d:['Trung tâm kinh tế, tài chính quốc tế của châu Á','Phấn đấu phát thải ròng bằng 0'],src:'QĐ 7308',go:'year:3'},
-   {t:'Mốc 2050',s:'27 triệu dân · 2.000–2.500 tỷ USD',k:[['27 triệu','Dân số'],['2.000–2.500','GRDP, tỷ USD'],['≥90.000 USD','GRDP/người'],['~960 km','Metro']],d:['Hết thời kỳ quy hoạch','Xử lý nước thải sinh hoạt tập trung ~80%','HDI trên 0,9'],src:'QĐ 7308',go:'year:4'},
-   {t:'Tầm nhìn 2125',s:'Định hướng 100 năm',d:['Đô thị toàn cầu, đáng sống, thông minh, hiện đại, ngang tầm các đô thị hàng đầu thế giới','Không có chỉ tiêu định lượng cho mốc này','Mốc 2075: GRDP/người ≥100.000 USD, tăng trưởng ≥6%/năm'],src:'QĐ 7308',go:'year:6'}]},
- {t:'5 cực động lực',s:'Năm không gian dẫn dắt tăng trưởng',ic:'pole1',go:'scene:2',dw:'19',d:['Mỗi cực tập trung một nhóm ngành chủ lực','Vòng ảnh hưởng lan rộng theo quy mô kinh tế'],src:'QĐ 7308, tr.13–14',c:[
-   {t:'Cực 1 · Tài chính quốc tế',s:'Lõi Sài Gòn – Chợ Lớn – Thủ Thiêm',go:'mark:pole1',from:'pole1'},
-   {t:'Cực 2 · Đổi mới sáng tạo',s:'Thủ Đức – Dĩ An – Thuận An',go:'mark:pole2',from:'pole2'},
-   {t:'Cực 3 · Công nghiệp – Logistics',s:'Thủ Dầu Một – Bến Cát – Bàu Bàng',go:'mark:pole3',from:'pole3'},
-   {t:'Cực 4 · Cảng biển – Năng lượng',s:'Phú Mỹ – Long Sơn – Cần Giờ',go:'mark:pole4',from:'pole4'},
-   {t:'Cực 5 · Đô thị – Giáo dục – Y tế',s:'Bình Hưng đến Hóc Môn',go:'mark:pole5',from:'pole5'}]},
- {t:'5 trung tâm vệ tinh',s:'Giảm dồn ép vào lõi',ic:'sat',go:'scene:3',d:['Tạo việc làm, dịch vụ, hạ tầng tại chỗ','Mỗi vệ tinh nối với cực gần nhất'],src:'QĐ 7308, tr.14',c:[
-   {t:'Côn Đảo',s:'Đảo xanh, di sản',go:'zone:10',k:[['5 triệu','Khách/năm (2050)'],['4E','Cấp sân bay']],d:['Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử','Đảo xanh phát thải thấp, gắn quốc phòng, an ninh'],src:'QĐ 7308, tr.14, 55'},
-   {t:'Vũng Tàu – Long Hải – Hồ Tràm',s:'Du lịch biển quốc tế',go:'mark:sat2',from:'sat2'},
-   {t:'Hóc Môn – Củ Chi',s:'Sinh thái, cửa ngõ Tây Bắc',go:'mark:sat3',from:'sat3'},
-   {t:'Bàu Bàng',s:'Công nghiệp thế hệ mới',go:'mark:sat4',from:'sat4'},
-   {t:'Bắc Tân Uyên',s:'Dịch vụ công nghiệp ven sông',go:'mark:sat5',from:'sat5'}]},
- {t:'5 hệ liên kết',s:'Mạch kết nối siêu đô thị',ic:'road',go:'scene:4',dw:'19',src:'QĐ 7308, tr.15–16',d:['Kết nối các cực, vệ tinh, cửa ngõ và vùng','Trên bản đồ là sơ đồ hướng nối, không phải tim tuyến'],c:[
-   {t:'Bắc – Nam',s:'Lục địa ra biển',go:'link:L1',fromL:'L1'},{t:'Đông – Tây',s:'Miền Tây – trung tâm – biển',go:'link:L2',fromL:'L2'},
-   {t:'Công nghiệp – logistics',s:'Sản xuất đến cảng',go:'link:L3',fromL:'L3'},{t:'Hạ tầng đa tầng',s:'Ngầm, mặt đất, tầm thấp, số',go:'link:L4',fromL:'L4'},
-   {t:'Xanh – xanh dương',s:'Sông, rừng ngập mặn, biển',go:'link:L5',fromL:'L5'}]},
- {t:'10 vùng phát triển',s:'Đơn vị quản trị, không phải hành chính',ic:'bank',go:'scene:1',dw:'17',src:'QĐ 7308, tr.16–18',d:['Ghép 168 phường, xã theo bản vẽ 17','Diện tích từng vùng khớp với số trong Quyết định'],c:'ZONES'},
- {t:'Cửa ngõ & hạ tầng',s:'Sân bay, cảng, đường sắt, đường bộ',ic:'port',go:'scene:5',dw:'08',c:[
-   {t:'Hàng không',s:'Tân Sơn Nhất · Long Thành · Côn Đảo',ic:'plane',k:[['~50 triệu','TSN 2030'],['~100 triệu','Long Thành 2035']],d:['Tân Sơn Nhất cấp 4E, một trong hai đầu mối trung chuyển quốc tế lớn nhất cả nước (2050)','Long Thành (Đồng Nai): giai đoạn 1 ~25 triệu khách','Côn Đảo cấp 4E, ~5 triệu khách/năm (2050)'],src:'QĐ 7308, tr.55',go:'mark:tsn',c:[{t:'Tân Sơn Nhất',go:'mark:tsn',from:'tsn'},{t:'Long Thành',go:'mark:lt',from:'lt'}]},
-   {t:'Cảng biển',s:'Cần Giờ · Cái Mép · Hiệp Phước · Cát Lái',ic:'port',k:[['24.000 TEU','Cần Giờ'],['250.000 DWT','Cái Mép']],src:'QĐ 7308, tr.55–56',go:'scene:5',c:[{t:'Trung chuyển quốc tế Cần Giờ',go:'mark:cgport',from:'cgport'},{t:'Cái Mép – Thị Vải',go:'mark:caimep',from:'caimep'},{t:'Hiệp Phước',go:'mark:hp',from:'hp'},{t:'Cát Lái (giữ quy mô)',go:'mark:catlai',from:'catlai'}]},
-   {t:'Đường sắt đô thị',s:'18 tuyến MRT · ~960 km',ic:'metro',k:[['18 tuyến','MRT 2050'],['~960 km','MRT'],['~450 km','LRT, tram'],['15 · 30 phút','Đô thị 15 phút, đa tâm 30 phút']],d:['Metro số 1 đang vận hành; số 2 đang xây dựng','Phát triển đô thị nén quanh nhà ga (TOD)','Đủ 18 tuyến xem trên bản vẽ 08 gốc'],src:'QĐ 7308, tr.21, 54, 57',go:'scene:6',dw:'08'},
-   {t:'Ga đường sắt quốc gia',s:'4 ga hành khách chính',ic:'train',go:'scene:6',c:[{t:'Ga Sài Gòn',go:'mark:st-hh',from:'st-hh'},{t:'Ga Thủ Thiêm',go:'mark:st-tt',from:'st-tt'},{t:'Ga An Bình',go:'mark:st-ab',from:'st-ab'},{t:'Ga Tân Kiên',go:'mark:st-tk',from:'st-tk'}]},
-   {t:'Cửa ngõ đường bộ',s:'4 hướng ra vùng',ic:'road',dw:'20',go:'scene:5',c:[{t:'Tây Bắc → Mộc Bài',go:'mark:g-nw',from:'g-nw'},{t:'Bắc → Chơn Thành',go:'mark:g-n',from:'g-n'},{t:'Đông → Long Thành',go:'mark:g-e',from:'g-e'},{t:'Tây Nam → Miền Tây',go:'mark:g-sw',from:'g-sw'}]}]},
- {t:'Kinh tế',s:'GRDP tăng gấp 10 lần',ic:'chip',go:'scene:11',dw:'23',k:[['200–225','Tỷ USD 2030'],['2.000–2.500','Tỷ USD 2050']],c:[
-   {t:'Trung tâm tài chính quốc tế',s:'~898 ha hai bờ sông Sài Gòn',go:'mark:ifc',from:'ifc'},
-   {t:'Kinh tế số & dữ liệu',s:'30–40% GRDP năm 2030',go:'mark:dc3',k:[['30–40%','Kinh tế số 2030'],['~60%','Kinh tế số 2035']],d:['Trung tâm dữ liệu quốc gia số 3 tại Long Sơn (~40 ha)','Cực hạ tầng số Long Sơn – Long Điền'],src:'QĐ 7308, tr.48, 66',dw:'11'},
-   {t:'Công nghệ cao, bán dẫn, AI',s:'Khu Công nghệ cao TP.HCM',go:'mark:shtp',from:'shtp'},
-   {t:'Kinh tế tầm thấp',s:'Không gian dưới 1.000 m',d:['Khai thác không gian tầm thấp, nghiên cứu tới dưới 3.000 m','Gắn hệ liên kết hạ tầng đô thị đa tầng'],src:'QĐ 7308; bản vẽ 25',dw:'25',go:'link:L4'},
-   {t:'Công nghiệp – logistics',s:'Từ khu công nghiệp đơn lẻ thành hệ sinh thái',go:'zone:4',d:['Chuỗi sản xuất – logistics – cảng biển – hàng không','Kết hợp đường bộ, đường sắt, đường thủy, cảng cạn'],src:'QĐ 7308, tr.15'}]},
- {t:'Con người & xã hội',s:'Y tế, giáo dục, nhà ở',ic:'edu',dw:'26',go:'scene:9',c:[
-   {t:'Y tế',s:'Tuổi thọ 77 → 80',ic:'med',k:[['77 → 80','Tuổi thọ (2030 → 2045)'],['21 → 35','Bác sĩ/10.000 dân'],['40 → 50','Giường bệnh/10.000 dân'],['100%','Có hồ sơ sức khỏe điện tử']],d:['Hệ thống y tế đa tầng, đa cực, đa trung tâm','Cụm y tế chuyên sâu: Tân Kiên – Bình Chánh, Thủ Đức, Bình Dương, Bà Rịa – Vũng Tàu'],src:'Bản vẽ 26; QĐ 7308, tr.46',go:'mark:tankien',dw:'26'},
-   {t:'Giáo dục',s:'1 → 2 triệu sinh viên',k:[['1 → 2 triệu','Sinh viên (2030 → 2050)'],['Top 100','ĐHQG-HCM (2045)'],['6','Khu đô thị đại học'],['4','Cụm giáo dục nghề nghiệp']],d:['Khu đô thị ĐHQG-HCM, ĐH quốc tế Xuân Thới Sơn, Hưng Long, Hòa Phú – Phú Tân – Phú Chánh, Cái Mép – Phú Mỹ, Bắc Tân Uyên','Tỷ trọng ngành STEM bậc đại học 45% → 70%'],src:'Bản vẽ 26',go:'mark:dhqg',dw:'26'},
-   {t:'Nhà ở',s:'200.000 căn nhà ở xã hội',k:[['200.000','Căn NOXH đến 2030'],['~40 m²','Sàn nhà ở/người']],d:['Ưu tiên bố trí nhà ở xã hội trong các đơn vị ở','Cải tạo, chỉnh trang, tái thiết các khu cũ'],src:'QĐ 7308'},
-   {t:'Thể thao, văn hóa',s:'Rạch Chiếc, công viên chuyên đề',go:'mark:rachchiec',from:'rachchiec'}]},
- {t:'Xanh & thích ứng',s:'Khung xanh – xanh dương',ic:'wave',dw:'18',go:'link:L5',c:[
-   {t:'Cây xanh, rừng',s:'19.000–20.000 ha cây xanh công cộng',k:[['19–20 nghìn ha','Cây xanh công cộng 2050'],['7–7,5 m²','Cây xanh/người'],['9,5–11%','Che phủ rừng']],src:'QĐ 7308',dw:'18'},
-   {t:'Chống ngập',s:'Hạ tầng chống ngập tích hợp',d:['Hồ điều tiết kết hợp công viên','Kè mềm, giữ vùng bán ngập, hành lang thoát nước','Cống kiểm soát triều, trạm bơm'],src:'QĐ 7308',dw:'12'},
-   {t:'Nước thải, chất thải',s:'Xử lý tập trung 70% → 80%',k:[['~70%','Nước thải 2030'],['~80%','Nước thải 2050'],['100%','Thu gom chất thải rắn']],src:'QĐ 7308',dw:'13'},
-   {t:'Cần Giờ',s:'Khu dự trữ sinh quyển',go:'zone:7',d:['Mọi phát triển phải phù hợp sức chịu tải sinh thái','Đô thị sinh thái, đô thị nước'],src:'QĐ 7308'},
-   {t:'Phát thải ròng bằng 0',s:'Mục tiêu năm 2045',go:'year:3',src:'QĐ 7308'}]},
- {t:'Hệ thống đô thị & hành chính',s:'168 đơn vị · đô thị loại 2',ic:'u2up',dw:'05',go:'scene:7',c:[
-   {t:'7 đô thị lên loại 2',s:'Sau năm 2030',go:'scene:7',d:['Bàu Bàng, Bắc Tân Uyên, Hóc Môn, Bình Chánh, Nhà Bè – Hiệp Phước, Châu Đức, Phước Hải – Hồ Tràm'],src:'Bản vẽ 05',dw:'05'},
-   {t:'168 phường, xã, đặc khu',s:'113 phường · 54 xã · 1 đặc khu',go:'scene:10',d:['Chạm vào phường, xã để biết vùng, vai trò, khoảng cách tới hạ tầng'],src:'sapnhap.bando.com.vn (11/3/2026)'},
-   {t:'5 tỉnh lân cận',s:'Vùng liên kết',go:'scene:13',c:[{t:'Đồng Nai',go:'prov:dn',fromP:'dn'},{t:'Tây Ninh',go:'prov:tn',fromP:'tn'},{t:'Lâm Đồng',go:'prov:ld',fromP:'ld'},{t:'Đồng Tháp',go:'prov:dt',fromP:'dt'},{t:'Vĩnh Long',go:'prov:vl',fromP:'vl'}]}]},
- {t:'5 dự án lớn',s:'Tạo động lực quy mô vùng',ic:'gear',dw:'20',go:'scene:9',d:['Tiêu chí: thúc đẩy cả ba định hướng chiến lược, tạo tác động quy mô vùng, kéo đầu tư tư nhân'],src:'Bản vẽ 20',c:[
-   {t:'Trục đường sắt vùng Bình Dương – TP.HCM – Bà Rịa – Vũng Tàu',s:'Xương sống đường sắt vùng',go:'link:L1',src:'Bản vẽ 20'},
-   {t:'Hành lang sông Sài Gòn & sông Đồng Nai',s:'Hành lang chiến lược',go:'link:L5',src:'Bản vẽ 20'},
-   {t:'Phát triển tích hợp vịnh Gành Rái',s:'Cửa ngõ hướng biển',go:'mark:ganhrai',from:'ganhrai'},
-   {t:'TOD công nghiệp thông minh Bàu Bàng',s:'Đô thị công nghiệp gắn đường sắt',go:'mark:baubangtod',from:'baubangtod'},
-   {t:'Đô thị phía Tây',s:'Y tế – giáo dục xanh',go:'mark:west',from:'west'}]}
+/* ============ SƠ ĐỒ TƯ DUY: DỮ LIỆU (theo sơ đồ của người dùng, QĐ 7308, KH 643) ============
+   t: tên · s: dòng phụ · k: [[số, nhãn]] · d: gạch đầu dòng · tb: {h,r,hl} bảng · src: nguồn
+   go: "Xem trên bản đồ" (scene:N | mark:id | zone:N | link:id | prov:id | year:N) · dw: bản vẽ gốc · key: dùng cho công thức nhớ */
+const SRC_QD='QĐ 7308/QĐ-UBND ngày 31/10/2026',SRC_KH='KH 643/KH-UBND ngày 16/11/2026',SRC_NQ='NQ 123/NQ-HĐND ngày 30/10/2026';
+const MMF=[['1','tầm nhìn 100 năm','Đô thị toàn cầu, đáng sống','vision'],['3','mốc','2030 · 2045 · 2075+','goals'],['5-5-5-10','cấu trúc','5 cực · 5 liên kết · 5 vệ tinh · 10 vùng','space'],['27','triệu dân','Dân số năm 2050','scale'],['8+5','nhiệm vụ · đột phá','8 nhiệm vụ trọng tâm · 5 đột phá chiến lược','tasks']];
+const MM={t:'TP.HCM 2025–2050',s:'Tầm nhìn 100 năm · từ đô thị đặc biệt đến đô thị toàn cầu',key:'root',
+ k:[['6.772,59 km²','Phạm vi lập quy hoạch'],['168','Phường, xã, đặc khu'],['27 triệu','Dân số 2050'],['2.000–2.500','GRDP 2050, tỷ USD']],
+ d:['Công thức nhớ: 1 · 3 · 5-5-5-10 · 27 · 8+5','1 tầm nhìn 100 năm: đô thị toàn cầu, đáng sống','3 mốc: 2030 · 2045 · 2075+','5-5-5-10: 5 cực động lực · 5 liên kết · 5 vệ tinh · 10 vùng','27 triệu dân năm 2050','8+5: 8 nhiệm vụ trọng tâm · 5 đột phá chiến lược'],
+ src:SRC_NQ+' (HĐND TP thông qua); '+SRC_QD+' (UBND TP phê duyệt; tư vấn VIUP – BCG – Nikken Sekkei); '+SRC_KH+' (công bố)',go:'scene:0',dw:'06',c:[
+
+ {t:'① Phạm vi & quy mô',s:'6.772,59 km² · 168 đơn vị · 27 triệu dân',key:'scale',go:'scene:10',c:[
+   {t:'Phạm vi lập quy hoạch',s:'~6.772,59 km² + phần lấn biển',d:['168 đơn vị hành chính: 113 phường, 54 xã, đặc khu Côn Đảo','Cộng phần lấn biển'],go:'scene:10',src:SRC_QD},
+   {t:'Phạm vi nghiên cứu',s:'TP.HCM và 4 tỉnh giáp ranh, không gian biển',d:['TP.HCM cùng Tây Ninh, Đồng Nai, Đồng Tháp, Lâm Đồng và không gian biển'],go:'scene:13',src:SRC_QD},
+   {t:'Thời kỳ & phân kỳ',s:'2025–2050 · tầm nhìn đến ~2125',k:[['2026–2030','Giai đoạn 1'],['2031–2040','Giai đoạn 2'],['2041–2050','Giai đoạn 3'],['~2125','Tầm nhìn 100 năm']],src:SRC_QD},
+   {t:'Dân số · đất xây dựng · lao động',s:'Từ 18 triệu (2030) lên 27 triệu (2050)',go:'year:4',
+    tb:{h:['Năm','Dân số','Đất xây dựng (ha)','Lao động'],r:[['2030','~18 triệu','280.000–290.000','~8,2 triệu'],['2035','~20,5 triệu','305.000–315.000','~9,0 triệu'],['2040','~23 triệu','330.000–345.000','~9,9 triệu'],['2045','~25 triệu','350.000–362.000','~10,7 triệu'],['2050','~27 triệu','365.000–390.000','~11,3 triệu']],hl:[4]},
+    d:['Dân số gồm thường trú, tạm trú trên 6 tháng và dân số quy đổi','Lao động qua đào tạo có bằng cấp, chứng chỉ trên 65%'],src:SRC_QD},
+   {t:'Cơ cấu sử dụng đất',s:'Đất đô thị tăng, đất nông nghiệp giảm',dw:'15',
+    tb:{h:['Khu vực (nghìn ha)','2030','2040','2050'],r:[['Đô thị','175–200','200–220','240–265'],['Khu chức năng','47–52','62–69','78–98'],['Nông thôn, nông nghiệp','295–330','245–265','185–205'],['Quốc phòng, an ninh','17,6–19,6','17,6–21,5','17,6–21,5']]},
+    d:['Đất xây dựng đô thị: dân dụng 50–55% (đơn vị ở 30–35%), ngoài dân dụng 45–50%','Khu trọng điểm phát triển đô thị 65.000–85.000 ha theo 4 trụ cột: đổi mới sáng tạo cốt lõi; công nghệ đột phá; hạ tầng nền tảng; chất lượng sống','Cây xanh công cộng 19.000–20.000 ha (2050)'],src:SRC_QD}]},
+
+ {t:'② Mục tiêu & tầm nhìn',s:'Định vị theo từng mốc đến 2075',key:'goals',go:'scene:11',c:[
+   {t:'Tầm nhìn 100 năm',s:'Đô thị toàn cầu, đáng sống',key:'vision',go:'year:6',d:['"Đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới"'],src:SRC_QD},
+   {t:'Quan điểm',s:'Lấy con người làm trung tâm',d:['Lấy con người làm trung tâm','Hệ sinh thái đổi mới sáng tạo','Thể chế linh hoạt, cạnh tranh','Không gian tích hợp, ưu tiên hạ tầng số và dữ liệu'],src:SRC_QD},
+   {t:'Tính chất',s:'Đô thị đặc biệt, siêu đô thị quốc tế',d:['Đô thị đặc biệt, siêu đô thị quốc tế, cực tăng trưởng quốc gia, hạt nhân vùng phía Nam','Vị trí chiến lược về quốc phòng, an ninh','Trung tâm công nghiệp, công nghệ, tài chính, thương mại, logistics, hàng hải','Siêu đô thị dịch vụ giải trí, thể thao; thu hút nhân tài','Y tế, giáo dục tầm ASEAN – châu Á'],src:SRC_QD},
+   {t:'Mốc 2030',s:'Đô thị đặc biệt, nổi trội Đông Nam Á',go:'year:0',k:[['≥10,5%/năm','Tăng trưởng GRDP'],['200–225','GRDP, tỷ USD'],['≥14.500 USD','GRDP/người'],['Top 100','Thành phố toàn cầu']],src:SRC_QD},
+   {t:'Mốc 2035',s:'Mốc trung gian',go:'year:1',k:[['≥10%/năm','Tăng trưởng'],['400–450','GRDP, tỷ USD'],['≥25.000 USD','GRDP/người']],src:SRC_QD},
+   {t:'Mốc 2040',s:'Mốc trung gian',go:'year:2',k:[['≥10%/năm','Tăng trưởng'],['850–900','GRDP, tỷ USD'],['≥45.000 USD','GRDP/người']],src:SRC_QD},
+   {t:'Mốc 2045',s:'Trung tâm kinh tế, tài chính quốc tế châu Á',go:'year:3',k:[['≥10%/năm','Tăng trưởng'],['1.300–1.700','GRDP, tỷ USD'],['≥75.000 USD','GRDP/người'],['Top 100','Thành phố tốt nhất thế giới']],src:SRC_QD},
+   {t:'Mốc 2050',s:'Hết thời kỳ quy hoạch',go:'year:4',k:[['≥6%/năm','Tăng trưởng 2046–2050'],['2.000–2.500','GRDP, tỷ USD'],['≥90.000 USD','GRDP/người']],src:SRC_QD},
+   {t:'Mốc 2075',s:'Đô thị toàn cầu',go:'year:5',k:[['≥6%/năm','Duy trì tăng trưởng'],['≥100.000 USD','GRDP/người']],d:['Ngoài thời kỳ quy hoạch: là định hướng'],src:SRC_QD},
+   {t:'Chỉ tiêu kinh tế – xã hội',s:'Kinh tế số, HDI, R&D',d:['Kinh tế số 30–40% GRDP (2030), ~60% (2035)','HDI trên 0,8 (2030), ≥0,9 (2035–2045), trên 0,9 (2050 trở đi)','R&D 2–3% GRDP; 4–5% chi ngân sách mỗi năm cho khoa học công nghệ, đổi mới sáng tạo, chuyển đổi số','Phát thải ròng bằng 0 vào năm 2045'],src:SRC_QD}]},
+
+ {t:'③ Cấu trúc không gian',s:'Siêu đô thị đa cực · 5-5-5-10',key:'space',go:'scene:2',dw:'19',d:['Siêu đô thị đa cực, đa trung tâm','5 cực động lực · 5 hệ liên kết · 5 trung tâm vệ tinh · 10 vùng quản trị'],src:SRC_QD,c:[
+   {t:'5 cực động lực',s:'Không gian dẫn dắt tăng trưởng',go:'scene:2',dw:'19',c:[
+     {t:'Lõi trung tâm tài chính – dịch vụ quốc tế',s:'Sài Gòn – Chợ Lớn – Thủ Thiêm',go:'mark:pole1',from:'pole1'},
+     {t:'Đổi mới sáng tạo phía Đông',s:'Thủ Đức – Thuận An – Dĩ An – Tân Uyên',go:'mark:pole2',from:'pole2'},
+     {t:'Công nghiệp – logistics phía Bắc',s:'Thủ Dầu Một – Bến Cát – Bàu Bàng',go:'mark:pole3',from:'pole3'},
+     {t:'Cảng biển – thương mại tự do – năng lượng phía Nam',s:'Châu Đức, Phú Mỹ → Long Sơn, Bà Rịa, cảng Cần Giờ',go:'mark:pole4',from:'pole4'},
+     {t:'Đô thị – giáo dục – y tế phía Tây',s:'Từ xã Bình Hưng đến xã Hóc Môn',go:'mark:pole5',from:'pole5'}]},
+   {t:'5 hệ liên kết chiến lược',s:'Mạch nối các cực, vệ tinh, cửa ngõ',go:'scene:4',dw:'19',c:[
+     {t:'Bắc – Nam',s:'Chơn Thành – Hoa Lư, Mộc Bài → Long Thành, Cái Mép',go:'link:L1',fromL:'L1'},
+     {t:'Đông – Tây',s:'ĐBSCL ↔ trung tâm ↔ Long Thành ↔ biển',go:'link:L2',fromL:'L2'},
+     {t:'Công nghiệp – sản xuất – logistics',s:'Bắc, Tây Bắc ↔ Long Thành, Hiệp Phước, Cái Mép',go:'link:L3',fromL:'L3'},
+     {t:'Hạ tầng đô thị đa tầng',s:'Ngầm – mặt đất – tầm thấp – tầm cao – số',go:'link:L4',fromL:'L4'},
+     {t:'Xanh – xanh dương',s:'Hồ, rừng phía Bắc → sông → Cần Giờ → biển',go:'link:L5',fromL:'L5'}]},
+   {t:'5 trung tâm vệ tinh',s:'Giảm dồn ép vào lõi',go:'scene:3',c:[
+     {t:'Côn Đảo',s:'Đảo xanh phát thải thấp',go:'zone:10',d:['Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử, bảo tồn','Đảo xanh phát thải thấp'],k:[['4E','Cấp sân bay'],['5 triệu','Khách/năm (2050)']],src:SRC_QD},
+     {t:'Vũng Tàu – Long Hải – Hồ Tràm',s:'Nghỉ dưỡng, dịch vụ biển quốc tế',go:'mark:sat2',from:'sat2'},
+     {t:'Hóc Môn – Củ Chi',s:'Sinh thái, cửa ngõ Tây Bắc',go:'mark:sat3',from:'sat3'},
+     {t:'Bàu Bàng',s:'Công nghiệp thế hệ mới, thể thao phía Bắc',go:'mark:sat4',from:'sat4'},
+     {t:'Bắc Tân Uyên',s:'Dịch vụ công nghiệp, đại học ven sông Đồng Nai',go:'mark:sat5',from:'sat5'}]},
+   {t:'10 vùng quản trị phát triển',s:'Khung quản lý, không phải đơn vị hành chính',go:'scene:1',dw:'17',
+    tb:{h:['#','Vùng','Diện tích (ha)','Dân số (triệu)'],r:[[1,'Lõi đô thị – tài chính – quản trị – di sản','17.000–17.500','5,90–6,20'],[2,'Đổi mới sáng tạo phía Đông','42.900–43.300','4,98–5,25'],[3,'Tây – Tây Nam','83.200–83.600','5,79–6,09'],[4,'Đô thị công nghiệp – dịch vụ phía Bắc','160.000–160.400','3,10–3,26'],[5,'Sinh thái và dự trữ phát triển','130.200–131.000','0,84–0,98'],[6,'Tây Bắc và phía Nam','18.100–18.500','2,17–2,28'],[7,'Sinh thái biển Cần Giờ','71.900–72.300','0,56–0,59'],[8,'Cảng biển – logistics – công nghiệp – năng lượng','99.400–99.800','1,11–1,34'],[9,'Du lịch biển Vũng Tàu – Long Hải – Hồ Tràm – Bình Châu','45.700–46.100','0,99–1,05'],[10,'Đặc khu Côn Đảo','7.500–8.100','0,065–0,07'],['Σ','Toàn thành phố (dân số điều chỉnh ±5%)','~677.000','~27']],hl:[10]},src:SRC_QD,c:'ZONES'},
+   {t:'Điểm nhấn không gian',s:'Sông, trung tâm, thể thao, đa tầng, biển',dw:'20',d:['Hành lang sông Sài Gòn – Đồng Nai: trục xanh – xanh dương, đô thị ven sông, giao thông thủy','Trung tâm chính trị – hành chính: Thủ Thiêm – An Khánh','Trung tâm tài chính quốc tế ~898 ha, hai bờ sông Sài Gòn','Rạch Chiếc, Bàu Bàng, Phú Thọ: khu thể thao, văn hóa, giải trí tầm quốc tế','Không gian đa tầng: ngầm – mặt đất – tầm thấp – tầm cao, gắn TOD','Biển – cửa sông: Cần Giờ – Gành Rái – Cái Mép – Thị Vải – Long Sơn – Vũng Tàu – Hồ Tràm – Côn Đảo'],src:SRC_QD,c:[
+     {t:'Trung tâm tài chính quốc tế',s:'~898 ha hai bờ sông Sài Gòn',go:'mark:ifc',from:'ifc'},
+     {t:'Khu thể thao Rạch Chiếc',s:'Tầm quốc tế',go:'mark:rachchiec',from:'rachchiec'},
+     {t:'Vịnh Gành Rái',s:'Cửa ngõ hướng biển',go:'mark:ganhrai',from:'ganhrai'}]},
+   {t:'Tổ chức không gian đô thị',s:'TOD, chiều cao, ngầm, tầm thấp',dw:'17',c:[
+     {t:'Mô hình tăng trưởng',s:'4 giai đoạn đến sau 2045',d:['2026–2030: bốn trụ cột (công nghệ đột phá, đổi mới sáng tạo, hạ tầng chiến lược, dịch vụ đô thị)','2031–2035: khai thác hạ tầng khung','2036–2045: kinh tế tri thức','Sau 2045: đô thị toàn cầu'],src:SRC_QD},
+     {t:'TOD',s:'Đô thị 15 phút, đa tâm 30 phút',d:['Đô thị 15 phút, thành phố đa tâm 30 phút','Nén, hỗn hợp trong bán kính 400–800 m quanh ga'],go:'scene:6',src:SRC_QD},
+     {t:'Kiến trúc cảnh quan',s:'8 phân vùng · 5 vành đai · 4 hành lang',d:['8 phân vùng kiến trúc cảnh quan','5 vành đai: VĐ2, 3, 4, 4,5 (trên CT02 – QL56B), VĐ5','4 hành lang: sông Sài Gòn; sinh thái sông Đồng Nai; sinh thái Soài Rạp; kinh tế ven biển Gò Công Đông – Cần Giờ – BR-VT – Đồng Nai'],dw:'17',src:SRC_QD},
+     {t:'Chiều cao',s:'Cao tầng chọn lọc',d:['Cao tầng chọn lọc ở Thủ Thiêm, trung tâm mới, khu TOD','Mật độ thấp ở vùng sụt lún phía Tây, phía Nam'],src:SRC_QD},
+     {t:'Không gian ngầm',s:'Tầng nông – sâu – rất sâu',d:['Trung tâm ngầm: lõi hiện hữu, Thủ Thiêm, Chợ Lớn – Phú Thọ, Hòa Hưng – Cộng Hòa, TP mới Bình Dương, BR-VT','2 trục ngầm Bắc – Nam, tuyến dọc sông Sài Gòn'],src:SRC_QD},
+     {t:'Tầm thấp · tầm cao',s:'Dưới và trên 3.000 m',d:['Tầm thấp dưới 3.000 m (UAV trong 1.000 m); tầm cao trên 3.000 m','Lập quy hoạch riêng sau quy hoạch tổng thể'],dw:'25',go:'link:L4',src:SRC_QD},
+     {t:'Xanh – nước',s:'An ninh nguồn nước',d:['Bảo vệ hồ Dầu Tiếng, Đá Đen, Sông Ray','Vành đai xanh, nêm xanh, vùng đệm sinh thái'],dw:'18',go:'link:L5',src:SRC_QD},
+     {t:'Biển',s:'Chuỗi đô thị biển đến Côn Đảo',d:['Cần Giờ – Gành Rái – Cái Mép – Thị Vải – Long Sơn – Vũng Tàu – Long Hải – Hồ Tràm – Côn Đảo','Nghiên cứu lấn biển nơi đủ điều kiện'],src:SRC_QD}]}]},
+
+ {t:'④⑤ Đô thị – nông thôn & hạ tầng xã hội',s:'Nhà ở, y tế, giáo dục, đô thị loại 2',go:'scene:7',dw:'05',c:[
+   {t:'Hệ thống đô thị – nông thôn',s:'Nâng cấp cũ, đồng bộ mới, giữ nông thôn sinh thái',d:['Đô thị hiện hữu: nâng cấp hạ tầng, chỉnh trang, tái thiết','Khu mới: phát triển đồng bộ với giao thông công cộng, dịch vụ xã hội','Nông thôn: sinh thái, nông nghiệp công nghệ cao, làng nghề; kiểm soát chuyển đổi đất','TOD tại đầu mối giao thông, trục đô thị, hành lang sông nước'],dw:'05',src:SRC_QD},
+   {t:'Phân loại đô thị',s:'2030 đô thị loại đặc biệt',go:'scene:7',d:['2030: đô thị loại đặc biệt; đô thị loại II ở cực, trung tâm; loại III ở vùng mới','Sau 2030: xã đủ chuẩn lên phường','7 đô thị lên loại 2: Bàu Bàng, Bắc Tân Uyên, Hóc Môn, Bình Chánh, Nhà Bè – Hiệp Phước, Châu Đức, Phước Hải – Hồ Tràm'],src:SRC_QD+'; bản vẽ 05'},
+   {t:'Nhà ở',s:'~40 m² sàn/người · 200.000 căn NOXH',k:[['~40 m²','Sàn nhà ở/người'],['200.000','Căn nhà ở xã hội đến 2030']],d:['Tái thiết chung cư cũ, nhà ven kênh rạch'],src:SRC_QD},
+   {t:'Y tế',s:'40–50 giường bệnh/10.000 dân',go:'mark:tankien',dw:'26',k:[['40–50','Giường/10.000 dân'],['77 → 80','Tuổi thọ (2030 → 2045)'],['5','Cụm y tế chuyên sâu'],['7','Bệnh viện cửa ngõ']],d:['Trung tâm y tế ASEAN','Cụm chuyên sâu: Trung tâm, Tân Kiên, Thủ Đức, Bình Dương, BR-VT'],src:SRC_QD+'; bản vẽ 26'},
+   {t:'Giáo dục',s:'Tầm châu Á · 1 → 2 triệu sinh viên',go:'mark:dhqg',dw:'26',k:[['1 → 2 triệu','Sinh viên'],['Top 100','ĐHQG-HCM (2045)'],['6','Khu đô thị đại học']],d:['Giáo dục, y tế, văn hóa, thể thao bố trí theo mạng lưới dân cư và giao thông công cộng'],src:'Bản vẽ 26'},
+   {t:'Văn hóa, thể thao, an sinh',s:'Thành phố sáng tạo điện ảnh UNESCO',d:['Văn hóa: UNESCO – thành phố sáng tạo điện ảnh','Thể thao, an sinh, thu hút nhân tài'],go:'mark:rachchiec',src:SRC_QD}]},
+
+ {t:'⑥ Ngành, lĩnh vực & khu chức năng',s:'Dịch vụ cao cấp + công nghệ cao + kinh tế biển',go:'scene:9',dw:'23',c:[
+   {t:'Cơ cấu & lĩnh vực trọng tâm',s:'Dịch vụ giá trị cao, CN công nghệ cao, kinh tế biển',d:['Cơ cấu: dịch vụ giá trị gia tăng cao + công nghiệp công nghệ cao + kinh tế biển','Lĩnh vực trọng tâm: tài chính quốc tế; AI, dữ liệu, dịch vụ số; vi mạch bán dẫn, công nghệ sinh học, vật liệu mới; trung tâm dữ liệu; chế tạo tiên tiến; logistics; năng lượng tái tạo; thương mại, du lịch, dịch vụ cao cấp','Mô hình mới: kinh tế tuần hoàn, xanh, số, chia sẻ, ban đêm, kinh tế tầm thấp'],src:SRC_QD},
+   {t:'Ngành kinh tế động lực',s:'12 nhóm ngành',c:[
+     {t:'Dịch vụ số và AI',s:'Thử nghiệm AI cấp đô thị',d:['Trung tâm phần mềm, thử nghiệm AI cấp đô thị, chuyển đổi số','5G/6G, cáp quang biển'],dw:'11',src:SRC_QD},
+     {t:'Tài chính',s:'VIFC-HCMC',go:'mark:ifc',d:['Trung tâm tài chính quốc tế: thị trường vốn, tài chính thương mại, Fintech, tài chính xanh'],src:SRC_QD},
+     {t:'Công nghiệp công nghệ cao',s:'4 nhóm ngành',go:'mark:shtp',d:['Dẫn dắt: bán dẫn (OSAT trước, thiết kế chip sau), sinh học – dược, robot','Nền tảng: cơ khí, công nghiệp hỗ trợ','Lợi thế: hóa dầu, vật liệu','Cần hiện đại hóa: thực phẩm, dệt may, da giày'],src:SRC_QD},
+     {t:'Công nghệ mới nổi',s:'Tầm thấp, hydrogen, lượng tử',d:['Kinh tế tầm thấp (UAV, eVTOL), hydrogen, SMR, vật liệu tiên tiến','Lượng tử (QCaaS, QKD), năng lượng nguyên tử'],dw:'25',src:SRC_QD},
+     {t:'Trung tâm dữ liệu',s:'TTDL quốc gia số 3 tại Long Sơn',go:'mark:dc3',d:['GPU, trung tâm dữ liệu xanh, đám mây chủ quyền','TTDL quốc gia số 3 (~40 ha) ở KCN dầu khí Long Sơn'],src:SRC_QD},
+     {t:'Năng lượng',s:'LNG, điện gió ngoài khơi',go:'mark:pole4',d:['Trung tâm năng lượng tích hợp: dầu khí Long Sơn, khí – LNG Phú Mỹ – Thị Vải','Điện gió ngoài khơi Vũng Tàu, hệ thống lưu trữ (BESS)'],dw:'10',src:SRC_QD},
+     {t:'Du lịch',s:'MICE, kinh tế đêm 24/7',go:'mark:sat2',d:['MICE, kinh tế đêm 24/7, sông Sài Gòn','Cần Giờ, Long Hải – Phước Hải, Hồ Tràm – Bình Châu có tiềm năng thành khu du lịch quốc gia'],src:SRC_QD},
+     {t:'Thương mại',s:'Trung tâm phân phối lớn nhất phía Nam',d:['Trung tâm phân phối lớn nhất phía Nam; mỗi cực một vai trò'],src:SRC_QD},
+     {t:'Kinh tế biển',s:'Khu thương mại tự do Cái Mép Hạ',go:'mark:caimep',d:['Trung tâm hàng hải quốc tế, khu thương mại tự do Cái Mép Hạ','Long Sơn: đô thị công nghiệp – cảng – công nghệ cao'],src:SRC_QD},
+     {t:'Nông – lâm – thủy sản',s:'Nông nghiệp đô thị công nghệ cao',d:['Nông nghiệp đô thị công nghệ cao','Nghề cá trọng điểm BR-VT, Cần Giờ'],src:SRC_QD},
+     {t:'Mô hình mới',s:'Tuần hoàn, số, chia sẻ, kinh tế bạc',d:['Kinh tế tuần hoàn (KCN sinh thái), số, chia sẻ, kinh tế bạc'],src:SRC_QD}]},
+   {t:'Kinh tế biển',s:'Cái Mép – Thị Vải, Cần Giờ, Long Sơn',go:'mark:cgport',d:['Cái Mép – Thị Vải, Cái Mép Hạ, cảng trung chuyển quốc tế Cần Giờ','Long Sơn là đô thị công nghiệp – du lịch – cảng biển'],src:SRC_QD},
+   {t:'Khu chức năng – quy mô dự kiến',s:'Khu công nghiệp, công nghệ cao, đại học…',
+    tb:{h:['Khu chức năng','Quy mô (ha)'],r:[['KCN, cụm CN, cơ sở sản xuất phân tán','51.000–55.000'],['Khu công nghệ cao (SHTP, Thủ Đức, Củ Chi, BR-VT, Bình Dương)','6.000–10.000'],['Nghiên cứu – đào tạo (đô thị đại học)','5.000–8.000'],['Nông nghiệp CNC, thủy sản tập trung','4.000–6.000'],['Logistics (FTZ, khu logistics tích hợp)','4.000–6.000'],['Thể dục thể thao (Rạch Chiếc, Bàu Bàng, Phú Thọ)','500–1.500'],['Công nghệ số (Thủ Đức; Long Sơn – Long Điền; Hóc Môn – Củ Chi)','500–1.500'],['Trung tâm tài chính quốc tế (NĐ 323/2025)','~898'],['Cụm y tế chuyên sâu','300–600'],['Lâm nghiệp CNC (Dầu Tiếng, Bắc Tân Uyên, Phú Giáo)','chưa nêu'],['Khu kinh tế đặc biệt ven biển Vũng Tàu','nghiên cứu dài hạn']]},src:SRC_QD},
+   {t:'Môi trường trong phát triển',s:'Thích ứng khí hậu, sụt lún, ngập',d:['Thích ứng biến đổi khí hậu, nước biển dâng, sụt lún, ngập','Hạ tầng xanh – xanh dương'],go:'link:L5',src:SRC_QD}]},
+
+ {t:'⑦ Hạ tầng kỹ thuật',s:'Đa phương thức · ưu tiên đường sắt',go:'scene:6',dw:'08',
+  tb:{h:['Chỉ tiêu đến 2050','Mức'],r:[['Tỷ lệ đất giao thông đô thị','≥ 6%'],['Dân số được cấp nước sạch','100%'],['Thu gom, xử lý nước thải','~80%'],['Thu gom, xử lý chất thải rắn','100% đô thị · ~95% nông thôn']]},
+  d:['Giao thông đa phương thức; ưu tiên đường sắt đô thị và liên vùng, giao thông công cộng khối lượng lớn, TOD','Cửa ngõ: sân bay Tân Sơn Nhất, Long Thành; ga liên vận quốc tế An Bình; cảng Cái Mép – Thị Vải, Cần Giờ, Vũng Tàu; Côn Đảo','Kỹ thuật: tính đến biến đổi khí hậu, sụt lún, triều cường, nước biển dâng'],src:SRC_QD,c:[
+   {t:'Giao thông – logistics',s:'Cao tốc, đường sắt, cảng, sân bay',dw:'07',go:'scene:5',c:[
+     {t:'Cao tốc',s:'CT.01, CT.02, VĐ3, VĐ4…',dw:'07',d:['CT.01, CT.02, Biên Hòa – Vũng Tàu, HCM – Long Thành – Dầu Giây, HCM – Chơn Thành – Hoa Lư, HCM – Mộc Bài, HCM – Cần Thơ – Cà Mau, VĐ3, VĐ4','Nghiên cứu cao tốc mới trên QL51C'],src:SRC_QD},
+     {t:'Vành đai, quốc lộ',s:'VĐ 2,5 · 3,5 · 4,5 · VĐ5',go:'scene:6',d:['Nghiên cứu vành đai 2,5 · 3,5 · 4,5 và VĐ5','Nâng cấp QL1, 13, 13B, 22, 50, 51, 55, 56, 56B, đường ven biển'],src:SRC_QD},
+     {t:'Cầu, hầm',s:'Cầu Cần Giờ – Vũng Tàu, hầm ở lõi',d:['Thêm cầu qua sông Đồng Nai, sông Sài Gòn; Gò Gia','Vượt biển Cần Giờ – Vũng Tàu; ưu tiên hầm ở lõi'],src:SRC_QD},
+     {t:'Trục đô thị tốc độ cao',s:'2 trục Bắc – Nam, 1 trục Đông – Tây',d:['Bắc – Nam 1: QL13 – Thủ Thiêm – Cần Giờ','Bắc – Nam 2: CT Mộc Bài – trung tâm – QL1','Đông – Tây: Phạm Văn Đồng – Tân Sơn Nhất – QL1'],src:SRC_QD},
+     {t:'Đường sắt đô thị',s:'18 tuyến MRT ~960 km',go:'scene:6',dw:'08',k:[['18 tuyến','MRT'],['~960 km','MRT 2050'],['~450 km','LRT/tramway']],d:['Thêm BRT, xe buýt điện'],src:SRC_QD},
+     {t:'Đường sắt quốc gia',s:'Tốc độ cao Bắc – Nam, 4 ga khách',go:'mark:st-hh',dw:'08',d:['Tốc độ cao Bắc – Nam, HCM – Cần Thơ, HCM – Lộc Ninh, Bàu Bàng – Phú Giáo, HCM – Tây Ninh, Biên Hòa – Vũng Tàu','Nhánh vào Hiệp Phước, Cái Mép – Thị Vải, Cần Giờ','Ga khách: Sài Gòn, An Bình, Tân Kiên, Thủ Thiêm'],src:SRC_QD},
+     {t:'Hàng không',s:'Tân Sơn Nhất · Long Thành · Côn Đảo',go:'mark:tsn',k:[['~50 triệu','TSN 2030'],['~100 triệu','Long Thành 2035'],['5 triệu','Côn Đảo 2050']],d:['Long Thành: 25 triệu khách, 1,2 triệu tấn (giai đoạn 1) → ~100 triệu khách, 5 triệu tấn (2035)','Chuyên dụng: Đất Đỏ (4C, lưỡng dụng), Gò Găng (trực thăng, UAV), Dầu Tiếng'],src:SRC_QD},
+     {t:'Cảng biển',s:'Nhóm 4, tiềm năng loại đặc biệt',go:'mark:caimep',k:[['80.000–250.000','DWT tại Cái Mép'],['24.000 TEU','Trung chuyển Cần Giờ'],['~322 km','Luồng']],d:['Cái Mép, Thị Vải, trung chuyển Cần Giờ, Long Sơn, Hiệp Phước','Cát Lái không mở rộng; cảng trên sông Sài Gòn di dời'],src:SRC_QD},
+     {t:'Logistics, cảng cạn',s:'An Bình, Tân Kiên, các ICD',d:['Trung tâm An Bình, Tân Kiên','ICD An Sơn, Sóng Thần, TBS Tân Vạn, An Tây – Rạch Bắp, Phú Mỹ – Cái Mép, Mỹ Xuân – Phước Hòa','Bến xe lớn chuyển thành đầu mối TOD'],src:SRC_QD},
+     {t:'Đường thủy',s:'Hành lang về Cần Thơ, Tây Ninh, Cái Mép',d:['Hành lang HCM – Cần Thơ – Cà Mau, Tây Ninh – HCM – Cái Mép','Tuyến khách mới từ Bạch Đằng đi Phú Mỹ Hưng, Mũi Đèn Đỏ, Thủ Dầu Một, Rạch Chiếc'],dw:'08',src:SRC_QD}]},
+   {t:'Hạ tầng kỹ thuật – môi trường',s:'Nước, điện, rác, chống ngập',dw:'12',c:[
+     {t:'Chống ngập',s:'Thích ứng với nước, đô thị bọt biển',dw:'12',d:['Chuyển sang "thích ứng với nước"; 7 tiểu vùng kiểm soát ngập ở lõi','2026–2030: xóa điểm ngập, giảm 50% thiệt hại','2031–2050: đô thị bọt biển, 100% khu mới và 60% khu cũ giữ, thấm ≥40% nước mưa','Dự án dành 5–10% diện tích cho hồ điều tiết; giữ ≥30% vùng trũng'],src:SRC_QD},
+     {t:'Cấp nước',s:'3 vùng, nước mặt là chính',dw:'09',d:['3 vùng: trung tâm, Bắc, Đông Nam','Dời điểm thu Hòa Phú, Hóa An lên thượng lưu; dài hạn lấy từ hồ Dầu Tiếng, Trị An','Giảm dần khai thác nước ngầm; Côn Đảo nghiên cứu xử lý nước biển'],src:SRC_QD},
+     {t:'Thủy lợi',s:'Hồ Cây Chanh, Sông Ray 2…',d:['Nghiên cứu hồ Cây Chanh, Sông Ray 2, Đầm Trầu, Bình Châu','Liên kết La Ngà – Sông Ray'],src:SRC_QD},
+     {t:'Điện',s:'LNG, điện gió, ngầm hóa lưới',dw:'10',d:['10 vùng phụ tải','LNG Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4','Điện gió Vũng Tàu, Cần Giờ, Côn Đảo','Ngầm hóa lưới 110–220 kV nội đô, trạm GIS'],src:SRC_QD},
+     {t:'Chất thải rắn',s:'7 khu xử lý tập trung',dw:'14',d:['Tân Long – Tây Ninh (cấp quốc gia), Tây Bắc, Đa Phước, Nam Bình Dương, Tân Long – An Long, Bình Mỹ, Tóc Tiên (có đốt rác phát điện)','Trên 90% tái chế, đốt thu hồi năng lượng; tối đa 10% chôn lấp'],src:SRC_QD},
+     {t:'Nghĩa trang',s:'≥0,04 ha/1.000 dân',dw:'14',d:['Tối thiểu 0,04 ha/1.000 dân; khuyến khích hỏa táng'],src:SRC_QD},
+     {t:'Bưu chính – số',s:'Trung tâm dữ liệu ≥ Tier 3',dw:'11',d:['Trung tâm bưu chính vùng 11 (~19 ha)','Trung tâm dữ liệu đạt tối thiểu Tier 3; băng rộng di động phủ ~100% dân số'],src:SRC_QD},
+     {t:'Môi trường',s:'3 vùng kiểm soát',dw:'21',d:['3 vùng: bảo vệ nghiêm ngặt, hạn chế phát thải, khác','Bảo tồn VQG Côn Đảo, KBT Bình Châu – Phước Bửu, khu dự trữ sinh quyển Cần Giờ; vùng phát thải thấp'],src:SRC_QD},
+     {t:'Thiên tai',s:'Cao độ nền theo lưu vực',d:['Cao độ nền theo từng lưu vực, không áp một mức chung','Ưu tiên giải pháp dựa vào thiên nhiên'],dw:'12',src:SRC_QD},
+     {t:'Chỉ tiêu hạ tầng đô thị',s:'Giao thông công cộng 65%',d:['Đất giao thông ≥6%, mật độ đường ≥2 km/km²','Vận tải công cộng 35–50% (2030) → 50–60% (2035) → 65% (2045–2050)','Nước thải sinh hoạt 70% (2030) → 80% (2050); nước thải công nghiệp, y tế 100%','Điện sinh hoạt (2030 → 2050): trung tâm 0,5 → 0,8 kW/người; đô thị loại II 0,45 → 0,7; loại III, nông thôn 0,3 → 0,5','Cây xanh công cộng 7,0–7,5 m²/người; che phủ rừng 9,5–11%; giữ ~71.000 ha đất lâm nghiệp'],src:SRC_QD}]},
+   {t:'Cửa ngõ',s:'Bắc, Tây Bắc, Tây Nam, Đông, Đông Nam, biển',dw:'20',go:'scene:5',c:[
+     {t:'Bắc',s:'QL13, CT Chơn Thành – Hoa Lư',go:'mark:g-n',from:'g-n'},{t:'Tây Bắc',s:'QL22, CT Mộc Bài',go:'mark:g-nw',from:'g-nw'},
+     {t:'Tây Nam',s:'QL1, QL50',go:'mark:g-sw',from:'g-sw'},{t:'Đông',s:'Long Thành',go:'mark:g-e',from:'g-e'},
+     {t:'Đông Nam & biển',s:'QL51, Biên Hòa – Vũng Tàu, Cái Mép; Cần Giờ, Gành Rái, Côn Đảo',go:'mark:caimep',d:['Đông Nam: QL51, CT Biên Hòa – Vũng Tàu, Cái Mép','Biển: Cần Giờ – Vũng Tàu, Gành Rái, Côn Đảo'],src:SRC_QD}]}]},
+
+ {t:'⑧ Dự án ưu tiên & nguồn lực',s:'8 nhiệm vụ · 5 đột phá · 5 dự án lớn',key:'tasks',go:'scene:9',dw:'20',
+  d:['Ưu tiên: hoàn thành dự án đang làm; hạ tầng khung (đường sắt, vành đai, cao tốc, cảng biển, sân bay, logistics, hạ tầng số, năng lượng); KHCN, đổi mới sáng tạo, kinh tế biển; chống ngập, nhà ở xã hội, tái định cư','Nguồn vốn: ngân sách, tư nhân, FDI, PPP, trái phiếu','Điểm mới: khai thác giá trị gia tăng từ quy hoạch và hạ tầng (quỹ đất quanh đường sắt, TOD, tái thiết đô thị)','Danh mục, tiến độ cụ thể nằm trong Kế hoạch thực hiện Quy hoạch'],src:SRC_QD,c:[
+   {t:'8 nhiệm vụ trọng tâm',s:'a → h',c:[
+     {t:'a) Mô hình tăng trưởng mới',s:'KHCN, đổi mới sáng tạo, kinh tế dữ liệu',d:['KHCN, đổi mới sáng tạo, chuyển đổi số, kinh tế dữ liệu','Công nghệ lõi: AI, bán dẫn, lượng tử, sinh học, năng lượng sạch'],src:SRC_NQ},
+     {t:'b) Thể chế đột phá',s:'Luật Phát triển đô thị, sandbox',d:['Luật Phát triển đô thị, phân cấp, phân quyền, sandbox'],src:SRC_NQ},
+     {t:'c) Kinh tế biển',s:'Cảng, hàng hải, năng lượng, du lịch biển',d:['Cảng, hàng hải, dầu khí, năng lượng, du lịch biển đảo, thủy sản công nghệ cao'],go:'mark:cgport',src:SRC_NQ},
+     {t:'d) Không gian dài hạn đa cực',s:'Thích ứng khí hậu',d:['Không gian đa cực, thích ứng khí hậu','Ưu tiên đường sắt đô thị, Cái Mép Hạ, cảng Cần Giờ, logistics, năng lượng, chống ngập'],go:'scene:2',src:SRC_NQ},
+     {t:'đ) Huy động nguồn lực',s:'Tư nhân, FDI, đất đai, PPP',d:['Kinh tế tư nhân, FDI có chọn lọc, đất đai, PPP, trái phiếu, nhân tài'],src:SRC_NQ},
+     {t:'e) Đô thị văn minh',s:'Tái thiết, nhà ở xã hội',d:['Tái thiết, nhà ở xã hội, chung cư cũ, nhà ven kênh rạch'],src:SRC_NQ},
+     {t:'g) Văn hóa, con người',s:'Giáo dục, y tế, an sinh',d:['Văn hóa, con người, giáo dục, y tế, an sinh'],src:SRC_NQ},
+     {t:'h) Quốc phòng, an ninh',s:'Hội nhập quốc tế',d:['Quốc phòng, an ninh, hội nhập quốc tế'],src:SRC_NQ}]},
+   {t:'5 đột phá chiến lược',s:'1 → 5',c:[
+     {t:'1. Tầm nhìn 100 năm',s:'Hướng mốc 2075',d:['Tầm nhìn 100 năm, hướng tới mốc 2075 (100 năm thống nhất đất nước)'],go:'year:5',src:SRC_NQ},
+     {t:'2. Tái cấu trúc kinh tế – xã hội',s:'4 nhóm động lực',d:['Đổi mới sáng tạo cốt lõi','Công nghệ mới, hạ tầng tính toán, trung tâm dữ liệu','Hạ tầng chiến lược','Chất lượng sống và dịch vụ'],src:SRC_NQ},
+     {t:'3. Quy hoạch đa cực, đa tầng',s:'Khu đặc thù, đô thị bọt biển',d:['Quy hoạch đô thị đa cực, đa trung tâm, đa tầng','Khu đặc thù, sandbox','Vành đai xanh, nêm xanh, đô thị bọt biển'],src:SRC_NQ},
+     {t:'4. Ưu đãi và quản trị',s:'Thể chế linh hoạt, vượt trội',d:['"Đô thị đặc biệt với thể chế linh hoạt và vượt trội"','Ban Chỉ đạo; trái phiếu đô thị, thu hồi giá trị đất, quỹ đầu tư chiến lược'],src:SRC_NQ},
+     {t:'5. Hạ tầng',s:'Cao tốc, đường sắt nối cảng, chống ngập',d:['Cao tốc, đường sắt liên vùng và đô thị nối cảng','Chống ngập tích hợp, hạ tầng số'],go:'scene:5',src:SRC_NQ}]},
+   {t:'5 dự án lớn',s:'Tạo động lực quy mô vùng',dw:'20',c:[
+     {t:'Trục đường sắt vùng Bình Dương – TP.HCM – BR-VT',s:'Xương sống đường sắt vùng',go:'link:L1',src:'Bản vẽ 20'},
+     {t:'Hành lang sông Sài Gòn & sông Đồng Nai',s:'Hành lang chiến lược',go:'link:L5',src:'Bản vẽ 20'},
+     {t:'Phát triển tích hợp vịnh Gành Rái',s:'Cửa ngõ hướng biển',go:'mark:ganhrai',from:'ganhrai'},
+     {t:'TOD công nghiệp thông minh Bàu Bàng',s:'Đô thị công nghiệp gắn đường sắt',go:'mark:baubangtod',from:'baubangtod'},
+     {t:'Đô thị phía Tây',s:'Y tế – giáo dục xanh',go:'mark:west',from:'west'}]},
+   {t:'Giải pháp thực hiện',s:'Vốn, nhân lực, đất đai, cơ chế',d:['Vốn: đầu tư công dẫn dắt, PPP, trái phiếu xanh, thu hồi giá trị đất','Nhân lực, đất đai, môi trường, KHCN, cơ chế đặc thù'],src:SRC_QD}]},
+
+ {t:'Điều 2 · Tổ chức thực hiện',s:'Phê duyệt, công bố, cụ thể hóa',go:'scene:0',c:[
+   {t:'UBND Thành phố',s:'Lập kế hoạch, cụ thể hóa',d:['Hoàn thiện hồ sơ để Chủ tịch UBND TP phê duyệt, công bố (Chương IV NQ 53/2026/NQ-HĐND)','Lập, ban hành Kế hoạch thực hiện Quy hoạch','Cụ thể hóa vào quy hoạch phân khu, quy hoạch chuyên ngành, đầu tư công','Rà soát quy hoạch, dự án chưa thống nhất; cơ sở dữ liệu quy hoạch HoSoBASIC, HoSoGIS','Dồn dân số vào cực động lực, vệ tinh, hành lang TOD; kiểm soát chặt chuyển đổi đất ở khu chiến lược'],src:SRC_NQ},
+   {t:'HĐND Thành phố',s:'Giám sát thực hiện',d:['Giám sát việc thực hiện quy hoạch'],src:SRC_NQ},
+   {t:'QĐ 7308 · Điều 3, 4',s:'Hiệu lực từ 31/10/2026',d:['Là căn cứ lập quy hoạch đô thị – nông thôn, không gian ngầm, tầm thấp, tầm cao, kế hoạch kinh tế – xã hội','Thay thế nội dung cùng cấp của quy hoạch tỉnh Bình Dương, BR-VT, quy hoạch TP.HCM, QHC TP.HCM đến 2040 (QĐ 1125/QĐ-TTg)','Quy hoạch đã duyệt còn hiệu lực đến hết hạn hoặc khi điều chỉnh; dự án đang bị thanh tra, kiểm toán chỉ làm tiếp sau khi xử lý xong','Viện Nghiên cứu phát triển chịu trách nhiệm số liệu, bản đồ','Sở QH-KT đóng dấu hồ sơ; đưa lên CSDL quốc gia trong 30 ngày; trình Kế hoạch thực hiện trong 3 tháng sau đóng dấu','Sở Tài chính công bố trong 15 ngày từ ngày duyệt; đánh giá định kỳ 5 năm','UBND xã, phường, đặc khu: công khai trên cổng thông tin, lập quy hoạch cấp xã, báo cáo hằng năm'],src:SRC_QD},
+   {t:'KH 643 · Công bố',s:'Hội nghị 23/11/2026',d:['Hội nghị công bố 8h00 ngày 23/11/2026 tại Trung tâm Triển lãm Quy hoạch TP (phường An Khánh)','Triển lãm quy hoạch 1 tháng cho người dân','Công bố thành viên Cơ quan điều hành Trung tâm tài chính quốc tế tại TP.HCM – đợt 2','Một nguồn dữ liệu chính thức do Sở QH-KT cung cấp (đường dẫn, mã QR); ITPC dùng cho xúc tiến đầu tư'],src:SRC_KH}]}
 ]};
 
 /* ============ SƠ ĐỒ TƯ DUY: ĐỘNG CƠ ============ */
+const MMZN=['Lõi đô thị – tài chính – quản trị – di sản','Đổi mới sáng tạo phía Đông','Tây – Tây Nam (cửa ngõ ĐBSCL)','Đô thị công nghiệp – dịch vụ phía Bắc','Sinh thái và dự trữ phát triển','Tây Bắc và phía Nam','Sinh thái biển Cần Giờ','Cảng biển – logistics – công nghiệp – năng lượng','Du lịch biển Vũng Tàu – Long Hải – Hồ Tràm – Bình Châu','Đặc khu Côn Đảo (Côn Sơn, Cỏ Ống, Bến Đầm)'];
 const MMCOL=['#38bdf8','#f59e0b','#22d3ee','#a78bfa','#f472b6','#34d399','#fb7185','#60a5fa','#facc15','#4ade80','#c084fc','#fda4af'];
 let MMR=null,mmSel=null,mmIdx=0,mmVS={s:1,x:0,y:0},mmAnim=null,mmMode='map',mmTour=null;
 const mmCtx=document.createElement('canvas').getContext('2d');
@@ -1927,7 +2034,7 @@ function mmHydrate(n,depth,par,col){n.id='n'+(mmIdx++);n.depth=depth;n.parent=pa
   if(n.from){const m=MK.find(x=>x.id===n.from);if(m){n.s=n.s||m.s;n.d=n.d||[m.d,...(m.li||[])];n.src=n.src||m.src;if(IMG[m.id])n.img=m.id;n.fu=m.fu;n.w8=m.w}}
   if(n.fromL){const l=LINKS.find(x=>x.id===n.fromL);if(l){n.d=[l.d,...l.li];n.src=l.src;n.img=l.id+'d';n.col=l.c}}
   if(n.fromP){const v=PROV[n.fromP];n.s='Hợp nhất từ '+v.m;n.k=[[fmt(v.p/1e6,2)+' triệu','Dân số'],[fmt(Math.round(v.a),0)+' km²','Diện tích'],[v.gr,'Tăng GRDP 2025']];n.d=v.rel;n.src=v.src}
-  if(n.c==='ZONES')n.c=[1,2,3,4,5,6,7,8,9,10].map(z=>{const Z=ZONES[z];return{t:SN[z],s:ZROLE[z],col:PAL[z],k:[[Z.p+' tr','Dân số dự kiến'],[Z.a+' ha','Diện tích'],[fmtD(Z.dens)+'/km²','Mật độ']],d:[Z.d,'Định hướng: '+Z.k],go:'zone:'+z,img:IMG['Z'+z]?'Z'+z:null,src:'QĐ 7308, tr.16–18'}});
+  if(n.c==='ZONES')n.c=[1,2,3,4,5,6,7,8,9,10].map(z=>{const Z=ZONES[z];return{t:z+'. '+MMZN[z-1],s:ZROLE[z],col:PAL[z],k:[[Z.p+' tr','Dân số dự kiến'],[Z.a+' ha','Diện tích'],[fmtD(Z.dens)+'/km²','Mật độ']],d:[Z.d,'Định hướng: '+Z.k],go:'zone:'+z,img:IMG['Z'+z]?'Z'+z:null,src:'QĐ 7308, tr.16–18'}});
   if(!n.img&&n.go&&n.go.startsWith('mark:')&&IMG[n.go.slice(5)])n.img=n.go.slice(5);
   const F=depth===0?['700 19px','500 12.5px',296]:depth===1?['700 14.5px','500 11.5px',214]:['600 13px','500 11px',206];
   n.w=F[2];n.tl=mmWrap(n.t,n.w-30-(n.c?14:0),F[0]+' "Be Vietnam Pro"',3);n.sl=n.s?mmWrap(n.s,n.w-30,F[1]+' "Be Vietnam Pro"',2):[];
@@ -1941,7 +2048,7 @@ function mmLayout(){const R=MMR,G=16;R.x=0;R.y=0;R.side=1;
     if(k.length){const tot=k.reduce((s,c)=>s+c._h,0);let y=yTop+(n._h-tot)/2;k.forEach(c=>{P(c,x+side*(n.w/2+64+c.w/2),y,side);y+=c._h});n.y=(k[0].y+k[k.length-1].y)/2}
     else n.y=yTop+n._h/2};
   const L=R.open&&R.c?R.c:[],half=Math.ceil(L.length/2),sides=[L.slice(0,half),L.slice(half)];
-  sides.forEach((arr,si)=>{const side=si?-1:1;arr.forEach(H);const tot=arr.reduce((s,c)=>s+c._h,0);let y=-tot/2;arr.forEach(c=>{P(c,side*(R.w/2+74+c.w/2),y,side);y+=c._h})})}
+  sides.forEach((arr,si)=>{const side=si?1:-1;arr.forEach(H);const tot=arr.reduce((s,c)=>s+c._h,0);let y=-tot/2;arr.forEach(c=>{P(c,side*(R.w/2+74+c.w/2),y,side);y+=c._h})})}
 const svgNS='http://www.w3.org/2000/svg';
 function mmEl(n){const g=document.createElementNS(svgNS,'g');g.setAttribute('class','mmn d'+Math.min(n.depth,2));g.dataset.id=n.id;g.style.setProperty('--c',n.col||'#38bdf8');
   const w=n.w,h=n.h,x0=-w/2,y0=-h/2;let s=`<rect class="bx" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="${n.depth===0?18:12}"/>`;
@@ -1971,13 +2078,13 @@ function mmUpdate(focus){mmLayout();const vis=mmVisible(),ids=new Set(vis.map(n=
     if(busy)mmAnim=requestAnimationFrame(step)};mmAnim=requestAnimationFrame(step);
   if(focus)mmFocus(focus)}
 function mmBBox(n){let a=[n.x-n.w/2,n.y-n.h/2,n.x+n.w/2,n.y+n.h/2];if(n.open&&n.c)n.c.forEach(c=>{a=[Math.min(a[0],c.x-c.w/2),Math.min(a[1],c.y-c.h/2),Math.max(a[2],c.x+c.w/2),Math.max(a[3],c.y+c.h/2)]});return a}
-function mmStage(){const r=$('#mmStage').getBoundingClientRect(),pan=!$('#mmPanel').classList.contains('closed')&&innerWidth>760?Math.min(400,r.width*.42):0,bot=innerWidth<=760&&!$('#mmPanel').classList.contains('closed')?r.height*.42:0;return{W:r.width-pan,H:r.height-bot,r}}
+function mmStage(){const r=$('#mmStage').getBoundingClientRect(),pan=!$('#mmPanel').classList.contains('closed')&&innerWidth>760?Math.min(400,r.width*.42):0,bot=innerWidth<=760&&!$('#mmPanel').classList.contains('closed')?r.height*.42:0;return{W:r.width-pan,H:r.height-bot,r,L:innerWidth>760?268:0,T:innerWidth>760?0:64}}
 function mmCam(to,dur=600){const fr={...mmVS},t0=performance.now(),e=t=>1-Math.pow(1-t,3);const st=t=>{const u=RM?1:Math.min(1,(t-t0)/dur),k=e(u);mmVS.s=fr.s+(to.s-fr.s)*k;mmVS.x=fr.x+(to.x-fr.x)*k;mmVS.y=fr.y+(to.y-fr.y)*k;mmApply();if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function mmApply(){$('#mmVP').setAttribute('transform',`translate(${mmVS.x},${mmVS.y}) scale(${mmVS.s})`)}
-function mmFit(n,maxS){const {W,H}=mmStage(),b=n?mmBBox(n):(()=>{let a=[1e9,1e9,-1e9,-1e9];mmVisible().forEach(m=>{a=[Math.min(a[0],m.x-m.w/2),Math.min(a[1],m.y-m.h/2),Math.max(a[2],m.x+m.w/2),Math.max(a[3],m.y+m.h/2)]});return a})();
-  const pad=40,s=Math.max(.25,Math.min(maxS||1.15,(W-pad*2)/(b[2]-b[0]),(H-pad*2)/(b[3]-b[1])));mmCam({s,x:W/2-s*(b[0]+b[2])/2,y:H/2-s*(b[1]+b[3])/2})}
-function mmFocus(n){const {W,H}=mmStage(),b=mmBBox(n),s=mmVS.s,need=Math.min(mmVS.s,(W-60)/(b[2]-b[0]),(H-60)/(b[3]-b[1]));if(need<s*.98){mmFit(n);return}
-  const L=b[0]*s+mmVS.x,T=b[1]*s+mmVS.y,Rr=b[2]*s+mmVS.x,B=b[3]*s+mmVS.y;let dx=0,dy=0;if(L<30)dx=30-L;else if(Rr>W-30)dx=W-30-Rr;if(T<30)dy=30-T;else if(B>H-30)dy=H-30-B;if(dx||dy)mmCam({s,x:mmVS.x+dx,y:mmVS.y+dy})}
+function mmFit(n,maxS){const {W,H,L,T}=mmStage(),b=n?mmBBox(n):(()=>{let a=[1e9,1e9,-1e9,-1e9];mmVisible().forEach(m=>{a=[Math.min(a[0],m.x-m.w/2),Math.min(a[1],m.y-m.h/2),Math.max(a[2],m.x+m.w/2),Math.max(a[3],m.y+m.h/2)]});return a})();
+  const pad=40,s=Math.max(.25,Math.min(maxS||1.15,(W-L-pad*2)/(b[2]-b[0]),(H-T-pad*2)/(b[3]-b[1])));mmCam({s,x:L+(W-L)/2-s*(b[0]+b[2])/2,y:T+(H-T)/2-s*(b[1]+b[3])/2})}
+function mmFocus(n){const {W,H,L:LL,T:TT}=mmStage(),b=mmBBox(n),s=mmVS.s,need=Math.min(mmVS.s,(W-60)/(b[2]-b[0]),(H-60)/(b[3]-b[1]));if(need<s*.98){mmFit(n);return}
+  const L=b[0]*s+mmVS.x,T=b[1]*s+mmVS.y,Rr=b[2]*s+mmVS.x,B=b[3]*s+mmVS.y;let dx=0,dy=0;if(L<LL+30)dx=LL+30-L;else if(Rr>W-30)dx=W-30-Rr;if(T<TT+30)dy=TT+30-T;else if(B>H-30)dy=H-30-B;if(dx||dy)mmCam({s,x:mmVS.x+dx,y:mmVS.y+dy})}
 function mmPath(n){const p=[];while(n){p.unshift(n);n=n.parent}return p}
 function mmSelect(n){mmSel=n;document.querySelectorAll('.mmn.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('.mml.hl').forEach(e=>e.classList.remove('hl'));
   mmPath(n).forEach(m=>{if(m.el)m.el.classList.add(m===n?'sel':'onpath');if(m.link)m.link.classList.add('hl')});
@@ -1985,6 +2092,7 @@ function mmSelect(n){mmSel=n;document.querySelectorAll('.mmn.sel').forEach(e=>e.
   $('#mmKick').textContent=n.depth===0?'Toàn bộ quy hoạch':br||'Nhánh chính';$('#mmTitle').textContent=n.t;
   let h='';if(n.img&&IMG[n.img])h+=hero(n.img);if(n.s)h+=`<p class="mm-sub">${esc(n.s)}</p>`;
   if(n.k)h+=`<div class="g2">${n.k.map(k=>`<div class="met"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`;
+  if(n.tb)h+=`<table class="kt mmt"><tr>${n.tb.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${n.tb.r.map((r,i)=>`<tr${(n.tb.hl||[]).includes(i)?' class="hl"':''}>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
   if(n.d)h+=`<ul class="pts">${n.d.flatMap(x=>clauses(esc(x))).map(x=>`<li>${x}</li>`).join('')}</ul>`;
   if(n.fu)h+=futHtml(n.fu);if(n.w8)h+=`<div class="warn">${esc(n.w8)}</div>`;
   if(n.c&&n.c.length)h+=`<div class="mm-kids"><h4>${n.c.length} nhánh con</h4>${n.c.map((c,i)=>`<button data-k="${i}" style="--c:${c.col}"><i></i>${esc(c.t)}</button>`).join('')}</div>`;
@@ -2020,9 +2128,12 @@ function mmPlay(){if(mmTour)return mmStop();const L=MMR.c,steps=[];L.forEach(b=>
 function mmSearch(q){const R=$('#mmRes');q=norm(q.trim());if(!q){R.hidden=true;return}const hits=[];(function w(n){if(norm(n.t+' '+(n.s||'')).includes(q))hits.push(n);if(n.c&&Array.isArray(n.c))n.c.forEach(w)})(MMR);
   R.innerHTML=hits.slice(0,10).map((n,i)=>`<button data-i="${i}"><b>${esc(n.t)}</b><small>${esc(mmPath(n).slice(1,-1).map(m=>m.t).join(' › ')||'Gốc')}</small></button>`).join('')||'<div class="none">Không thấy nhánh phù hợp</div>';R.hidden=false;
   R.querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=hits[+b.dataset.i];mmPath(n).slice(0,-1).forEach(m=>m.open=true);mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.parent||n,1.05)},80);R.hidden=true;$('#mmQ').value='';if(mmMode==='list')mmList()})}
+function mmByKey(k){let f=null;(function w(n){if(n.key===k)f=n;if(!f&&n.c&&Array.isArray(n.c))n.c.forEach(w)})(MMR);return f}
+function mmFx(){const F=$('#mmFx');F.innerHTML='<b class="fxh">Công thức nhớ</b>'+MMF.map((f,i)=>`<button data-k="${f[3]}" style="animation-delay:${.15+i*.12}s"><strong>${f[0]}</strong><span>${f[1]}</span><small>${f[2]}</small></button>`).join('');
+  F.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=mmByKey(b.dataset.k);if(!n)return;if(mmMode==='list'){mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmList();mmSelect(n);return}mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.open?n:(n.parent||n),1.05)},90);F.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})}
 function openMM(){stopPlay&&stopPlay();if(!MMR){mmIdx=0;MMR=MM;mmHydrate(MMR,0,null,'#38bdf8');MMR.open=false}
   $('#mm').classList.add('open');document.body.classList.add('mm-on');try{history.replaceState(null,'','#view=mm')}catch(e){}
-  if(!MMR.el){mmVS={s:1,x:0,y:0};const {W,H}=mmStage();mmVS.x=W/2;mmVS.y=H/2;mmApply();mmUpdate();mmSelect(MMR);setTimeout(()=>{MMR.open=true;mmUpdate();setTimeout(()=>mmFit(null,1),620)},350)}
+  if(!MMR.el){mmFx();mmVS={s:1,x:0,y:0};const {W,H}=mmStage();mmVS.x=W/2;mmVS.y=H/2;mmApply();mmUpdate();mmSelect(MMR);setTimeout(()=>{MMR.open=true;mmUpdate();setTimeout(()=>mmFit(null,1),620)},350)}
   if(innerWidth<=760&&mmMode==='map'&&!openMM._asked){openMM._asked=1}}
 function closeMM(){mmStop();$('#mm').classList.remove('open');document.body.classList.remove('mm-on');try{history.replaceState(null,'','#')}catch(e){}}
 (()=>{const st=$('#mmStage'),P=new Map();let last=null,down=null;
