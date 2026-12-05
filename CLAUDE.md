@@ -15,6 +15,8 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
    - Push `main` một lần.
 6. Thay đổi chỉ gồm tài liệu mà phải đưa lên `main` thì thêm `[CF-Pages-Skip]`.
 7. Không ghi mật khẩu, API key, token vào code hoặc commit.
+8. Mọi commit ghi tác giả `npqda0208 <datnguyen.31231026641@st.ueh.edu.vn>` (git config user.name/user.email trong repo).
+   Không thêm dòng `Co-Authored-By`, `Claude-Session` hay ghi chú công cụ nào vào commit, PR.
 
 ### Ngoại lệ đã được chủ repo chấp thuận
 - Khóa CARTO (nền bản đồ) là khóa công khai dùng phía trình duyệt, được giữ trong `index.html`
