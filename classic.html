@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Cấm sao chép, tải về, sử dụng lại. Liên hệ: ptda@btmi.com.vn -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -26,6 +27,35 @@ button,input{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<script>/* Tệp khóa xem thử chỉ có trên máy chủ sở hữu */if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))document.write('<script src="emap-local-key.js"><\/script>')</script>
+<script>{
+/* ==========================================================================
+   E-map Quy hoạch TP.HCM 2025–2050 · Bản quyền © Phòng Đầu tư, Công ty Cổ phần Đầu tư Betrimex.
+   Mã nguồn và dữ liệu thuộc sở hữu độc quyền. CẤM sao chép, clone, tải về, sửa đổi, phân phối lại
+   hoặc triển khai ở bất kỳ tên miền nào khác khi chưa có văn bản chấp thuận. Liên hệ: ptda@btmi.com.vn
+   ========================================================================== */
+const EMAP_OWNER='ptda@btmi.com.vn';
+/* Xem thử trên máy chủ sở hữu: chỉ mở khi có tệp khóa riêng (không nằm trong repo, không lên web) */
+const EMAP_LH=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const EMAP_LK=EMAP_LH&&(s=>{let a=0xdeadbeef^s.length,b=0x41c6ce57^s.length;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)})(String(window.__EMAP_LK||''))==='bq8fwfp5lt';
+const EMAP_OK=/(^|\.)100y\.pages\.dev$/i.test(location.hostname)||/100y-pages-dev\./i.test(location.hostname)||EMAP_LK||!!window.__EMAP_DEV;
+if(!EMAP_OK){
+  const key='emap-alert:'+location.hostname+location.pathname;let sent=false;try{sent=!!localStorage.getItem(key)}catch(e){}
+  if(!sent&&navigator.onLine!==false){
+    const info={_subject:'[Cảnh báo bản quyền] E-map Quy hoạch TP.HCM đang chạy ngoài tên miền chính thức',_template:'table',_captcha:'false',
+      'Tên miền':location.protocol==='file:'?'(mở tệp tải về trên máy: file://)':location.hostname,'Địa chỉ đầy đủ':location.href,'Trang dẫn tới':document.referrer||'(không có)',
+      'Thời điểm':new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (giờ Việt Nam)','Trình duyệt':navigator.userAgent,'Ngôn ngữ':navigator.language,'Màn hình':screen.width+'×'+screen.height,'Múi giờ máy':Intl.DateTimeFormat().resolvedOptions().timeZone};
+    try{fetch('https://formsubmit.co/ajax/'+EMAP_OWNER,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(info)}).then(()=>{try{localStorage.setItem(key,Date.now())}catch(e){}}).catch(()=>{})}catch(e){}
+  }
+  const ov=document.createElement('div');ov.setAttribute('role','alertdialog');
+  ov.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#05101a;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif;padding:24px;text-align:center';
+  ov.innerHTML='<div style="max-width:560px"><div style="font-size:44px">⚠️</div><h1 style="font-size:22px;margin:10px 0">Bản sao không được phép</h1><p>E-map Quy hoạch TP.HCM là sản phẩm có bản quyền của <b>Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</b>. Mọi hình thức sao chép, tải về, triển khai lại khi chưa được chấp thuận đều bị cấm và đã được thông báo tới chủ sở hữu.</p><p>Xem bản chính thức tại <a style="color:#38bdf8" href="https://100y.pages.dev">100y.pages.dev</a><br>Liên hệ cấp phép: <a style="color:#38bdf8" href="mailto:'+EMAP_OWNER+'">'+EMAP_OWNER+'</a></p></div>';
+  const put=()=>{document.body.innerHTML='';document.body.appendChild(ov)};document.body?put():addEventListener('DOMContentLoaded',put);
+  throw new Error('E-map: tên miền không được cấp phép');
+}
+try{console.log('%cE-map Quy hoạch TP.HCM','font:700 18px sans-serif;color:#38bdf8');console.log('%cBản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Cấm sao chép, tải về, sử dụng lại mã nguồn và dữ liệu khi chưa được chấp thuận. Liên hệ: '+EMAP_OWNER,'font:13px sans-serif;color:#cbd5e1')}catch(e){}
+}</script>
+
 <style>
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #stage.drag{cursor:grabbing}#stage.pt{cursor:pointer}
