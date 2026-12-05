@@ -13,6 +13,9 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
    - Merge `dev` vào `main` bằng `git merge --no-ff`, message của merge commit
      KHÔNG có flag skip.
    - Push `main` một lần.
+   - Sau đó đưa `dev` theo `main`, nhưng phải thêm một commit `[CF-Pages-Skip]` lên đầu `dev`
+     (ví dụ `git commit --allow-empty -m "[CF-Pages-Skip] Đồng bộ dev sau deploy"`) rồi mới push `dev`.
+     Không push `dev` khi commit trên cùng là merge commit không có cờ skip, vì Cloudflare sẽ build thêm bản xem trước.
 6. Thay đổi chỉ gồm tài liệu mà phải đưa lên `main` thì thêm `[CF-Pages-Skip]`.
 7. Không ghi mật khẩu, API key, token vào code hoặc commit.
 8. Mọi commit ghi tác giả `npqd0208 <datnguyen.31231026641@st.ueh.edu.vn>` (git config user.name/user.email trong repo).
