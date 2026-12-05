@@ -2325,6 +2325,7 @@ async function addInfra(){
   map.addLayer({id:'gp-l',type:'line',source:'gp',layout:{visibility:'none','line-cap':'round'},paint:{'line-color':'#ff3b3b','line-width':['interpolate',['linear'],['zoom'],8,2,13,4],'line-dasharray':[1,1.4]}},'pole-pulse');
   map.addLayer({id:'gp-c',type:'circle',source:'gpm',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,5,13,9],'circle-color':'rgba(255,59,59,.25)','circle-stroke-color':'#ff3b3b','circle-stroke-width':2}},'pole-pulse');
   /* ---- Giao thông bổ sung: luồng hàng hải, buýt sông, trục đô thị, ga, depot, cảng, logistics (QĐ 7308 tr.54–58; bản vẽ 07, 08) ---- */
+  await new Promise(r=>setTimeout(r,40));
   try{const X=await fetch('gis/d5/extra.geojson',{cache:'no-cache'}).then(x=>x.json());INFRA.extra=X;
     map.addSource('xl',{type:'geojson',data:FC(X.features.filter(f=>f.geometry.type==='LineString'))});
     map.addSource('xp',{type:'geojson',data:FC(X.features.filter(f=>f.geometry.type==='Point'))});
@@ -2348,7 +2349,7 @@ async function addInfra(){
     S('x-logi',K('logi'),['match',['get','t'],'lc','XI_LC','XI_ICD'],8,1);
     /* nhãn tên cho ga, cảng, cảng cạn, depot: điểm lớn hiện từ zoom 8,6; điểm nhỏ khi phóng to */
     const XLC={rsta:'#fecaca',depot:'#fda4af',port:'#bae6fd',logi:'#fde68a'},XP=X.features.filter(f=>f.geometry.type==='Point');
-    XP.forEach((f,i)=>{const p=f.properties;p.lb='XL_'+i;p.big=(p.k==='rsta'||p.k==='logi'||(p.k==='port'&&p.t==='1'&&p.named))?1:0;addText(p.lb,[{t:p.n,s:p.big?11.5:10.5,w:p.big?700:600,c:XLC[p.k]||'#e2ecf5'}])});
+    for(let i=0;i<XP.length;i++){const p=XP[i].properties;p.lb='XL_'+i;p.big=(p.k==='rsta'||p.k==='logi'||(p.k==='port'&&p.t==='1'&&p.named))?1:0;addText(p.lb,[{t:p.n,s:p.big?11.5:10.5,w:p.big?700:600,c:XLC[p.k]||'#e2ecf5'}]);if(i%30===29)await new Promise(r=>setTimeout(r))}
     map.getSource('xp').setData(FC(XP));
     const LL=(id,big,mz)=>map.addLayer({id,type:'symbol',source:'xp',minzoom:mz,filter:['==',['get','big'],big],layout:{visibility:'none','icon-image':['get','lb'],'icon-anchor':'left','icon-offset':[11,0],'icon-padding':1}},'pole-pulse');
     LL('x-lbl1',1,8.6);LL('x-lbl2',0,11.2);
@@ -2372,7 +2373,7 @@ function addPill(id,t,c){if(map.hasImage(id))return;const S=DPR,cv=document.crea
   g.fillStyle='rgba(5,12,20,.92)';g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();(g.roundRect?g.roundRect(1,1,w-2,h-2,9):g.rect(1,1,w-2,h-2));g.fill();g.stroke();g.fillStyle=c;g.font='800 11.5px "Be Vietnam Pro",sans-serif';g.textBaseline='middle';g.fillText(t,8,h/2+.5);
   map.addImage(id,{width:cv.width,height:cv.height,data:g.getImageData(0,0,cv.width,cv.height).data},{pixelRatio:S})}
 /* Biểu tượng cho ga, depot, cảng, logistics */
-function xIcons(){const S=DPR;const mk=(id,w,h,draw)=>{if(map.hasImage(id))return;const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d');g.scale(S,S);draw(g);SL.XC[id]=c;map.addImage(id,{width:c.width,height:c.height,data:new Uint8Array(g.getImageData(0,0,c.width,c.height).data.buffer)},{pixelRatio:S})};
+function xIcons(){const S=DPR;const mk=(id,w,h,draw)=>{if(map.hasImage(id))return;const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d',{willReadFrequently:true});g.scale(S,S);draw(g);SL.XC[id]=c;map.addImage(id,{width:c.width,height:c.height,data:new Uint8Array(g.getImageData(0,0,c.width,c.height).data.buffer)},{pixelRatio:S})};
   const G=(g,col,fill)=>{g.beginPath();g.arc(11,11,9.5,0,7);g.fillStyle=fill;g.fill();g.lineWidth=2.4;g.strokeStyle=col;g.stroke();g.fillStyle=col;g.font='800 12px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('G',11,11.5)};
   mk('XI_G',22,22,g=>G(g,'#ef4444','#fff'));mk('XI_G0',22,22,g=>G(g,'#0f172a','#e2e8f0'));
   mk('XI_DEP',30,18,g=>{g.beginPath();g.moveTo(7,3);g.lineTo(23,3);g.lineTo(28,15);g.lineTo(2,15);g.closePath();g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#ef4444';g.stroke();g.fillStyle='#ef4444';g.font='800 9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('DEPOT',15,10)});
@@ -2583,10 +2584,15 @@ const ICONS={...Object.fromEntries(Object.keys(IP).map(k=>[k,badge(k)])),pole1:p
  u2:urbSvg('2',0),u3:urbSvg('3',0),u2up:urbSvg('2',1),u2s:urbSvg('2',0,1)};
 const iconURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICONS[k]);
 const DPR=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||2)));
-function loadIcons(){const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});return Promise.all(Object.keys(ICONS).map(k=>new Promise(res=>{const im=new Image();im.onload=()=>{try{const w=Math.round(im.naturalWidth*DPR/2),h=Math.round(im.naturalHeight*DPR/2);c.width=w;c.height=h;x.clearRect(0,0,w,h);x.drawImage(im,0,0,w,h);map.addImage(k,{width:w,height:h,data:new Uint8Array(x.getImageData(0,0,w,h).data.buffer)},{pixelRatio:DPR})}catch(e){try{map.addImage(k,im,{pixelRatio:2})}catch(_){}}res()};im.onerror=res;im.src=iconURL(k)})))}
+/* biểu tượng được vẽ sẵn ngay từ đầu (song song lúc chờ mạng), lúc dựng bản đồ chỉ việc gắn vào */
+var ICONP=null;
+function prepIcons(){if(ICONP)return ICONP;const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  ICONP=Promise.all(Object.keys(ICONS).map(k=>new Promise(res=>{const im=new Image();im.onload=()=>{try{const w=Math.round(im.naturalWidth*DPR/2),h=Math.round(im.naturalHeight*DPR/2);c.width=w;c.height=h;x.clearRect(0,0,w,h);x.drawImage(im,0,0,w,h);res([k,{width:w,height:h,data:new Uint8Array(x.getImageData(0,0,w,h).data.buffer)},null])}catch(e){res([k,null,im])}};im.onerror=()=>res([k,null,null]);im.src=iconURL(k)})));return ICONP}
+async function loadIcons(){const L=await prepIcons();L.forEach(([k,d,im])=>{try{if(map.hasImage(k))return;if(d)map.addImage(k,d,{pixelRatio:DPR});else if(im)map.addImage(k,im,{pixelRatio:2})}catch(e){}})}
 
 /* ============ NHÃN BẢN ĐỒ ============ */
-function textImage(lines){const pr=DPR,c=document.createElement('canvas'),x=c.getContext('2d');const f=l=>`${l.w||600} ${l.s}px "Be Vietnam Pro",sans-serif`;
+var TXC=null;
+function textImage(lines){const pr=DPR;if(!TXC){const cv=document.createElement('canvas');TXC=[cv,cv.getContext('2d',{willReadFrequently:true})]}const c=TXC[0],x=TXC[1];x.setTransform(1,0,0,1,0,0);const f=l=>`${l.w||600} ${l.s}px "Be Vietnam Pro",sans-serif`;
   let w=0,h=0;for(const l of lines){x.font=f(l);w=Math.max(w,x.measureText(l.t).width);h+=l.s*1.3}
   const W=Math.ceil(w+10),H=Math.ceil(h+6);c.width=W*pr;c.height=H*pr;x.scale(pr,pr);x.textBaseline='top';x.lineJoin='round';let y=3;
   for(const l of lines){x.font=f(l);const xx=l.a==='center'?(W-x.measureText(l.t).width)/2:5;x.lineWidth=3.4;x.strokeStyle='rgba(5,14,22,.92)';x.strokeText(l.t,xx,y);x.fillStyle=l.c;x.fillText(l.t,xx,y);y+=l.s*1.3}
@@ -2609,7 +2615,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   if(!window.maplibregl){ldMsg('Không tải được thư viện bản đồ. Kiểm tra kết nối mạng rồi tải lại trang.',true);return}
   if(!webglOK()){ldMsg('Trình duyệt hoặc máy này chưa bật WebGL nên chưa vẽ được bản đồ. Hãy bật “Tăng tốc phần cứng” trong cài đặt trình duyệt, hoặc mở trang bằng Chrome, Safari, Edge bản mới.',false);return}
   try{
-  ldProg(6,'Đang kết nối bản đồ nền…');
+  ldProg(6,'Đang kết nối bản đồ nền…');prepIcons();
   /* dữ liệu ranh giới tải song song với bản đồ nền; bản đồ được tạo ngay khi có nền, không chờ dữ liệu */
   const gisP=Promise.all([fetch('gis/zones.geojson').then(r=>r.json()),fetch('gis/wards.geojson').then(r=>r.json()),fetch('gis/city.geojson').then(r=>r.json()),fetch('gis/provinces.geojson').then(r=>r.json()).catch(()=>({type:'FeatureCollection',features:[]}))]);
   gisP.then(()=>ldProg(48,'Đã tải 168 phường, xã, đặc khu')).catch(()=>{});
@@ -2623,7 +2629,9 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;ldProg(80,'Đang dựng các lớp quy hoạch…');let ok=true;try{await build()}catch(e){ok=false;console.error(e)}
     try{intro()}catch(e){console.error(e)}relayout();ldProg(92,'Đang vẽ bản đồ…');
     /* chỉ mở màn hình chờ khi bản đồ đã vẽ xong (hoặc tối đa vài giây), để lúc mở máy rảnh tay */
-    await new Promise(res=>{let f=false;const fin=()=>{if(!f){f=true;res()}};map.once('idle',fin);setTimeout(fin,LOWEND?2600:3200)});
+    await new Promise(res=>{let f=false,ok=0;const fin=()=>{if(!f){f=true;clearInterval(iv);res()}};map.once('idle',fin);setTimeout(fin,LOWEND?2800:3200);
+      const iv=setInterval(()=>{let t=false;try{t=map.areTilesLoaded()}catch(e){t=true}ok=t?ok+1:0;if(ok>=2)fin()},110)});
+    try{performance.mark('emap-ready')}catch(e){}
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     ldDone();
     if(!ok)afterOpen(()=>toast('Một phần dữ liệu bản đồ chưa tải được.',['Tải lại',()=>location.reload()]))};
@@ -4438,7 +4446,7 @@ function afterOpen(f){if(OPENED)setTimeout(f,0);else POSTQ.push(f)}
 function opened(){if(OPENED)return;OPENED=true;POSTQ.splice(0).forEach((f,i)=>setTimeout(()=>{try{f()}catch(e){console.error(e)}},220+i*160))}
 /* "Mở cửa": hai cánh trượt ra, vệt sáng ở giữa, biểu trưng bay về logo góc trái, bản đồ phía sau lùi nhẹ về đúng vị trí.
    Chỉ dùng transform/opacity nên chạy trên card đồ họa, mượt cả khi máy đang bận. */
-function ldOpen(L){let fin=false;const done=()=>{if(fin)return;fin=true;if(L.isConnected)L.remove();opened()};
+function ldOpen(L){let fin=false;const done=()=>{if(fin)return;fin=true;if(L.isConnected)L.remove();try{performance.mark('emap-opened')}catch(e){}opened()};try{performance.mark('emap-open')}catch(e){}
   const doors=L.querySelectorAll('.ld-door'),seam=L.querySelector('.ld-seam'),img=L.querySelector('.ld-img'),lg=document.querySelector('#brandHome .logo'),mp=document.getElementById('map');
   if(RM||doors.length<2||!L.animate){L.classList.add('out');setTimeout(done,650);return}
   const T=LOWEND?.86:1;L.classList.add('open');

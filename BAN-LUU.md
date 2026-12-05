@@ -1,11 +1,11 @@
 # Bản lưu để khôi phục
 
-Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước đợt cập nhật đêm 06/12/2026 (màn mở đầu "mở cửa" mượt, sửa giao diện sáng của sơ đồ, ô chương, gói dùng khi không có mạng có nút xóa):
+Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (tải nhanh hơn, mở màn chỉ chờ bản đồ vẽ xong):
 
 | Tệp | Phiên bản | Commit trên `main` |
 |---|---|---|
-| `index-ban-luu-1.html` | Bản ngay trước (sơ đồ 3 tầng, Hiện tại ↔ Tương lai, cảnh Không gian biển, logo xóa nền) | `0182273` |
-| `index-ban-luu-2.html` | Bản trước đó nữa (5 chương, tóm tắt dễ hiểu, biểu trưng mới) | `51d536e` |
+| `index-ban-luu-1.html` | Bản ngay trước (màn mở đầu "mở cửa", sửa giao diện sáng, nút xóa dữ liệu ngoại tuyến) | `ea5c1fa` |
+| `index-ban-luu-2.html` | Bản trước đó nữa (sơ đồ 3 tầng, Hiện tại ↔ Tương lai, cảnh Không gian biển) | `0182273` |
 
 ## Cách khôi phục
 
@@ -17,7 +17,7 @@ Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền tr�
 
 ```bash
 git checkout main
-git checkout 0182273 -- index.html sw.js
+git checkout ea5c1fa -- index.html sw.js
 git commit -m "Khôi phục bản lưu 1"
 git push origin main
 ```
