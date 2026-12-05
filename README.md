@@ -218,7 +218,7 @@ img/                  Ảnh phối cảnh, ảnh hiện trạng trích từ hồ
 
 Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Bảo lưu mọi quyền.
 
-Toàn bộ mã nguồn, dữ liệu số hóa, thiết kế giao diện và nội dung biên tập trong kho này là tài sản độc quyền. Không được sao chép, clone, fork, tải về, trích xuất dữ liệu, chỉnh sửa, phân phối lại, sử dụng cho mục đích thương mại hoặc triển khai ở bất kỳ tên miền nào khi chưa có văn bản chấp thuận. Chi tiết tại [LICENSE](LICENSE).
+Toàn bộ mã nguồn, dữ liệu số hóa, thiết kế giao diện và nội dung biên tập trong kho này là tài sản độc quyền. Không được sao chép, clone, fork, tải về, trích xuất dữ liệu, chỉnh sửa, phân phối lại, sử dụng cho mục đích thương mại hoặc triển khai ở bất kỳ tên miền nào khi chưa có văn bản chấp thuận. Chi tiết tại [Giấy phép độc quyền](LICENSE.md).
 
 Nội dung quy hoạch thuộc hồ sơ do cơ quan nhà nước có thẩm quyền ban hành. Dữ liệu nền thuộc các bên cung cấp tương ứng (OpenStreetMap, CARTO, Esri) theo điều khoản của từng bên.
 

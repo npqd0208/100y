@@ -29,7 +29,7 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
 ### Cấu hình Cloudflare Pages hiện tại (đã chỉnh trên dashboard)
 - Production branch: `main` (tự build khi push).
 - Preview branch: None (đã tắt từ 05/12/2026). Push lên `dev` hay bất kỳ branch nào khác `main` KHÔNG build.
-- Build watch paths: include `*`, exclude `*.md`, `LICENSE`. Push chỉ sửa tài liệu không build.
+- Build watch paths: include `*`, exclude `*.md`, `LICENSE` (giấy phép nay là `LICENSE.md`). Push chỉ sửa tài liệu không build.
 - Vì vậy: commit và push `dev` thoải mái để lưu; mỗi lần "deploy" (merge vào `main`) tốn 1 lượt.
   Xem thử trước khi lên `main` bằng thư mục localhost trên Mac (mục dưới), không dùng bản xem trước của Cloudflare.
 
