@@ -36,7 +36,7 @@ trên một màn hình, từ cấu trúc không gian đến từng tuyến đư�
 - [Giới thiệu](#giới-thiệu)
 - [Chỉ tiêu quy hoạch chính](#chỉ-tiêu-quy-hoạch-chính)
 - [Tính năng](#tính-năng)
-- [15 cảnh trình bày](#15-cảnh-trình-bày)
+- [21 cảnh trình bày](#21-cảnh-trình-bày)
 - [Nội dung bản đồ](#nội-dung-bản-đồ)
 - [Nguồn dữ liệu và độ tin cậy](#nguồn-dữ-liệu-và-độ-tin-cậy)
 - [Công nghệ](#công-nghệ)
@@ -69,7 +69,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 
 | | |
 |---|---|
-| **15 cảnh trình bày** | Kể lại quy hoạch theo trình tự, mỗi cảnh một chủ đề, kèm con số chính và trang văn bản gốc |
+| **21 cảnh trình bày** | Kể lại quy hoạch theo trình tự, mỗi cảnh một chủ đề, kèm con số chính và trang văn bản gốc |
 | **Trình chiếu** | Tự chạy lần lượt qua các cảnh, có thanh tiến trình; phù hợp để trình bày trong cuộc họp |
 | **Hiểu nhanh** | 9 chương ngắn giải thích quy hoạch 100 năm cho người chưa có chuyên môn |
 | **Sơ đồ tư duy** | Toàn bộ quy hoạch trên một màn hình, xem dạng sơ đồ, thẻ hoặc danh sách |
@@ -89,7 +89,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **Tìm kiếm** | Tra nhanh phường, xã, cảng, ga, vùng quy hoạch |
 | **Di động** | Giao diện riêng cho điện thoại, cài được như ứng dụng, vẫn mở được khi mạng yếu |
 
-## 15 cảnh trình bày
+## 21 cảnh trình bày
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
@@ -108,6 +108,12 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | 13 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
 | 14 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
 | 15 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
+| 16 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
+| 17 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
+| 18 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
+| 19 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
+| 20 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
+| 21 | Kiến trúc cảnh quan | 8 phân vùng cảnh quan, 5 vành đai, 4 hành lang đặc trưng |
 
 ## Nội dung bản đồ
 
