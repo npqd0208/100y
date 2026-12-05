@@ -633,7 +633,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 
 /* ===== Điểm đang chọn: nhãn nổi ===== */
 .maplibregl-marker{position:absolute;top:0;left:0;will-change:transform}
-.fpt{position:relative;width:64px;height:64px;pointer-events:none}
+.fpt{position:absolute;width:64px;height:64px;pointer-events:none}
 .fpt>*{position:absolute;left:50%;top:50%}
 .fpt .sh{width:30px;height:12px;margin:9px 0 0 -15px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:fShadow .7s cubic-bezier(.34,1.56,.64,1) both}
 .fpt .rg{width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2.5px solid var(--cc);opacity:0;animation:fRing 1.9s cubic-bezier(.2,.6,.3,1) infinite}
@@ -953,14 +953,14 @@ body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctr
   .mapdock .bm{flex-direction:column}.mapdock button span{display:none}.mapdock button{padding:0 6px;height:40px;justify-content:center}.mapdock .dsep{width:24px;height:1px;margin:2px 0}
   body.sheet .mapdock{opacity:0;pointer-events:none}}
 /* ===== Hiệu ứng chạm ===== */
-.ping{position:relative;width:0;height:0;pointer-events:none}
+.ping{position:absolute;width:0;height:0;pointer-events:none}
 .ping i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2.5px solid var(--cc);opacity:0;animation:pingR 1.3s var(--ease) forwards}
 .ping i:nth-child(2){animation-delay:.14s}.ping i:nth-child(3){animation-delay:.28s}
 .ping b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--cc);box-shadow:0 0 16px var(--cc);animation:pingD 1.3s ease-out forwards}
 @keyframes pingR{0%{transform:scale(.15);opacity:.95}100%{transform:scale(1.6);opacity:0}}
 @keyframes pingD{0%{transform:scale(.3)}25%{transform:scale(1.25)}100%{transform:scale(.6);opacity:0}}
 /* ===== Chấm vị trí của tôi ===== */
-.me-mk{position:relative;width:0;height:0}
+.me-mk{position:absolute;width:0;height:0}
 .me-mk b{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#3b82f6;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .me-mk i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:rgba(59,130,246,.35);animation:meP 2s ease-out infinite}
 @keyframes meP{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.4);opacity:0}}
@@ -1273,6 +1273,8 @@ html[data-theme=light] .dial .d-val{background:rgba(255,255,255,.97);color:#0f1c
 /* nút nền đảo màu (nền --ink) */
 html[data-theme=light] .yrs button[aria-pressed=true],html[data-theme=light] .ch .go,html[data-theme=light] .seg2 button[aria-pressed=true]{color:#ffffff}
 html[data-theme=light] .yrs button[aria-pressed=true]{box-shadow:0 2px 8px rgba(15,30,50,.25)}
+html[data-theme=light] .me-mk b{border-color:#fff;box-shadow:0 2px 10px rgba(15,30,50,.35)}
+html[data-theme=light] .fpt .sh{background:radial-gradient(rgba(15,30,50,.32),transparent 70%)}
 /* nút đổi giao diện */
 .theme-btn .i-sun{display:none}html[data-theme=light] .theme-btn .i-sun{display:inline}html[data-theme=light] .theme-btn .i-moon{display:none}
 </style>
