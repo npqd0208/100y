@@ -1050,6 +1050,7 @@ body[data-bm="real"] .maplibregl-ctrl-attrib,body[data-bm="sat"] .maplibregl-ctr
   .info .bk{top:12px}
   .info.hasback .hd{padding-top:54px}
 }
+.sl-cv{position:absolute;left:0;top:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1600,7 +1601,7 @@ function addPill(id,t,c){if(map.hasImage(id))return;const S=DPR,cv=document.crea
   g.fillStyle='rgba(5,12,20,.92)';g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();(g.roundRect?g.roundRect(1,1,w-2,h-2,9):g.rect(1,1,w-2,h-2));g.fill();g.stroke();g.fillStyle=c;g.font='800 11.5px "Be Vietnam Pro",sans-serif';g.textBaseline='middle';g.fillText(t,8,h/2+.5);
   map.addImage(id,{width:cv.width,height:cv.height,data:g.getImageData(0,0,cv.width,cv.height).data},{pixelRatio:S})}
 /* Biểu tượng cho ga, depot, cảng, logistics */
-function xIcons(){const S=DPR;const mk=(id,w,h,draw)=>{if(map.hasImage(id))return;const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d');g.scale(S,S);draw(g);map.addImage(id,{width:c.width,height:c.height,data:new Uint8Array(g.getImageData(0,0,c.width,c.height).data.buffer)},{pixelRatio:S})};
+function xIcons(){const S=DPR;const mk=(id,w,h,draw)=>{if(map.hasImage(id))return;const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d');g.scale(S,S);draw(g);SL.XC[id]=c;map.addImage(id,{width:c.width,height:c.height,data:new Uint8Array(g.getImageData(0,0,c.width,c.height).data.buffer)},{pixelRatio:S})};
   const G=(g,col,fill)=>{g.beginPath();g.arc(11,11,9.5,0,7);g.fillStyle=fill;g.fill();g.lineWidth=2.4;g.strokeStyle=col;g.stroke();g.fillStyle=col;g.font='800 12px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('G',11,11.5)};
   mk('XI_G',22,22,g=>G(g,'#ef4444','#fff'));mk('XI_G0',22,22,g=>G(g,'#0f172a','#e2e8f0'));
   mk('XI_DEP',30,18,g=>{g.beginPath();g.moveTo(7,3);g.lineTo(23,3);g.lineTo(28,15);g.lineTo(2,15);g.closePath();g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#ef4444';g.stroke();g.fillStyle='#ef4444';g.font='800 9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('DEPOT',15,10)});
@@ -1640,7 +1641,7 @@ function infraDim(on){INF_ALL().forEach(id=>{if(!map.getLayer(id))return;if(!(id
 let SLN=0;const SLC={};
 function selLbl(items){const s=map&&map.getSource&&map.getSource('isell');if(!s)return;const seen=new Set(),out=[];
   (items||[]).forEach(it=>{if(!it||!it.n||!it.ll)return;const key=it.n+'|'+it.ll[0].toFixed(2)+'|'+it.ll[1].toFixed(2);if(seen.has(key))return;seen.add(key);
-    const ck=it.n+'|'+(it.c||'');const id='SL_'+(SLC[ck]||(SLC[ck]=++SLN));addText(id,[{t:it.n,s:it.p?11.5:12,w:700,c:it.c||'#ffffff'}]);out.push(pt(it.ll,{l:id,p:it.p?1:0}))});
+    const ck=it.n+'|'+(it.c||'');const id='SL_'+(SLC[ck]||(SLC[ck]=++SLN));addText(id,[{t:it.n,s:it.p?11.5:12,w:700,c:it.c||'#ffffff'}]);out.push(pt(it.ll,{l:id,p:it.p?1:0,t:it.n,c:it.c||'#ffffff'}))});
   s.setData(FC(out))}
 function lblName(p){if(!p)return null;if(p.n&&!/^Quốc lộ$/.test(p.n))return p.n;if(p.id&&typeof RDN!=='undefined'&&RDN[p.id])return RDN[p.id][0];if(p.ql)return 'Quốc lộ '+p.ql;if(p.ln)return p.ln;if(p.k==='mrt'||p.k==='lrt')return infraName(p);return null}
 function lineLbls(fs,c){const by={};fs.forEach(f=>{const p=f.properties||{},n=lblName(p),cc=f.geometry&&f.geometry.coordinates;if(!n||!cc||cc.length<2)return;const L=kmOf([f]);if(!by[n]||L>by[n].L)by[n]={L,cc,c:(typeof p.c==='string'&&p.c[0]==='#')?p.c:c}});
@@ -1734,7 +1735,7 @@ function openPtKind(k){if(!INFRA.extra)return;if(!VIS[k]){VIS[k]=1;apply()}const
   card(XK[k],'Tất cả '+fs.length+' điểm',`<p>Tên của mọi điểm đều hiện trên bản đồ. Bấm một tên để xem chi tiết.</p>`+grp.map(([t,fn])=>{const g=fs.filter(fn);return g.length?`<h4 style="margin:12px 0 6px;font-size:12.5px;color:var(--mute)">${esc(t)} · ${g.length}</h4><div class="chips">${g.map(f=>`<button data-xpt="${X.indexOf(f)}" style="--c:${col}">${esc(f.properties.n.replace(/^Ga /,'').replace(/^Depot /,''))}</button>`).join('')}</div>`:''}).join('')+`<div class="src">Nguồn: ${XS[k]}</div>`,'L4');
   bindAll();
   selLbl(fs.map(f=>({n:f.properties.n,ll:f.geometry.coordinates,c:col,p:1})));
-  let b=[180,90,-180,-90];fs.forEach(f=>{const [x,y]=f.geometry.coordinates;b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]});
+  let b=[180,90,-180,-90];fs.filter(f=>f.geometry.coordinates[1]>9.5).forEach(f=>{const [x,y]=f.geometry.coordinates;b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]});
   if(b[0]<b[2])fitTo([[b[0],b[1]],[b[2],b[3]]],{padding:pad(),maxZoom:12,duration:1100})}
 function openRoadKind(k){if(!INFRA.road)return;if(!VIS.road){VIS.road=1;apply()}const fs=INFRA.road.features.filter(f=>f.properties.k===k&&f.properties.id),ids=[...new Set(fs.map(f=>f.properties.id))].filter(id=>RDN[id]);
   card('Vành đai & cao tốc',k==='ct0'?'Tuyến đang có, cải tạo':'Tuyến xây mới',`<div class="g2"><div class="met"><b>~${fmt(kmOf(fs),0)} km</b><span>Trên bản đồ</span></div><div class="met"><b>${ids.length}</b><span>Tuyến</span></div></div><p>${k==='ct0'?'Các đoạn đã có hoặc đang xây, quy hoạch nâng cấp, mở rộng.':'Các đoạn mở mới hoàn toàn theo quy hoạch.'} Bấm tên tuyến để xem riêng:</p><div class="chips">${ids.map(id=>`<button data-rd="${id}" style="--c:${roadCol(id)}">${esc(RDN[id][0])}</button>`).join('')}</div>`,'L4');
@@ -1841,7 +1842,10 @@ async function build(){
   const L=map.getStyle().layers;BASE_IDS=L.map(l=>l.id);BMREADY=true;
   const W=REMOTE?(L.find(l=>l['source-layer']==='water'&&l.type==='fill')||{}).id:undefined;
   const SYM=(L.find(l=>l.type==='symbol')||{}).id;
-  if(REMOTE){for(const l of L){if(l.type==='symbol')map.setLayoutProperty(l.id,'visibility','none')}}
+  if(REMOTE){for(const l of L){if(l.type!=='symbol')continue;if(/^place_|watername_(ocean|sea)/.test(l.id)){map.setLayoutProperty(l.id,'visibility','none');continue}
+    /* nhãn nền (tên đường, địa danh): chỉ hiện khi phóng to để bản đồ chi tiết mà không rối ở tầm nhìn rộng */
+    try{const tf=JSON.stringify(map.getLayoutProperty(l.id,'text-field')||'');if(/name/.test(tf))map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:vi'],['get','name'],['get','name_en']]);
+      map.setLayerZoomRange(l.id,Math.max(l.minzoom||0,12.6),24);map.setPaintProperty(l.id,'text-opacity',.78);BASE_SYM.push(l.id)}catch(e){map.setLayoutProperty(l.id,'visibility','none')}}}
   try{await Promise.all(['500','600','700'].map(w=>document.fonts.load(w+' 13px "Be Vietnam Pro"')))}catch(e){}
 
   await loadIcons();
@@ -1910,7 +1914,7 @@ async function build(){
   map.addLayer({id:'pop-ext',type:'fill-extrusion',source:'pop',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-opacity':.62,'fill-extrusion-height':0,'fill-extrusion-vertical-gradient':true}},'pole-pulse');
   map.addLayer({id:'pop-glow',type:'line',source:'pop',paint:{'line-color':['get','c'],'line-width':12,'line-blur':9,'line-opacity':0}},'pole-pulse');
   map.addLayer({id:'pop-line',type:'line',source:'pop',paint:{'line-color':'#ffffff','line-width':2.4,'line-opacity':0}},'pole-pulse');
-  addLabels();prepFlow();buildCards();buildYears();buildLayers();interact();setYear(0);addInfra();loadLinks();
+  addLabels();prepFlow();buildCards();buildYears();buildLayers();interact();setYear(0);addInfra();loadLinks();slInit();
 }
 function satLinks(){const poles=MK.filter(m=>m.t==='pole');return MK.filter(m=>m.t==='sat').map(s=>{const p=poles.reduce((a,b)=>Math.hypot(b.ll[0]-s.ll[0],b.ll[1]-s.ll[1])<Math.hypot(a.ll[0]-s.ll[0],a.ll[1]-s.ll[1])?b:a);return line([s.ll,p.ll])})}
 
@@ -1993,13 +1997,13 @@ function apply(){
   map.setPaintProperty('prov-line','line-opacity',VIS.prov?.9:.45);map.setPaintProperty('prov-line','line-width',VIS.prov?1.8:1.1);
   map.setPaintProperty('prov-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.24,['boolean',['feature-state','hover'],false],.16,VIS.prov?.07:0]);
   setV('rings',0);setV('metro',VIS.metro);setV('metro-case',VIS.metro);['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].forEach(k=>INFRA_L[k].forEach(x=>setV(x,VIS[k])));if(!['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].some(k=>VIS[k]))clearInfraSel();
-  {const xk=['rsta','depot','port','logi'].filter(k=>VIS[k]);['x-lbl1','x-lbl2'].forEach((id,j)=>{if(map.getLayer&&map.getLayer(id)){map.setFilter(id,['all',['==',['get','big'],j?0:1],['in',['get','k'],['literal',xk]]]);setV(id,xk.length?1:0)}})}
+  {const xk=['rsta','depot','port','logi'].filter(k=>VIS[k]);['x-lbl1','x-lbl2'].forEach((id,j)=>{if(map.getLayer&&map.getLayer(id)){map.setFilter(id,['all',['==',['get','big'],j?0:1],['in',['get','k'],['literal',xk]]])}})}
   setV('links',VIS.links);setV('links-glow',VIS.links);setV('links-pt',VIS.links);setV('sat-links',VIS.sats);
   flowOn=!!VIS.links;metroOn=!!VIS.metro;setV('flow',flowOn||metroOn);setV('flow-glow',flowOn||metroOn);
   if(!flowOn&&!metroOn)map.getSource('flow').setData(FC([]));
-  pulseOn=!!VIS.poles;setV('pole-pulse',VIS.poles);
+  pulseOn=!!VIS.poles;
   const pf=['in',['get','k'],['literal',['poles','sats','gates','hubs','mst','proj'].filter(k=>VIS[k])]];map.setFilter('pts',pf);map.setFilter('pts-lbl',pf);
-  setV('urb',VIS.urb);setV('urb-lbl',VIS.urb);
+  setV('urb',VIS.urb);
   if(!selLink){map.setPaintProperty('links','line-opacity',.9);map.setPaintProperty('links-glow','line-opacity',.3);if(typeof linkFilter==='function')linkFilter()}
   legend();
 }
@@ -2041,7 +2045,7 @@ const SC=[
  {n:'2125',t:'Lộ trình 100 năm',s:'Dân số, GRDP, chỉ tiêu theo từng mốc',ic:'chip',v:{zones:1,poles:1},cam:HOME,go:()=>roadmap()},
  {n:'5',u:'triệu khách',t:'Đặc khu Côn Đảo',s:'Đảo xanh, di sản, sân bay 4E năm 2050',ic:'plane',v:{zones:1,gates:1},cam:{center:[106.61,8.69],zoom:11,pitch:45,bearing:0},go:()=>openCD(false)},
  {n:'4',u:'tỉnh',t:'Vùng liên kết quanh TP.HCM',s:'Tây Ninh, Đồng Nai, Đồng Tháp, Lâm Đồng · theo QĐ',ic:'road',v:{prov:1,gates:1},cam:{center:[106.9,11.0],zoom:6.75,pitch:25,bearing:0},go:()=>regionCard()},
- {n:'4.000–6.000',u:'ha',t:'Logistics đa phương thức',s:'9 khu vực: cảng, sân bay, cao tốc, đường sắt, cảng cạn',ic:'port',v:{road:1,rail:1,chan:1,acc:1,port:1,logi:1,gates:1},cam:{center:[106.85,10.82],zoom:8.6,pitch:30,bearing:0},go:()=>logiCard()}];
+ {n:'4.000–6.000',u:'ha',t:'Logistics đa phương thức',s:'9 khu vực: cảng, sân bay, cao tốc, đường sắt, cảng cạn',ic:'port',v:{road:1,rail:1,chan:1,acc:1},cam:{center:[106.85,10.82],zoom:8.6,pitch:30,bearing:0},go:()=>logiCard()}];
 
 function buildCards(){
   const tr=$('#track');
@@ -2074,7 +2078,7 @@ function hDrag(el){let x0=0,s0=0,down=false,moved=false;
   el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
 
 function setScene(i,noFly){
-  scene=i;const s=SC[i];selLink=null;clearWard();if(typeof clearInfraSel==='function'&&map&&map.getSource&&map.getSource('isel'))clearInfraSel();lgzShow(false);
+  scene=i;const s=SC[i];selLink=null;clearWard();CHIS.length=0;chCur=null;if(typeof clearInfraSel==='function'&&map&&map.getSource&&map.getSource('isel'))clearInfraSel();lgzShow(false);
   Object.keys(VIS).forEach(k=>VIS[k]=k==='wards'?1:0);Object.assign(VIS,s.v);apply();
   document.querySelectorAll('.card').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   $('#prevS').disabled=i===0;
@@ -2112,7 +2116,10 @@ function interact(){
     if(hoverW!==f.id){if(hoverW!=null)map.setFeatureState({source:'wards',id:hoverW},{hover:false});hoverW=f.id;map.setFeatureState({source:'wards',id:hoverW},{hover:true})}
     showTip(e.originalEvent.clientX,e.originalEvent.clientY,`${f.properties.name} · ${SN[f.properties.zone===11?3:f.properties.zone]}`)});
   map.on('mouseleave','ward-fill',()=>{map.getCanvas().style.cursor='';if(hoverW!=null)map.setFeatureState({source:'wards',id:hoverW},{hover:false});hoverW=null;hideTip()});
+  map.on('mousemove',e=>{if(!SL.g)return;const h=slAt(e.point),k=h?h.it.key+(h.more?'+':''):null;if(k!==SL.hk){SL.hk=k;SL.hover=h?h.it.key:null;slKick();map.getCanvas().style.cursor=h?'pointer':'';
+      if(h){const it=h.it;showTip(e.originalEvent.clientX,e.originalEvent.clientY,h.more?`${h.more.length} điểm khác ở gần · bấm để phóng to`:(it.tt!==it.t?it.t:(it.k==='sel'?it.t:it.t+' · bấm để xem')))}else hideTip()}});
   map.on('click',e=>{const PG=c=>ping(e.lngLat,c);
+    {const h=slAt(e.point);if(h&&slAct(h))return}
     let p=map.queryRenderedFeatures(e.point,{layers:['pts']})[0];
     if(p&&p.properties.k==='mst'&&map.getZoom()<10.8)p=null;
     if(p){PG();const id=p.properties.id;if(id.startsWith('ms'))return openStation(+id.slice(2));const d=MK.find(m=>m.id===id);if(d)return openMark(d)}
@@ -2262,7 +2269,7 @@ function callout(ll,title,sub,col,lift){if(FMK){FMK.remove();FMK=null}
   el.innerHTML=`<div class="ci"><div class="cb"><i></i><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></div><div class="stem"></div></div>`;
   FMK=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-(lift||0)]}).setLngLat(ll).addTo(map)}
 function ptsOp(id){const far=id?['case',['==',['get','id'],id],0,['==',['get','k'],'mst'],0,.4]:['case',['==',['get','k'],'mst'],0,1],near=id?['case',['==',['get','id'],id],0,.4]:1;return ['interpolate',['linear'],['zoom'],10.6,far,11.4,near]}
-function dimPts(id){if(!map.getLayer('pts'))return;map.setPaintProperty('pts','icon-opacity',ptsOp(id));map.setPaintProperty('pts-lbl','icon-opacity',ptsOp(id))}
+function dimPts(id){SL.focus=id||null;slKick(true)}
 function unfocus(){FOC=null;clearInfraSel();if(FMK){FMK.remove();FMK=null}if(FPT){FPT.remove();FPT=null}if(!map||!map.getSource('pop'))return;
   if(unfocus._d)dimPts(null);unfocus._d=0;
   if(unfocus._p){map.getSource('pop').setData(FC([]));map.setPaintProperty('pop-ext','fill-extrusion-height',0);['pop-glow','pop-line'].forEach(l=>map.setPaintProperty(l,'line-opacity',0));map.setPaintProperty('pop-fill','fill-opacity',0)}unfocus._p=0}
@@ -2332,40 +2339,162 @@ function regionCard(){const rows=[['hcm',HCM],...Object.entries(PROV)];
   setTimeout(()=>fitTo([[105.5,9.6],[108.6,12.5]],{padding:pad(),pitch:is3d?25:0,bearing:0,duration:1600}),60)}
 
 
+/* ============ NHÃN THÔNG MINH (SL): xếp nhãn, biểu tượng không chồng nhau ============
+   Lấy các điểm MapLibre đang hiển thị (lớp ẩn, chỉ dùng để truy vấn), rồi tự xếp trên một canvas phủ:
+   - ưu tiên theo tầm quan trọng (cực > nhãn đang chọn > vệ tinh > cửa ngõ > ...)
+   - thử 8 hướng × 4 khoảng cách; khi phải dời xa sẽ có đường dẫn về đúng vị trí
+   - không đè lên biểu tượng khác, không nằm dưới các bảng điều khiển
+   - điểm không còn chỗ được gom thành "+N" ở nhãn gần nhất; bấm để phóng tới
+   - giữ chỗ cũ khi còn trống (không nhảy khi kéo, thu phóng), chuyển động mượt 60fps */
+const SL={cv:null,g:null,W:0,H:0,dpr:1,items:[],lay:new Map(),hits:[],focus:null,hover:null,dimAll:false,raf:0,lastCollect:0,ex:[],anim:false,
+  PRI:{sel:120,lgz:110,poles:100,sats:90,gates:72,hubs:66,logi:62,proj:60,rsta:56,urb:54,port1:52,mst:38,port2:30,depot:26},
+  TXT:{poles:'#ffffff',sats:'#cffafe',gates:'#fef3c7',hubs:'#e0f2fe',proj:'#fed7aa',mst:'#fecdd3',urb:'#fecaca',rsta:'#fecaca',depot:'#fda4af',port1:'#bae6fd',port2:'#bae6fd',logi:'#fde68a',lgz:'#fde68a'},
+  IMG:{},XC:{}};
+function slHide(id){if(!map.getLayer(id))return;try{const t=map.getLayer(id).type;if(t==='symbol'){map.setPaintProperty(id,'icon-opacity',0);map.setPaintProperty(id,'text-opacity',0);map.setLayoutProperty(id,'icon-allow-overlap',true);map.setLayoutProperty(id,'icon-ignore-placement',true)}else if(t==='circle'){map.setPaintProperty(id,'circle-opacity',0);map.setPaintProperty(id,'circle-stroke-opacity',0)}}catch(e){}}
+const SLH=['pts','x-rsta','x-depot','x-port1','x-port2','x-logi','urb','isel-lblp','isel-lbll','lgz-n'];
+function slImg(k){if(SL.XC[k])return SL.XC[k];if(SL.IMG[k])return SL.IMG[k];if(typeof ICONS!=='undefined'&&ICONS[k]){const im=new Image();im.onload=()=>slKick();im.src=iconURL(k);SL.IMG[k]=im;return im}return null}
+function slInit(){const box=map.getCanvasContainer();const cv=document.createElement('canvas');cv.className='sl-cv';box.insertBefore(cv,map.getCanvas().nextSibling);SL.cv=cv;SL.g=cv.getContext('2d');slSize();
+  /* lớp gốc chỉ để truy vấn: ẩn hẳn phần vẽ, cho phép chồng để không lớp nào bị MapLibre bỏ bớt */
+  SLH.forEach(slHide);
+  ['pts-lbl','x-lbl1','x-lbl2','urb-lbl','pole-pulse'].forEach(id=>{if(map.getLayer(id))try{map.setLayoutProperty(id,'visibility','none')}catch(e){}});
+  map.on('render',slKick);map.on('resize',()=>{slSize();slKick(true)});
+  map.on('moveend',()=>slKick(true));map.on('idle',()=>slKick(true));
+  map.on('sourcedata',e=>{if(e.isSourceLoaded&&['pts','xp','urb','isell','lgz'].includes(e.sourceId))slKick(true)});
+  window.addEventListener('resize',()=>slKick(true))}
+function slSize(){const c=map.getCanvas(),dpr=Math.min(2,window.devicePixelRatio||1);SL.W=c.clientWidth;SL.H=c.clientHeight;SL.dpr=dpr;SL.cv.width=Math.round(SL.W*dpr);SL.cv.height=Math.round(SL.H*dpr);SL.cv.style.width=SL.W+'px';SL.cv.style.height=SL.H+'px'}
+function slKick(force){if(force)SL.need=true;if(SL.raf)return;SL.raf=requestAnimationFrame(()=>{SL.raf=0;slFrame()})}
+/* gom các điểm đang hiển thị */
+function slCollect(){SL.hd=SL.hd||new Set();SLH.forEach(id=>{if(!SL.hd.has(id)&&map.getLayer(id)){slHide(id);SL.hd.add(id)}});const z=map.getZoom(),out=[];const vis=id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none';
+  const ly=SLH.filter(vis);if(!ly.length){SL.items=[];return}
+  let fs=[];try{fs=map.queryRenderedFeatures({layers:ly})}catch(e){}
+  const seen=new Set();
+  for(const f of fs){const p=f.properties,L=f.layer.id;let it=null;const ll=f.geometry.coordinates;
+    if(L==='pts'){if(p.k==='mst'&&z<10.8)continue;it={key:'p:'+p.id,ll,ic:p.i,rot:+p.rot||0,t:p.t,k:p.k,act:{pt:p.id}};if(p.k==='poles')it.big=1;if(p.k==='gates'&&p.i==='road')it.k='gates'}
+    else if(L==='urb'){it={key:'u:'+p.n,ll,ic:p.i,t:String(p.n).replace(/^Đô thị /,''),k:'urb',act:{urb:p.n}}}
+    else if(L.startsWith('x-')){const k=p.k==='port'?(p.t==='1'?'port1':'port2'):p.k;const ic=p.k==='rsta'?(p.st==='now'?'XI_G0':'XI_G'):p.k==='depot'?'XI_DEP':p.k==='port'?(p.t==='1'?'XI_P1':p.t==='3'?'XI_P3':'XI_P2'):p.t==='lc'?'XI_LC':'XI_ICD';
+      if(k==='port2'&&z<10.6)continue;if(k==='depot'&&z<10.2)continue;it={key:'x:'+p.n+'|'+ll[0].toFixed(3),ll,ic,t:p.n,k,act:{xn:p.n,xll:ll},small:k==='port2'||k==='depot'}}
+    else if(L==='isel-lblp'||L==='isel-lbll'){if(!p.t)continue;it={key:'s:'+p.t+'|'+ll[0].toFixed(3),ll,t:p.t,k:'sel',col:p.c,line:L==='isel-lbll'}}
+    else if(L==='lgz-n'){const zz=LGZ.find(z=>z.id===p.id)||{};it={key:'g:'+p.id,ll,num:p.i,t:zz.sn||zz.n,k:'lgz',act:{lgz:p.id},big:1}}
+    if(!it||seen.has(it.key))continue;seen.add(it.key);it.pr=SL.PRI[it.k]||20;out.push(it)}
+  /* nhãn chọn trùng tên với điểm sẵn có: bỏ nhãn chọn, giữ biểu tượng gốc */
+  const names=new Set(out.filter(i=>i.k!=='sel').map(i=>i.t));
+  SL.items=out.filter(i=>!(i.k==='sel'&&!i.line&&names.has(i.t)));
+  if(SL.focus)SL.items=SL.items.filter(i=>i.act&&i.act.pt!==SL.focus||!i.act)}
+/* vùng bị che bởi giao diện */
+function slExcl(){const r=map.getContainer().getBoundingClientRect(),out=[];
+  document.querySelectorAll('#info,#leftDock,#scenes,#mapDock,.bar,#copyr,.callout,#dockReopen,#infoReopen,#mobMenu,.maplibregl-ctrl-group,.maplibregl-ctrl-attrib').forEach(el=>{if(!el.getClientRects().length)return;const cs=getComputedStyle(el);if(cs.display==='none')return;const b=el.getBoundingClientRect();if(b.width<2||b.height<2)return;if(getComputedStyle(el).visibility==='hidden'||+getComputedStyle(el).opacity===0)return;out.push({x0:b.left-r.left-4,y0:b.top-r.top-4,x1:b.right-r.left+4,y1:b.bottom-r.top+4})});SL.ex=out}
+const SLF=(s,w)=>`${w} ${s}px "Be Vietnam Pro",system-ui,sans-serif`;
+SL.mc=new Map();
+function slMeasure(it){const MK_=it.key+'|'+it.t+'|'+(SL.W<600);const c=SL.mc.get(MK_);if(c){Object.assign(it,c);return}const g=SL.g;const nar=SL.W<600,fs=it.big?(nar?12.5:13.5):it.small?(nar?10.5:11):(nar?11.5:12),fw=it.big?700:600;g.font=SLF(fs,fw);let t=it.t||'';const max=it.big?260:220;if(g.measureText(t).width>max){while(t.length>4&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t=t+'…'}
+  it.tt=t;it.fs=fs;it.fw=fw;it.tw=Math.ceil(g.measureText(t).width)+14;it.th=fs+9;it.br=it.ic||it.num?(it.big?15:it.small?9:12):0;
+  if(document.fonts&&document.fonts.status==='loaded')SL.mc.set(MK_,{tt:it.tt,fs,fw,tw:it.tw,th:it.th,br:it.br})}
+/* lưới không gian để kiểm tra chồng nhanh (60fps với hàng trăm nhãn) */
+function slGrid(){return {c:new Map(),S:48}}
+function slGAdd(G,r,o){const S=G.S;for(let x=Math.floor(r.x0/S);x<=Math.floor(r.x1/S);x++)for(let y=Math.floor(r.y0/S);y<=Math.floor(r.y1/S);y++){const k=x*4096+y;let a=G.c.get(k);if(!a)G.c.set(k,a=[]);a.push({r,o})}}
+function slGHit(G,r,self){const S=G.S;for(let x=Math.floor(r.x0/S);x<=Math.floor(r.x1/S);x++)for(let y=Math.floor(r.y0/S);y<=Math.floor(r.y1/S);y++){const a=G.c.get(x*4096+y);if(!a)continue;for(const e of a){if(self&&e.o===self)continue;const b=e.r;if(r.x0<b.x1&&r.x1>b.x0&&r.y0<b.y1&&r.y1>b.y0)return true}}return false}
+const SLD=[[1,0],[-1,0],[0,-1],[0,1],[.75,-.66],[-.75,-.66],[.75,.66],[-.75,.66]];
+function slBox(it,ax,ay,dx,dy,side){/* badge tâm tại (ax+dx, ay+dy); nhãn cạnh badge theo hướng side */
+  const bx=ax+dx,by=ay+dy,r=it.br,gap=r?r+4:4;let tx,ty;
+  if(side===0){tx=bx+gap;ty=by-it.th/2}else if(side===1){tx=bx-gap-it.tw;ty=by-it.th/2}else if(side===2){tx=bx-it.tw/2;ty=by-r-4-it.th}else{tx=bx-it.tw/2;ty=by+r+4}
+  if(it.line&&!r){tx=bx-it.tw/2;ty=by-it.th/2}
+  return {bx,by,tx,ty,b:r?{x0:bx-r-2,y0:by-r-2,x1:bx+r+2,y1:by+r+2}:null,t:{x0:tx,y0:ty,x1:tx+it.tw,y1:ty+it.th}}}
+function slHit(a,list){for(const b of list)if(a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0)return true;return false}
+function slIn(a){return a.x0>=2&&a.y0>=2&&a.x1<=SL.W-2&&a.y1<=SL.H-2}
+function slLayout(){const z=map.getZoom(),P=[],dots=[];
+  const its=SL.items.slice().sort((a,b)=>b.pr-a.pr||(a.key<b.key?-1:1));
+  its.forEach(it=>{const p=map.project(it.ll);it.ax=p.x;it.ay=p.y;slMeasure(it)});
+  const vis=its.filter(it=>it.ax>-40&&it.ay>-40&&it.ax<SL.W+40&&it.ay<SL.H+40);
+  /* chấm gốc của mọi điểm là vật cản (nhãn không được che đúng vị trí điểm khác) */
+  const G=slGrid();vis.forEach(it=>slGAdd(G,{x0:it.ax-5,y0:it.ay-5,x1:it.ax+5,y1:it.ay+5},it));SL.ex.forEach(r=>slGAdd(G,r,null));
+  const out=[];
+  for(const it of vis){const prev=SL.lay.get(it.key);const cands=[];
+    if(prev)cands.push([prev.dx,prev.dy,prev.side]);
+    if(it.line){[[0,0],[0,-16],[0,16],[46,0],[-46,0],[0,-32],[0,32]].forEach(([dx,dy])=>cands.push([dx,dy,0]))}
+    else{[0,1,3,2].forEach(s=>cands.push([0,0,s]));
+      for(const R of (it.big?[34,58,86,116]:it.br?[30,52,78]:[24,42,64]))SLD.forEach(([ux,uy])=>{const s=ux>.3?0:ux<-.3?1:uy<0?2:3;cands.push([Math.round(ux*R),Math.round(uy*R),s])})}
+    let ok=null;
+    for(const [dx,dy,side] of cands){const B=slBox(it,it.ax,it.ay,dx,dy,side);const rs=B.b?[B.b,B.t]:[B.t];
+      if(!rs.every(slIn))continue;if(rs.some(r=>slGHit(G,r,it)))continue;
+      ok={dx,dy,side,B,rs};break}
+    /* hết chỗ cho cả nhãn: vẫn giữ biểu tượng (không chữ), chạm/rê chuột sẽ hiện tên */
+    if(!ok&&it.br&&(it.pr>=50||it.k==='lgz')){for(const [dx,dy] of [[0,0],[0,-28],[28,0],[-28,0],[0,28],[22,-22],[-22,-22],[22,22],[-22,22]]){const bx=it.ax+dx,by=it.ay+dy,r=it.br;const bb={x0:bx-r-2,y0:by-r-2,x1:bx+r+2,y1:by+r+2};if(!slIn(bb)||slGHit(G,bb,it))continue;ok={dx,dy,side:0,B:{bx,by,b:bb,t:null},rs:[bb],nt:1};break}}
+    if(ok){ok.rs.forEach(r=>slGAdd(G,r,'P'));if(Math.hypot(ok.dx,ok.dy)>4){/* đường dẫn cũng là vật cản nhẹ: chặn nhãn sau đè lên */const n=Math.ceil(Math.hypot(ok.dx,ok.dy)/14);for(let i=1;i<n;i++){const x=it.ax+ok.dx*i/n,y=it.ay+ok.dy*i/n;slGAdd(G,{x0:x-2,y0:y-2,x1:x+2,y1:y+2},'P')}}{const o=SL.lay.get(it.key);if(o){o.dx=ok.dx;o.dy=ok.dy;o.side=ok.side}else SL.lay.set(it.key,{dx:ok.dx,dy:ok.dy,side:ok.side})}it.L=ok;it.more=[];out.push(it)}
+    else{it.L=null;SL.lay.delete(it.key)}}
+  /* điểm không có chỗ: gom vào nhãn đã xếp gần nhất */
+  vis.filter(it=>!it.L&&it.k!=='sel').forEach(it=>{let best=null,bd=1e9;out.forEach(o=>{if(o.k==='sel'||o.k==='lgz')return;const d=Math.hypot(o.ax-it.ax,o.ay-it.ay);if(d<bd){bd=d;best=o}});if(best&&bd<120)best.more.push(it);else{it.L=null}});
+  SL.out=out;SL.hidden=vis.filter(it=>!it.L).length;SL.lz=z}
+function slFrame(){if(!SL.g)return;const now=performance.now();
+  if(SL.need||now-SL.lastCollect>160){SL.need=false;SL.lastCollect=now;slExcl();slCollect()}
+  slLayout();slDraw()}
+function slRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function slDraw(){const g=SL.g,d=SL.dpr;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,SL.W,SL.H);SL.hits=[];const now=performance.now();let anim=false;
+  const out=SL.out||[];
+  /* hiệu ứng: nhãn mới mờ dần vào; vị trí dời trượt mượt */
+  out.forEach(it=>{const s=SL.lay.get(it.key);if(!s)return;if(s.a==null){s.a=0;s.cx=it.L.dx;s.cy=it.L.dy}s.a=Math.min(1,s.a+.12);s.cx+=(it.L.dx-s.cx)*.3;s.cy+=(it.L.dy-s.cy)*.3;if(s.a<1||Math.abs(it.L.dx-s.cx)>.5||Math.abs(it.L.dy-s.cy)>.5)anim=true;it.A=s});
+  const dim=it=>(SL.focus&&it.k!=='sel'?.45:1)*(it.A?it.A.a:1);
+  /* 1. đường dẫn + chấm gốc */
+  out.forEach(it=>{const A=it.A;if(!A)return;const dx=A.cx,dy=A.cy;if(Math.hypot(dx,dy)<4)return;const col=it.col||SL.TXT[it.k]||'#e2ecf5';g.globalAlpha=dim(it)*.85;g.strokeStyle=col;g.lineWidth=1.2;g.setLineDash([]);g.beginPath();g.moveTo(it.ax,it.ay);g.lineTo(it.ax+dx,it.ay+dy);g.stroke();
+    g.fillStyle=col;g.beginPath();g.arc(it.ax,it.ay,3.2,0,7);g.fill();g.strokeStyle='rgba(5,14,22,.9)';g.lineWidth=1.2;g.stroke()});
+  /* 2. biểu tượng + nhãn */
+  out.forEach(it=>{const A=it.A;if(!A)return;const B=slBox(it,it.ax,it.ay,A.cx,A.cy,it.L.side);const col=it.col||SL.TXT[it.k]||'#e2ecf5';const al=dim(it);g.globalAlpha=al;
+    const hov=SL.hover===it.key;
+    if(it.num!=null){const r=it.br+(hov?2:0);g.fillStyle='rgba(120,53,15,.92)';g.beginPath();g.arc(B.bx,B.by,r,0,7);g.fill();g.lineWidth=2.2;g.strokeStyle='#f59e0b';g.stroke();g.fillStyle='#fff7ed';g.font=SLF(12.5,800);g.textAlign='center';g.textBaseline='middle';g.fillText(String(it.num),B.bx,B.by+.5);g.textAlign='left'}
+    else if(it.ic){const im=slImg(it.ic);if(im&&(im.complete===undefined||im.complete)&&(im.width||im.naturalWidth)){const nat=SL.XC[it.ic]?[im.width/DPR,im.height/DPR]:[ (im.naturalWidth||64)/2,(im.naturalHeight||64)/2];let sc=(it.br*2+(hov?4:0))/Math.max(nat[0],nat[1]);if(SL.XC[it.ic])sc=Math.min(1.15,sc*1.15);const w=nat[0]*sc,h=nat[1]*sc;
+        if(it.rot){g.save();g.translate(B.bx,B.by);g.rotate(it.rot*Math.PI/180);g.drawImage(im,-w/2,-h/2,w,h);g.restore()}else g.drawImage(im,B.bx-w/2,B.by-h/2,w,h)}
+      else{g.fillStyle=col;g.beginPath();g.arc(B.bx,B.by,it.br*.6,0,7);g.fill()}}
+    else if(!it.line){g.fillStyle=col;g.beginPath();g.arc(it.ax,it.ay,3.4,0,7);g.fill();g.strokeStyle='rgba(5,14,22,.9)';g.lineWidth=1.3;g.stroke()}
+    /* nhãn: nền tối bo tròn để luôn đọc được trên mọi nền bản đồ */
+    if(it.L.nt){SL.hits.push({r:B.b,it});return}
+    const T=B.t;slRR(g,T.x0,T.y0,it.tw,it.th,it.th/2);g.fillStyle=hov?'rgba(20,38,58,.96)':'rgba(7,16,27,.84)';g.fill();g.lineWidth=1;g.strokeStyle=hov?col:'rgba(148,180,210,.22)';g.stroke();
+    g.fillStyle=col;g.font=SLF(it.fs,it.fw);g.textBaseline='middle';g.fillText(it.tt,T.x0+7,T.y0+it.th/2+.5);
+    SL.hits.push({r:{x0:Math.min(T.x0,B.b?B.b.x0:T.x0),y0:Math.min(T.y0,B.b?B.b.y0:T.y0),x1:Math.max(T.x1,B.b?B.b.x1:T.x1),y1:Math.max(T.y1,B.b?B.b.y1:T.y1)},it});
+    if(it.more&&it.more.length){const t='+'+it.more.length;g.font=SLF(10.5,800);const w=g.measureText(t).width+10,x=T.x1+3,y=T.y0+1,h=it.th-2;slRR(g,x,y,w,h,h/2);g.fillStyle='rgba(56,189,248,.9)';g.fill();g.fillStyle='#04121c';g.fillText(t,x+5,y+h/2+.5);SL.hits.push({r:{x0:x,y0:y,x1:x+w,y1:y+h},it,more:it.more})}});
+  g.globalAlpha=1;if(anim)slKick()}
+function slAt(pt){for(let i=SL.hits.length-1;i>=0;i--){const h=SL.hits[i],r=h.r;if(pt.x>=r.x0&&pt.x<=r.x1&&pt.y>=r.y0&&pt.y<=r.y1)return h}return null}
+function slAct(h){if(!h)return false;const it=h.it;
+  if(h.more){const all=[it,...h.more];let b=[180,90,-180,-90];all.forEach(o=>{b=[Math.min(b[0],o.ll[0]),Math.min(b[1],o.ll[1]),Math.max(b[2],o.ll[0]),Math.max(b[3],o.ll[1])]});fitTo([[b[0],b[1]],[b[2],b[3]]],{padding:pad(),maxZoom:Math.min(15,map.getZoom()+2.5),duration:900});return true}
+  const a=it.act;if(!a)return false;ping(it.ll,it.col||SL.TXT[it.k]);
+  if(a.pt){if(a.pt.startsWith('ms')){openStation(+a.pt.slice(2));return true}const d=MK.find(m=>m.id===a.pt);if(d){openMark(d);return true}}
+  if(a.urb){openUrb(a.urb);return true}
+  if(a.lgz){const z=LGZ.find(x=>x.id===a.lgz);if(z){openLgz(z);return true}}
+  if(a.xn&&INFRA.extra){const f=INFRA.extra.features.find(x=>x.properties.n===a.xn&&x.geometry.type==='Point'&&Math.abs(x.geometry.coordinates[0]-a.xll[0])<1e-4);if(f){openExtra(f);return true}}
+  return false}
+
 /* ============ LOGISTICS ĐA PHƯƠNG THỨC THEO KHU VỰC ============
    Nội dung theo QĐ 7308 (tr.13–14, 21, 50–51, 54–58). Cách chia 9 khu vực là để dễ xem, dựa trên các cực và cửa ngõ QĐ nêu. */
 const LGM={sea:['Cảng biển, đường thủy','#38bdf8'],air:['Hàng không','#fde68a'],road:['Đường bộ','#fb923c'],rail:['Đường sắt','#ef4444'],logi:['Logistics, cảng cạn','#f59e0b']};
 const LGZ=[
- {id:'south',n:'Cái Mép – Thị Vải – Phú Mỹ',tag:'Cửa ngõ biển quốc tế',bb:[106.95,10.42,107.2,10.72],m:[['80.000–250.000 DWT','Tàu container vào Cái Mép'],['Cửa ngõ quốc tế','Cảng trung chuyển, thương mại tự do']],
+ {id:'south',sn:'Cái Mép – Thị Vải – Phú Mỹ',n:'Cái Mép – Thị Vải – Phú Mỹ',tag:'Cửa ngõ biển quốc tế',bb:[106.95,10.42,107.2,10.72],m:[['80.000–250.000 DWT','Tàu container vào Cái Mép'],['Cửa ngõ quốc tế','Cảng trung chuyển, thương mại tự do']],
   d:'Thuộc cực cảng biển – thương mại tự do – công nghiệp năng lượng phía Nam. Cái Mép là cảng cửa ngõ, trung chuyển quốc tế; QĐ định hướng trung tâm logistics và thương mại quốc tế gắn với cụm cảng này và sân bay Long Thành.',
   ports:['Khu bến Cái Mép','Khu bến Thị Vải','Khu bến Long Sơn','Khu bến Sao Mai – Bến Đình','Khu bến sông Dinh'],logi:['Cụm cảng cạn Phú Mỹ – Cái Mép','Cụm cảng cạn Mỹ Xuân – Phước Hòa'],sta:['Ga Cái Mép','Ga Thị Vải','Ga khu vực Phú Mỹ'],
   roads:['CT28','CT41'],ql:['51'],xl:['Trục logistics Gò Gia – Cái Mép – Vành đai 4','Đường liên cảng Cái Mép – Thị Vải','Luồng Vũng Tàu – Thị Vải'],rails:['Biên Hòa – Vũng Tàu'],air:['lt'],src:'QĐ 7308, tr.13–14, 50, 56, 58'},
- {id:'cangio',n:'Cần Giờ',tag:'Cảng trung chuyển quốc tế',bb:[106.78,10.36,107.06,10.62],m:[['24.000 TEU','Tàu đến 250.000 tấn'],['Bổ trợ Cái Mép','Liên thông, gắn khu thương mại tự do']],
+ {id:'cangio',sn:'Cần Giờ · trung chuyển',n:'Cần Giờ',tag:'Cảng trung chuyển quốc tế',bb:[106.78,10.36,107.06,10.62],m:[['24.000 TEU','Tàu đến 250.000 tấn'],['Bổ trợ Cái Mép','Liên thông, gắn khu thương mại tự do']],
   d:'Cảng trung chuyển quốc tế Cần Giờ phát triển bổ trợ, liên thông với Cái Mép – Thị Vải. QĐ nêu đường sắt chuyên dụng kết nối cảng này (chưa có hướng tuyến nên chưa vẽ) và cầu/hầm vượt biển Cần Giờ – Vũng Tàu. Khu vực có rừng ngập mặn cần bảo tồn.',
   ports:['Cảng trung chuyển quốc tế Cần Giờ','Cảng tiềm năng cù lao Gò Gia','Cảng tiềm năng sông Ngã Bảy'],logi:[],sta:[],roads:[],ql:[],xl:['Trục Bắc – Nam 1','Luồng Đồng Tranh – Gò Gia','Luồng Sài Gòn – Vũng Tàu'],rails:[],air:[],src:'QĐ 7308, tr.21, 54–56'},
- {id:'hp',n:'Hiệp Phước – Nhà Bè',tag:'Cảng tổng hợp phía Nam',bb:[106.64,10.55,106.83,10.72],m:[['50.000–70.000 tấn','Tàu qua luồng Soài Rạp'],['Đường sắt vào cảng','Tuyến chuyên dụng Hiệp Phước']],
+ {id:'hp',sn:'Hiệp Phước – Nhà Bè',n:'Hiệp Phước – Nhà Bè',tag:'Cảng tổng hợp phía Nam',bb:[106.64,10.55,106.83,10.72],m:[['50.000–70.000 tấn','Tàu qua luồng Soài Rạp'],['Đường sắt vào cảng','Tuyến chuyên dụng Hiệp Phước']],
   d:'Khu bến Hiệp Phước, Nhà Bè trên sông Soài Rạp, Nhà Bè. QĐ quy hoạch đường sắt chuyên dụng kết nối cảng Hiệp Phước, đưa hàng container ra khỏi đường bộ nội đô.',
   ports:['Khu bến Hiệp Phước','Khu bến cảng Nhà Bè'],logi:[],sta:['Ga Cảng Hiệp Phước'],roads:[],ql:['50'],xl:['Luồng Soài Rạp'],rails:['Chuyên dụng cảng Hiệp Phước'],air:[],src:'QĐ 7308, tr.55–56; bản vẽ 08'},
- {id:'east',n:'Cửa ngõ Đông · Long Thành – Cát Lái – An Bình',tag:'Hàng không và đầu mối đường sắt',bb:[106.72,10.70,107.12,10.95],m:[['5 triệu tấn/năm','Hàng hóa Long Thành, năm 2035'],['Ga hàng hóa chính','An Bình, Trảng Bom']],
+ {id:'east',sn:'Cửa ngõ Đông · Long Thành',n:'Cửa ngõ Đông · Long Thành – Cát Lái – An Bình',tag:'Hàng không và đầu mối đường sắt',bb:[106.72,10.70,107.12,10.95],m:[['5 triệu tấn/năm','Hàng hóa Long Thành, năm 2035'],['Ga hàng hóa chính','An Bình, Trảng Bom']],
   d:'Sân bay Long Thành phục vụ hàng giá trị cao, cần giao nhanh. An Bình vừa là trung tâm logistics vừa là ga hàng hóa chính. Cát Lái – Phú Hữu giữ quy mô hiện hữu, không mở rộng.',
   ports:['Khu bến cảng Cát Lái – Phú Hữu','Khu bến cảng Long Bình'],logi:['Trung tâm logistics An Bình','Cảng cạn TBS Tân Vạn','Cảng cạn Bình Hòa – Tân Cảng Sóng Thần'],sta:['Ga An Bình','Ga Trảng Bom','Ga Cảng hàng không Long Thành','Ga Biên Hòa'],
   roads:['CT29','CT40','VD2'],ql:['1'],xl:['Đường liên cảng Cát Lái – Phú Hữu','Đường dẫn cao tốc TP.HCM – Long Thành – Dầu Giây'],rails:['Hà Nội – TP.HCM','Tốc độ cao Bắc – Nam'],air:['lt'],src:'QĐ 7308, tr.13, 55–56, 58'},
- {id:'north',n:'Cực công nghiệp – logistics phía Bắc',tag:'Sản xuất và phân phối vùng',bb:[106.45,10.92,106.98,11.38],m:[['Bàu Bàng','Logistics đường bộ, đường sắt'],['Phân phối vùng','Thủ Dầu Một – Bến Cát – Bàu Bàng']],
+ {id:'north',sn:'Công nghiệp phía Bắc',n:'Cực công nghiệp – logistics phía Bắc',tag:'Sản xuất và phân phối vùng',bb:[106.45,10.92,106.98,11.38],m:[['Bàu Bàng','Logistics đường bộ, đường sắt'],['Phân phối vùng','Thủ Dầu Một – Bến Cát – Bàu Bàng']],
   d:'Thủ Dầu Một – Bến Cát – Bàu Bàng: sản xuất, chế biến chế tạo, công nghiệp hỗ trợ, logistics và trung tâm phân phối vùng. Bàu Bàng gắn hạ tầng logistics đường bộ, đường sắt; Bắc Tân Uyên khai thác cảng, bến thủy sông Đồng Nai.',
   ports:['Bến, cảng hàng hóa (Phường Tân Uyên)'],logi:['Cảng cạn An Sơn','Cụm cảng cạn An Tây – Rạch Bắp'],sta:['Ga Phú Giáo','Ga Sóng Thần'],roads:['CT30','CT41','CT40'],ql:['13'],xl:['Đường dẫn cao tốc TP.HCM – Chơn Thành – Hoa Lư'],rails:['TP.HCM – Lộc Ninh','Bàu Bàng – Phú Giáo'],air:[],src:'QĐ 7308, tr.13–14, 55, 58'},
- {id:'sw',n:'Cửa ngõ Tây – Tây Nam · Tân Kiên',tag:'Đón hàng Đồng bằng sông Cửu Long',bb:[106.33,10.55,106.66,10.82],m:[['Tân Kiên','Trung tâm logistics, ga hàng hóa chính'],['Hành lang thủy','TP.HCM – Cần Thơ – Cà Mau']],
+ {id:'sw',sn:'Tây Nam · Tân Kiên',n:'Cửa ngõ Tây – Tây Nam · Tân Kiên',tag:'Đón hàng Đồng bằng sông Cửu Long',bb:[106.33,10.55,106.66,10.82],m:[['Tân Kiên','Trung tâm logistics, ga hàng hóa chính'],['Hành lang thủy','TP.HCM – Cần Thơ – Cà Mau']],
   d:'Tân Kiên là trung tâm logistics, đồng thời là ga hành khách và ga hàng hóa chính, nối với đường sắt TP.HCM – Cần Thơ và cao tốc về miền Tây. QĐ phát triển hành lang vận tải thủy TP.HCM – Cần Thơ – Cà Mau và TP.HCM – An Giang – Kiên Lương.',
   ports:['Cảng Phú Định'],logi:['Trung tâm logistics Tân Kiên'],sta:['Ga Tân Kiên'],roads:['CT33','CT40','CT41'],ql:['1'],xl:['Đường dẫn cao tốc TP.HCM – Trung Lương'],rails:['TP.HCM – Cần Thơ'],air:[],src:'QĐ 7308, tr.54–56, 58'},
- {id:'nw',n:'Cửa ngõ Tây Bắc · Hóc Môn – Củ Chi',tag:'Logistics nông sản, cửa khẩu Mộc Bài',bb:[106.25,10.85,106.65,11.15],m:[['Mộc Bài','Cửa khẩu sang Campuchia'],['Nông sản','Logistics nông sản, chế biến']],
+ {id:'nw',sn:'Tây Bắc · Củ Chi – Mộc Bài',n:'Cửa ngõ Tây Bắc · Hóc Môn – Củ Chi',tag:'Logistics nông sản, cửa khẩu Mộc Bài',bb:[106.25,10.85,106.65,11.15],m:[['Mộc Bài','Cửa khẩu sang Campuchia'],['Nông sản','Logistics nông sản, chế biến']],
   d:'Hóc Môn – Củ Chi là trung tâm vệ tinh, dịch vụ cửa ngõ Tây Bắc, có logistics nông sản. Cao tốc TP.HCM – Mộc Bài, Quốc lộ 22 mở rộng và đường sắt TP.HCM – Tây Ninh nối ra cửa khẩu.',
   ports:['Cảng hàng hóa Củ Chi','Cảng Bến Đình – Củ Chi'],logi:[],sta:['Ga Tân Thạnh Tây'],roads:['CT31'],ql:['22'],xl:['Đường dẫn cao tốc TP.HCM – Mộc Bài (kéo dài đến Vành đai 2)'],rails:['TP.HCM – Tây Ninh'],air:[],src:'QĐ 7308, tr.14, 54–55'},
- {id:'core',n:'Lõi trung tâm · Tân Sơn Nhất',tag:'Hàng không, chuyển cảng khỏi nội đô',bb:[106.60,10.72,106.77,10.85],m:[['~50 triệu khách','Tân Sơn Nhất năm 2030'],['Di dời bến sông','Bến trên sông Sài Gòn đổi công năng']],
+ {id:'core',sn:'Lõi trung tâm · Tân Sơn Nhất',n:'Lõi trung tâm · Tân Sơn Nhất',tag:'Hàng không, chuyển cảng khỏi nội đô',bb:[106.60,10.72,106.77,10.85],m:[['~50 triệu khách','Tân Sơn Nhất năm 2030'],['Di dời bến sông','Bến trên sông Sài Gòn đổi công năng']],
   d:'Tân Sơn Nhất cấp 4E, đến 2050 là một trong hai trung tâm trung chuyển hàng không lớn nhất cả nước. Các bến cảng trên sông Sài Gòn di dời, chuyển đổi công năng; lõi trung tâm giữ vai trò thương mại quốc tế.',
   ports:['Cảng Nhà Rồng – Khánh Hội','Cảng tàu du lịch Khu chế xuất Tân Thuận'],logi:[],sta:['Ga Sài Gòn (Hòa Hưng)','Ga Thủ Thiêm'],roads:['VD2'],ql:[],xl:[],rails:['Hà Nội – TP.HCM (hiện hữu)'],air:['tsn'],src:'QĐ 7308, tr.55–56'},
- {id:'cd',n:'Côn Đảo',tag:'Sân bay 4E, cung ứng đảo',bb:[106.52,8.62,106.72,8.78],m:[['5 triệu khách/năm','Sân bay Côn Đảo năm 2050'],['Cấp 4E','Cảng hàng không']],
+ {id:'cd',sn:'Côn Đảo',n:'Côn Đảo',tag:'Sân bay 4E, cung ứng đảo',bb:[106.52,8.62,106.72,8.78],m:[['5 triệu khách/năm','Sân bay Côn Đảo năm 2050'],['Cấp 4E','Cảng hàng không']],
   d:'Cảng hàng không Côn Đảo đạt cấp 4E, nâng công suất lên 5 triệu khách/năm vào 2050. Khu bến Côn Đảo và luồng Côn Đảo phục vụ hành khách, cung ứng hàng hóa cho đảo.',
   ports:['Khu bến Côn Đảo (Bến Đầm)'],logi:[],sta:[],roads:[],ql:[],xl:['Luồng Côn Đảo'],rails:[],air:['cdap'],src:'QĐ 7308, tr.55–56'}];
-const lgzC=z=>[(z.bb[0]+z.bb[2])/2,(z.bb[1]+z.bb[3])/2];
+const LGZC={south:[107.03,10.56],cangio:[106.98,10.47],hp:[106.76,10.63],east:[106.93,10.79],north:[106.66,11.12],sw:[106.56,10.70],nw:[106.47,10.98],core:[106.665,10.805],cd:[106.61,8.69]};
+const lgzC=z=>LGZC[z.id]||[(z.bb[0]+z.bb[2])/2,(z.bb[1]+z.bb[3])/2];
 function lgzShow(on){const s=map&&map.getSource&&map.getSource('lgz');if(!s)return;s.setData(on?FC(LGZ.map((z,i)=>pt(lgzC(z),{id:z.id,i:i+1}))):FC([]))}
 function lgzAssets(z){const X=INFRA.extra?INFRA.extra.features:[],XP=n=>X.find(f=>f.properties.n===n&&f.geometry.type==='Point');
   const P=[];const add=(n,mode)=>{const f=XP(n);if(f)P.push({n,ll:f.geometry.coordinates,mode,f})};
@@ -2381,10 +2510,10 @@ function logiCard(){if(!map.getSource('lgz')){map.addSource('lgz',{type:'geojson
     map.addLayer({id:'lgz-c',type:'circle',source:'lgz',paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,11,11,16],'circle-color':'rgba(245,158,11,.22)','circle-stroke-color':'#f59e0b','circle-stroke-width':2}});
     LGZ.forEach((z,i)=>addText('LGZN'+(i+1),[{t:String(i+1),s:12,w:800,c:'#fff7ed',a:'center'}]));
     map.addLayer({id:'lgz-n',type:'symbol',source:'lgz',layout:{'icon-image':['concat','LGZN',['to-string',['get','i']]],'icon-allow-overlap':true}});
+    slHide('lgz-c');slHide('lgz-n');
     map.on('click','lgz-c',e=>{const f=e.features&&e.features[0];if(f){const z=LGZ.find(x=>x.id===f.properties.id);z&&openLgz(z)}});
     map.on('mouseenter','lgz-c',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','lgz-c',()=>map.getCanvas().style.cursor='')}
-  lgzShow(true);clearInfraSel();
-  selLbl(LGZ.map((z,i)=>({n:(i+1)+'. '+z.n,ll:lgzC(z),c:'#fde68a',p:1})));
+  lgzShow(true);clearInfraSel();slKick(true);
   card('Logistics đa phương thức','Cảng, sân bay, đường bộ, đường sắt theo khu vực',`<div class="g2"><div class="met"><b>4.000–6.000 ha</b><span>Khu vực logistics theo QĐ</span></div><div class="met"><b>8</b><span>Trung tâm logistics, cảng cạn</span></div></div>
    <p>Mỗi phương thức một vai trò: <b style="color:${LGM.road[1]}">đường bộ</b> phân phối chặng ngắn; <b style="color:${LGM.sea[1]}">đường thủy</b> chở khối lượng lớn, chi phí thấp; <b style="color:${LGM.rail[1]}">đường sắt</b> là phương thức chiến lược cho container khối lượng lớn; <b style="color:${LGM.air[1]}">hàng không</b> cho hàng giá trị cao, cần giao nhanh.</p>
    <h4 style="margin:12px 0 6px;font-size:12.5px;color:var(--mute)">Chọn một khu vực để xem đặc trưng</h4>
@@ -2937,7 +3066,7 @@ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const BMS={real:{tiles:[withKey('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png')],attr:'© OpenStreetMap · © CARTO',max:19},
   sat:{tiles:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}'],attr:'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics',max:19},
   satl:{tiles:[withKey('https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png')],attr:'Tên địa danh: © OpenStreetMap · © CARTO',max:19}};
-let BM='plan',BASE_IDS=[],BLD=true,BMREADY=false;
+let BM='plan',BASE_IDS=[],BLD=true,BMREADY=false;const BASE_SYM=[];
 function bmBefore(){const L=map.getStyle().layers;const f=L.find(l=>!BASE_IDS.includes(l.id)&&!l.id.startsWith('bm-'));return f&&f.id}
 function bmEnsure(k){const id='bm-'+k;if(map.getSource(id))return id;const b=BMS[k];
   map.addSource(id,{type:'raster',tiles:b.tiles,tileSize:256,maxzoom:b.max,attribution:b.attr});
@@ -2945,7 +3074,7 @@ function bmEnsure(k){const id='bm-'+k;if(map.getSource(id))return id;const b=BMS
 function setBasemap(m){if(!map||!BMREADY)return;BM=m;const ras=m!=='plan';
   ['real','sat','satl'].forEach(k=>{const on=(k===m)||(k==='satl'&&m==='sat');if(on)bmEnsure(k);if(map.getLayer('bm-'+k))map.setLayoutProperty('bm-'+k,'visibility',on?'visible':'none')});
   if(map.getLayer('bm-satl')&&map.getLayer('bm-sat')){try{map.moveLayer('bm-satl',bmBefore())}catch(e){}}
-  for(const id of BASE_IDS){const l=map.getLayer(id);if(!l)continue;map.setLayoutProperty(id,'visibility',ras||(REMOTE&&l.type==='symbol')?'none':'visible')}
+  for(const id of BASE_IDS){const l=map.getLayer(id);if(!l)continue;map.setLayoutProperty(id,'visibility',ras||(REMOTE&&l.type==='symbol'&&!BASE_SYM.includes(id))?'none':'visible')}
   if(map.getLayer('land'))map.setLayoutProperty('land','visibility',ras?'none':'visible');
   bldColor();document.body.dataset.bm=m;
   document.querySelectorAll('#mapDock [data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===m));}
@@ -3072,6 +3201,8 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'){stopPlay();setScene(Math.min(SC.length-1,scene+1))}
   if(e.key==='ArrowLeft'){stopPlay();setScene(Math.max(0,scene-1))}
 });
+/* công cụ kiểm thử: chỉ có khi xem thử trên máy chủ sở hữu (có tệp khóa) */
+if(EMAP_LK)window.__E={get SL(){return SL},setScene,SC,openLink,LINKS,openLgz,LGZ,openPtKind,gatesCard,apply,VIS,get map(){return map},openMark,MK,slKick,openRoadKind,cardBack};
 }
 </script>
 </body>
