@@ -13,6 +13,9 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
    - Merge `dev` vào `main` bằng `git merge --no-ff`, message của merge commit
      KHÔNG có flag skip.
    - Push `main` một lần.
+   - Sau đó đưa `dev` theo `main`, nhưng phải thêm một commit `[CF-Pages-Skip]` lên đầu `dev`
+     (ví dụ `git commit --allow-empty -m "[CF-Pages-Skip] Đồng bộ dev sau deploy"`) rồi mới push `dev`.
+     Không push `dev` khi commit trên cùng là merge commit không có cờ skip, vì Cloudflare sẽ build thêm bản xem trước.
 6. Thay đổi chỉ gồm tài liệu mà phải đưa lên `main` thì thêm `[CF-Pages-Skip]`.
 7. Không ghi mật khẩu, API key, token vào code hoặc commit.
 8. Mọi commit ghi tác giả `npqd0208 <datnguyen.31231026641@st.ueh.edu.vn>` (git config user.name/user.email trong repo).
@@ -25,10 +28,10 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
 
 ### Cấu hình Cloudflare Pages hiện tại (đã chỉnh trên dashboard)
 - Production branch: `main` (tự build khi push).
-- Preview branch: chỉ `redesign` được build. Push lên `dev` hay branch khác KHÔNG tốn lượt build.
-- Build watch paths: include `*`, exclude `*.md`, `LICENSE`. Push chỉ sửa tài liệu không build.
+- Preview branch: None (đã tắt từ 05/12/2026). Push lên `dev` hay bất kỳ branch nào khác `main` KHÔNG build.
+- Build watch paths: include `*`, exclude `*.md`, `LICENSE` (giấy phép nay là `LICENSE.md`). Push chỉ sửa tài liệu không build.
 - Vì vậy: commit và push `dev` thoải mái để lưu; mỗi lần "deploy" (merge vào `main`) tốn 1 lượt.
-  Muốn xem thử trước khi lên `main` thì đẩy lên `redesign` (thêm 1 lượt), chỉ làm khi tôi yêu cầu.
+  Xem thử trước khi lên `main` bằng thư mục localhost trên Mac (mục dưới), không dùng bản xem trước của Cloudflare.
 
 ### Xem thử trên máy (localhost), không tốn lượt build
 - Thư mục xem thử trên Mac của chủ repo: `Documents/9. Quy hoạch TPHCM/100y-xem-thu` (bản chép, không phải repo git).
