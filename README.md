@@ -1,126 +1,218 @@
 <div align="center">
 
 # E-map Quy hoạch tổng thể TP.HCM
-### Thời kỳ 2025–2050 · Tầm nhìn 100 năm
 
-**Bản đồ số tương tác về Quy hoạch tổng thể Thành phố Hồ Chí Minh**
+**Thời kỳ 2025–2050 · Tầm nhìn 100 năm**
 
-[**Xem bản chính thức → 100y.pages.dev**](https://100y.pages.dev)
+Bản đồ số tương tác giúp đọc hiểu toàn bộ Quy hoạch tổng thể Thành phố Hồ Chí Minh<br>
+trên một màn hình, từ cấu trúc không gian đến từng tuyến đường, nhà ga, bến cảng.
 
-![Bản quyền](https://img.shields.io/badge/B%E1%BA%A3n%20quy%E1%BB%81n-Betrimex-0ea5e9)
-![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p-%C4%90%E1%BB%99c%20quy%E1%BB%81n-ef4444)
-![Nền tảng](https://img.shields.io/badge/N%E1%BB%81n%20t%E1%BA%A3ng-Web%20%C2%B7%20Di%20%C4%91%E1%BB%99ng-22c55e)
+### [Truy cập bản đồ → 100y.pages.dev](https://100y.pages.dev)
+
+![Bản quyền](https://img.shields.io/badge/B%E1%BA%A3n%20quy%E1%BB%81n-Betrimex-0ea5e9?style=flat-square)
+![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p-%C4%90%E1%BB%99c%20quy%E1%BB%81n-ef4444?style=flat-square)
+![Căn cứ](https://img.shields.io/badge/C%C4%83n%20c%E1%BB%A9-Q%C4%90%207308%2FQ%C4%90--UBND-f59e0b?style=flat-square)
+![Nền tảng](https://img.shields.io/badge/N%E1%BB%81n%20t%E1%BA%A3ng-M%C3%A1y%20t%C3%ADnh%20%C2%B7%20Di%20%C4%91%E1%BB%99ng-22c55e?style=flat-square)
 
 </div>
 
 > [!CAUTION]
 > **Sản phẩm có bản quyền. Bảo lưu mọi quyền.**
-> Nghiêm cấm sao chép, clone, fork, tải về, chỉnh sửa, phân phối lại hoặc triển khai mã nguồn và dữ liệu trong kho này dưới mọi hình thức khi chưa có văn bản chấp thuận của chủ sở hữu.
-> Bản đồ có cơ chế nhận diện khi chạy ngoài tên miền chính thức và tự động gửi thông báo cho chủ sở hữu.
+> Nghiêm cấm sao chép, clone, fork, tải về, chỉnh sửa, phân phối lại hoặc triển khai mã nguồn và dữ liệu trong kho này dưới bất kỳ hình thức nào khi chưa có văn bản chấp thuận của chủ sở hữu. Bản đồ tự nhận diện khi bị chạy ngoài tên miền chính thức và gửi thông báo đến chủ sở hữu.
 > Liên hệ cấp phép: **[ptda@btmi.com.vn](mailto:ptda@btmi.com.vn)**
 
----
+<br>
+
+<div align="center">
+
+| 6.772,59 km² | 168 | 5 · 5 · 5 · 10 | 15 | 25 |
+|:---:|:---:|:---:|:---:|:---:|
+| Diện tích tự nhiên | Phường, xã, đặc khu | Cấu trúc không gian | Cảnh trình bày | Bản vẽ gốc |
+
+</div>
+
+## Mục lục
+
+- [Giới thiệu](#giới-thiệu)
+- [Chỉ tiêu quy hoạch chính](#chỉ-tiêu-quy-hoạch-chính)
+- [Tính năng](#tính-năng)
+- [15 cảnh trình bày](#15-cảnh-trình-bày)
+- [Nội dung bản đồ](#nội-dung-bản-đồ)
+- [Nguồn dữ liệu và độ tin cậy](#nguồn-dữ-liệu-và-độ-tin-cậy)
+- [Công nghệ](#công-nghệ)
+- [Bản quyền và điều khoản sử dụng](#bản-quyền-và-điều-khoản-sử-dụng)
+- [Liên hệ](#liên-hệ)
 
 ## Giới thiệu
 
-E-map chuyển toàn bộ hồ sơ Quy hoạch tổng thể TP.HCM (sau hợp nhất với Bình Dương và Bà Rịa – Vũng Tàu, 6.772,59 km², 168 phường, xã, đặc khu) thành một bản đồ số mà ai cũng đọc được: chọn một vùng, một tuyến metro, một cây cầu hay một bến cảng là thấy ngay vị trí, vai trò, con số chính và trang văn bản gốc.
+Sau khi hợp nhất với Bình Dương và Bà Rịa – Vũng Tàu, TP.HCM trở thành một siêu đô thị đa cực với 168 đơn vị hành chính cấp xã. Hồ sơ quy hoạch tổng thể gồm hàng trăm trang văn bản và hàng chục bản vẽ chuyên ngành, khó tra cứu nếu không có chuyên môn.
 
-Sản phẩm phục vụ nhà đầu tư, doanh nghiệp, cơ quan quản lý, nhà nghiên cứu và người dân cần nắm nhanh định hướng phát triển của Thành phố đến năm 2050 và tầm nhìn 100 năm.
+E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. Người xem chọn một vùng, một tuyến metro, một bến cảng hay một phường là thấy ngay vị trí, vai trò, con số chính và trang văn bản gốc làm căn cứ.
 
-## Điểm nổi bật
+**Dành cho:** nhà đầu tư và doanh nghiệp đánh giá vị trí, cơ quan quản lý cần một bức tranh tổng thể để trình bày, nhà nghiên cứu, và người dân muốn biết nơi mình sống sẽ thay đổi ra sao.
+
+## Chỉ tiêu quy hoạch chính
+
+| Hạng mục | Định hướng | Căn cứ |
+|---|---|---|
+| Cấu trúc không gian | 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết chiến lược, 10 vùng quản trị phát triển | QĐ 7308 |
+| Đơn vị hành chính | 113 phường, 54 xã, 1 đặc khu | QĐ 7308 |
+| Đường sắt đô thị | 18 tuyến MRT khoảng 960 km; LRT, tramway khoảng 450 km | QĐ 7308 |
+| Cảng biển | Cảng trung chuyển quốc tế Cần Giờ, tàu đến 24.000 TEU; cụm cảng Cái Mép – Thị Vải | QĐ 7308 |
+| Logistics | 4.000–6.000 ha khu vực logistics; 2 trung tâm logistics, 6 cảng cạn và cụm cảng cạn | QĐ 7308 |
+| Hàng không | Tân Sơn Nhất, Long Thành; Côn Đảo đạt cấp 4E, 5 triệu khách/năm vào 2050 | QĐ 7308 |
+| Trung tâm tài chính quốc tế | Tổng quy mô dự kiến khoảng 898 ha | QĐ 7308, NĐ 323/2025 |
+
+## Tính năng
+
+### Khám phá quy hoạch
 
 | | |
 |---|---|
-| **Cấu trúc 5 · 5 · 5 · 10** | 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết chiến lược, 10 vùng quản trị phát triển |
-| **168 đơn vị hành chính** | Ranh phường, xã, đặc khu sau sắp xếp; bấm vào là biết thuộc vùng quy hoạch nào |
-| **Dòng thời gian 2030 → 2125** | Chỉ tiêu dân số, GRDP, đô thị hóa thay đổi theo từng mốc |
-| **Hạ tầng giao thông đầy đủ** | Vành đai 2 – 3 – 4 – 5, cao tốc hướng tâm, quốc lộ, 18 tuyến metro, LRT, đường sắt quốc gia, cầu hầm, nút giao, bến xe |
-| **Đường thủy và logistics** | Luồng hàng hải, buýt đường sông, khu bến cảng biển, cảng thủy nội địa, trung tâm logistics, cảng cạn |
-| **Bấm là thấy tuyến** | Mọi tuyến, ga, cảng khi chọn đều làm nổi cả hành lang với hiệu ứng dòng chảy |
-| **3 lớp nền** | Nền quy hoạch, bản đồ đường phố hiện tại, ảnh vệ tinh; dựng khối nhà 3D |
+| **15 cảnh trình bày** | Kể lại quy hoạch theo trình tự, mỗi cảnh một chủ đề, kèm con số chính và trang văn bản gốc |
+| **Trình chiếu** | Tự chạy lần lượt qua các cảnh, có thanh tiến trình; phù hợp để trình bày trong cuộc họp |
+| **Hiểu nhanh** | 9 chương ngắn giải thích quy hoạch 100 năm cho người chưa có chuyên môn |
+| **Sơ đồ tư duy** | Toàn bộ quy hoạch trên một màn hình, xem dạng sơ đồ, thẻ hoặc danh sách |
+| **Dòng thời gian 2030 → 2125** | Dân số, GRDP, tỷ lệ đô thị hóa và hệ thống đô thị thay đổi theo từng mốc |
+| **25 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
+
+### Trải nghiệm bản đồ
+
+| | |
+|---|---|
+| **Nhãn thông minh** | Tên địa điểm tự xếp vào chỗ trống, có đường dẫn về đúng vị trí; không chồng chữ, kể cả khi xoay hay thu phóng |
+| **3 nền bản đồ** | Nền quy hoạch, bản đồ đường phố hiện tại, ảnh vệ tinh; dựng khối nhà cao tầng 3D |
+| **Vòng xoay 360°** | Nắm và kéo để xoay bản đồ theo mọi hướng, kim la bàn luôn chỉ hướng Bắc |
+| **Chi tiết theo mức phóng** | Nhìn rộng thấy cấu trúc tổng thể; phóng to thấy tên đường, sông, công viên |
+| **Bấm là thấy tuyến** | Chọn một tuyến, ga hay cảng là cả hành lang sáng lên với hiệu ứng dòng chảy |
 | **Vị trí của tôi** | Cho biết bạn đang ở phường nào, thuộc vùng nào, cách ga metro, cực động lực, vành đai bao xa |
-| **Sơ đồ tư duy** | Toàn bộ quy hoạch trên một màn hình, kèm chế độ thẻ, sơ đồ và danh sách |
-| **25 bản vẽ gốc** | Chồng trực tiếp các bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản |
-| **Di động** | Giao diện riêng cho điện thoại, có thể cài như ứng dụng (PWA), hoạt động cả khi mạng yếu |
+| **Tìm kiếm** | Tra nhanh phường, xã, cảng, ga, vùng quy hoạch |
+| **Di động** | Giao diện riêng cho điện thoại, cài được như ứng dụng, vẫn mở được khi mạng yếu |
+
+## 15 cảnh trình bày
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 1 | Tổng quan quy hoạch | Siêu đô thị đa cực, cấu trúc 5 · 5 · 5 · 10 |
+| 2 | Vùng quản trị phát triển | 10 vùng ghép từ 168 phường, xã, đặc khu |
+| 3 | Cực động lực | Tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế |
+| 4 | Trung tâm vệ tinh | Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên |
+| 5 | Hệ liên kết chiến lược | Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng, xanh – xanh dương |
+| 6 | Cửa ngõ và hướng biển | Cảng Cần Giờ, Cái Mép – Thị Vải, sân bay Long Thành |
+| 7 | Đường sắt đô thị 2050 | 18 tuyến MRT, mạng LRT, cao tốc và vành đai |
+| 8 | Hệ thống đô thị | Các đô thị lên loại 2 sau năm 2030 |
+| 9 | Mật độ dân số 3D | Ước tính từ dân số và diện tích các vùng |
+| 10 | Dự án và khu chức năng | Trung tâm tài chính quốc tế, trung tâm dữ liệu quốc gia, các dự án lớn |
+| 11 | Phường, xã, đặc khu | 113 phường, 54 xã, 1 đặc khu |
+| 12 | Lộ trình 100 năm | Chỉ tiêu theo từng mốc đến năm 2125 |
+| 13 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
+| 14 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
+| 15 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
 
 ## Nội dung bản đồ
 
 <details>
 <summary><b>Không gian quy hoạch</b></summary>
+<br>
 
-- 10 vùng quản trị phát triển, 5 cực tăng trưởng, 5 trung tâm vệ tinh
-- 5 hệ liên kết chiến lược, hệ thống đô thị, cửa ngõ, dự án trọng điểm
+- 10 vùng quản trị phát triển, 5 cực động lực, 5 trung tâm vệ tinh
+- 5 hệ liên kết chiến lược, vẽ bằng chính các tuyến hạ tầng quyết định nêu tên trong từng hệ
+- Hệ thống đô thị, cửa ngõ, dự án trọng điểm
 - Ranh 168 phường, xã, đặc khu và thành phần sáp nhập
+
 </details>
 
 <details>
 <summary><b>Giao thông đường bộ</b></summary>
+<br>
 
 - Vành đai 2, 3, 4, 5 và các vành đai nghiên cứu 2,5 · 3,5 · 4,5
 - Cao tốc CT.01, 02, 27, 28, 29, 30, 31, 33; tuyến 51C
 - Quốc lộ 1, 13, 13B, 22, 50, 51, 55, 56, 56B; đường Hồ Chí Minh, đường bộ ven biển
-- Trục chính đô thị tốc độ cao Bắc – Nam 1, Bắc – Nam 2, Đông – Tây
-- 10 trục liên khu vực, đường dẫn cao tốc, đường liên cảng
-- Đường tỉnh, đường đô thị; nút giao khác mức; bến xe liên tỉnh; cầu, hầm vượt sông
-- Hầm vượt biển Cần Giờ – Vũng Tàu; trục giao thông ngầm khu trung tâm; tuyến BRT tiềm năng
+- Trục đô thị tốc độ cao Bắc – Nam 1, Bắc – Nam 2, Đông – Tây; 11 trục liên khu vực
+- Đường dẫn cao tốc, đường liên cảng, đường tỉnh, đường đô thị
+- Nút giao khác mức, bến xe liên tỉnh, cầu và hầm vượt sông
+- Hầm vượt biển Cần Giờ – Vũng Tàu, 4 trục giao thông ngầm khu trung tâm, tuyến BRT
+
 </details>
 
 <details>
 <summary><b>Đường sắt</b></summary>
+<br>
 
-- 18 tuyến MRT, mạng LRT/Tramway, nhà ga đường sắt đô thị
-- Đường sắt quốc gia theo từng tuyến: Hà Nội – TP.HCM, tốc độ cao Bắc – Nam, TP.HCM – Cần Thơ, TP.HCM – Lộc Ninh, Bàu Bàng – Phú Giáo, TP.HCM – Tây Ninh, Biên Hòa – Vũng Tàu, nhánh chuyên dụng cảng
-- Ga đường sắt quốc gia, depot đường sắt đô thị
+- 18 tuyến MRT, mạng LRT, tramway và nhà ga đường sắt đô thị
+- Đường sắt quốc gia theo từng tuyến: Hà Nội – TP.HCM, tốc độ cao Bắc – Nam, TP.HCM – Cần Thơ, TP.HCM – Lộc Ninh, Bàu Bàng – Phú Giáo, TP.HCM – Tây Ninh, Biên Hòa – Vũng Tàu, chuyên dụng cảng Hiệp Phước
+- Ga hành khách và ga hàng hóa chính, depot đường sắt đô thị
+
 </details>
 
 <details>
 <summary><b>Đường thủy, hàng không, logistics</b></summary>
+<br>
 
 - Luồng hàng hải Sài Gòn – Vũng Tàu, Soài Rạp, Vũng Tàu – Thị Vải, sông Dừa, Đồng Tranh – Gò Gia, sông Dinh, Côn Đảo
-- Đường thủy nội địa 6 cấp; tuyến buýt đường sông, tàu khách
-- Khu bến cảng biển Cái Mép, Thị Vải, Cần Giờ, Long Sơn, Hiệp Phước, Nhà Bè, Long Bình, Sao Mai – Bến Đình, sông Dinh, Côn Đảo, Cát Lái – Phú Hữu; cảng thủy nội địa
+- Đường thủy nội địa theo cấp; tuyến buýt đường sông, tàu khách
+- Khu bến cảng Cái Mép, Thị Vải, Cần Giờ, Long Sơn, Hiệp Phước, Nhà Bè, Long Bình, Sao Mai – Bến Đình, sông Dinh, Côn Đảo, Cát Lái – Phú Hữu; cảng thủy nội địa
 - Cảng hàng không Tân Sơn Nhất, Long Thành, Côn Đảo, Đất Đỏ, Gò Găng, Dầu Tiếng
 - Trung tâm logistics An Bình, Tân Kiên; cảng cạn An Sơn, Bình Hòa – Tân Cảng Sóng Thần, TBS Tân Vạn, An Tây – Rạch Bắp, Phú Mỹ – Cái Mép, Mỹ Xuân – Phước Hòa
+- 9 khu vực logistics: Cái Mép – Thị Vải – Phú Mỹ, Cần Giờ, Hiệp Phước – Nhà Bè, cửa ngõ Đông, công nghiệp phía Bắc, Tây Nam, Tây Bắc, lõi trung tâm, Côn Đảo
+
 </details>
 
-## Nguồn dữ liệu
+## Nguồn dữ liệu và độ tin cậy
 
 | Nguồn | Nội dung sử dụng |
 |---|---|
 | Quyết định 7308/QĐ-UBND | Phê duyệt Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm: chỉ tiêu, cấu trúc không gian, hệ thống hạ tầng |
-| Nghị quyết 123 | Nghị quyết thông qua quy hoạch |
-| Kế hoạch 643 | Kế hoạch thực hiện quy hoạch |
-| Bộ bản vẽ 01–26 | Sơ đồ quy hoạch kèm hồ sơ, số hóa và nắn chỉnh về hệ tọa độ WGS84 |
+| Nghị quyết 123 | Thông qua quy hoạch |
+| Kế hoạch 643 | Công bố và thực hiện quy hoạch |
+| Bộ bản vẽ 01–26 | Sơ đồ kèm hồ sơ quy hoạch, số hóa và nắn chỉnh về hệ tọa độ WGS84 |
 | Bản đồ sắp xếp đơn vị hành chính (sapnhap.bando.com.vn) | Ranh 168 phường, xã, đặc khu |
-| © OpenStreetMap contributors (ODbL) | Hình học tên đường, sông ngòi tham chiếu khi đặt tuyến theo lời văn quy hoạch |
+| © OpenStreetMap contributors (ODbL) | Hình học đường, sông dùng để tham chiếu khi đặt tuyến theo lời văn quy hoạch |
 | CARTO, Esri | Nền bản đồ đường phố và ảnh vệ tinh |
 
-**Độ tin cậy.** Mỗi lớp được phân ba mức: theo văn bản pháp lý, số hóa từ bản vẽ, minh họa. Vị trí tuyến và công trình đặt theo bản vẽ quy hoạch, sai lệch thường vài trăm mét; các hướng tuyến QĐ chỉ nêu định hướng được thể hiện bằng nét đứt. Bản đồ dùng để tham khảo, không thay thế hồ sơ quy hoạch gốc và quy hoạch chi tiết đã được phê duyệt.
+**Ba mức tin cậy.** Mỗi lớp dữ liệu được ghi rõ thuộc mức nào:
+
+| Mức | Ý nghĩa | Cách thể hiện |
+|---|---|---|
+| Theo văn bản | Con số, tên gọi lấy nguyên từ quyết định | Ghi trang văn bản gốc |
+| Số hóa từ bản vẽ | Vị trí tuyến, công trình đặt theo bản vẽ quy hoạch; sai lệch thường vài trăm mét | Nét liền |
+| Định hướng, minh họa | Quyết định chỉ nêu hướng, chưa có hướng tuyến chính thức; hoặc số liệu ước tính | Nét đứt, ghi chú "ước tính" |
+
+> [!NOTE]
+> Bản đồ dùng để tham khảo, không thay thế hồ sơ quy hoạch gốc và các quy hoạch phân khu, quy hoạch chi tiết đã được phê duyệt.
 
 ## Công nghệ
 
-- **Bản đồ:** MapLibre GL JS (2D/3D, nghiêng, xoay, dựng khối nhà)
-- **Dữ liệu:** GeoJSON (WGS84 / EPSG:4326); lớp bản vẽ gốc dạng ô ảnh WebP z8–12
-- **Giao diện:** HTML, CSS, JavaScript thuần, không phụ thuộc framework; tối ưu cho cả máy tính và điện thoại
-- **Ngoại tuyến:** Service Worker lưu đệm dữ liệu và ô bản đồ
-- **Hạ tầng:** Cloudflare Pages (CDN toàn cầu, HTTPS)
+| Thành phần | Giải pháp |
+|---|---|
+| Bản đồ | MapLibre GL JS: 2D, 3D, nghiêng, xoay, dựng khối nhà |
+| Xếp nhãn | Bộ xếp nhãn riêng trên canvas: tránh chồng, đường dẫn, gom nhóm, chuyển động 60 khung hình/giây |
+| Dữ liệu | GeoJSON (WGS84 · EPSG:4326); bản vẽ gốc dạng ô ảnh WebP z8–12 |
+| Giao diện | HTML, CSS, JavaScript thuần, không phụ thuộc framework |
+| Ngoại tuyến | Service Worker lưu đệm dữ liệu và ô bản đồ |
+| Hạ tầng | Cloudflare Pages: CDN toàn cầu, HTTPS |
 
-## Cấu trúc thư mục
+<details>
+<summary><b>Cấu trúc thư mục</b></summary>
+<br>
 
 ```
 index.html            Ứng dụng bản đồ chính
 classic.html          Phiên bản canvas trước đây
 sw.js                 Service Worker (lưu đệm, chạy khi mạng yếu)
 manifest.webmanifest  Cấu hình cài đặt dạng ứng dụng
-_headers              Chính sách bộ nhớ đệm trên Cloudflare
+_headers, _redirects  Chính sách bộ nhớ đệm và đường dẫn trên Cloudflare
 gis/                  Ranh thành phố, vùng quy hoạch, phường xã, tỉnh lân cận
 gis/d5/               Hạ tầng số hóa: đường bộ, đường sắt, nhà ga, đường thủy, nút giao,
-                      đường đô thị, cầu hầm, giao thông bổ sung (luồng, cảng, ga, depot, logistics)
+                      cầu hầm, luồng, cảng, depot, logistics, hệ liên kết chiến lược
 data/                 Điểm, vùng, chỉ tiêu quy hoạch
-ov/                   Ô ảnh bản vẽ gốc nắn chỉnh (07, 08, 10–14)
+ov/                   Ô ảnh bản vẽ gốc nắn chỉnh
 dwg/                  Ảnh các bản vẽ quy hoạch
 img/                  Ảnh phối cảnh, ảnh hiện trạng trích từ hồ sơ
 ```
+
+</details>
 
 ## Bản quyền và điều khoản sử dụng
 
@@ -128,11 +220,16 @@ Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. 
 
 Toàn bộ mã nguồn, dữ liệu số hóa, thiết kế giao diện và nội dung biên tập trong kho này là tài sản độc quyền. Không được sao chép, clone, fork, tải về, trích xuất dữ liệu, chỉnh sửa, phân phối lại, sử dụng cho mục đích thương mại hoặc triển khai ở bất kỳ tên miền nào khi chưa có văn bản chấp thuận. Chi tiết tại [LICENSE](LICENSE).
 
-Nội dung quy hoạch thuộc hồ sơ do cơ quan nhà nước có thẩm quyền ban hành; dữ liệu nền thuộc các bên cung cấp tương ứng (OpenStreetMap, CARTO, Esri) theo điều khoản của họ.
+Nội dung quy hoạch thuộc hồ sơ do cơ quan nhà nước có thẩm quyền ban hành. Dữ liệu nền thuộc các bên cung cấp tương ứng (OpenStreetMap, CARTO, Esri) theo điều khoản của từng bên.
 
 ## Liên hệ
 
+<div align="center">
+
 **Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex**
-Email: [ptda@btmi.com.vn](mailto:ptda@btmi.com.vn)
+
+[ptda@btmi.com.vn](mailto:ptda@btmi.com.vn)
 
 Mọi đề nghị hợp tác, cấp phép sử dụng hoặc góp ý về dữ liệu xin gửi qua email trên.
+
+</div>

@@ -1,0 +1,4 @@
+# Không phục vụ các tệp nội bộ của repo trên trang web
+/CLAUDE.md / 301
+/.gitignore / 301
+/.claude/* / 301
