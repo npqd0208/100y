@@ -27,3 +27,17 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
 - Build watch paths: include `*`, exclude `*.md`, `LICENSE`. Push chỉ sửa tài liệu không build.
 - Vì vậy: commit và push `dev` thoải mái để lưu; mỗi lần "deploy" (merge vào `main`) tốn 1 lượt.
   Muốn xem thử trước khi lên `main` thì đẩy lên `redesign` (thêm 1 lượt), chỉ làm khi tôi yêu cầu.
+
+### Xem thử trên máy (localhost), không tốn lượt build
+- Thư mục xem thử trên Mac của chủ repo: `Documents/9. Quy hoạch TPHCM/100y-xem-thu` (bản chép, không phải repo git).
+  Gồm bản site và `Xem thu.command`, `Cap nhat.command`, `server.py`, `HUONG DAN.txt`, `emap-local-key.js`.
+- `emap-local-key.js` là khóa riêng của chủ repo, đã nằm trong `.gitignore`. Lớp chống sao chép chỉ cho chạy ở
+  localhost khi khóa này khớp mã băm ghi trong `index.html` và `classic.html`. Tuyệt đối không commit khóa.
+  Mất khóa thì tạo khóa mới và thay mã băm ở cả hai trang.
+- Sau mỗi đợt sửa: commit và push `dev`, rồi cập nhật thư mục xem thử để tôi bấm F5 xem.
+
+### Có người commit thẳng lên `main`
+- Sếp có thể commit thẳng lên `main` từ máy công ty.
+- Khi bắt đầu một đợt sửa, khi tôi nói "đồng bộ", và trước mỗi lần "deploy": `git fetch`, rồi merge `origin/main`
+  vào `dev` (message bắt đầu bằng `[CF-Pages-Skip]`), không rebase, không force push. Có xung đột thì giữ thay đổi
+  của cả hai bên; chỗ nào phải chọn một trong hai thì hỏi tôi. Sau đó cập nhật thư mục xem thử.
