@@ -91,29 +91,53 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 
 ## 21 cảnh trình bày
 
+Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến từng hệ thống hạ tầng. Mỗi cảnh mở đầu bằng một đoạn tóm tắt bằng lời thường; các thuật ngữ chuyên môn có giải nghĩa khi rê chuột hoặc chạm vào.
+
+**Chương 1 · Tổng quan**
+
 | # | Cảnh | Nội dung |
 |:---:|---|---|
 | 1 | Tổng quan quy hoạch | Siêu đô thị đa cực, cấu trúc 5 · 5 · 5 · 10 |
-| 2 | Vùng quản trị phát triển | 10 vùng ghép từ 168 phường, xã, đặc khu |
-| 3 | Cực động lực | Tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế |
-| 4 | Trung tâm vệ tinh | Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên |
-| 5 | Hệ liên kết chiến lược | Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng, xanh – xanh dương |
-| 6 | Cửa ngõ và hướng biển | Cảng Cần Giờ, Cái Mép – Thị Vải, sân bay Long Thành |
-| 7 | Đường sắt đô thị 2050 | 18 tuyến MRT, mạng LRT, cao tốc và vành đai |
-| 8 | Hệ thống đô thị | Các đô thị lên loại 2 sau năm 2030 |
-| 9 | Mật độ dân số 3D | Ước tính từ dân số và diện tích các vùng |
-| 10 | Dự án và khu chức năng | Trung tâm tài chính quốc tế, trung tâm dữ liệu quốc gia, các dự án lớn |
-| 11 | Phường, xã, đặc khu | 113 phường, 54 xã, 1 đặc khu |
-| 12 | Lộ trình 100 năm | Chỉ tiêu theo từng mốc đến năm 2125 |
-| 13 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
-| 14 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
-| 15 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
-| 16 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
-| 17 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
-| 18 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
-| 19 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
-| 20 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
-| 21 | Kiến trúc cảnh quan | 8 phân vùng cảnh quan, 5 vành đai, 4 hành lang đặc trưng |
+| 2 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
+| 3 | Phường, xã, đặc khu | 113 phường, 54 xã, 1 đặc khu |
+| 4 | Lộ trình 100 năm | Chỉ tiêu theo từng mốc đến năm 2125 |
+
+**Chương 2 · Cấu trúc không gian**
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 5 | Vùng quản trị phát triển | 10 vùng ghép từ 168 phường, xã, đặc khu |
+| 6 | Cực động lực | Tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế |
+| 7 | Trung tâm vệ tinh | Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên |
+| 8 | Hệ liên kết chiến lược | Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng, xanh – xanh dương |
+| 9 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
+
+**Chương 3 · Đô thị và dân cư**
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 10 | Hệ thống đô thị | Các đô thị lên loại 2 sau năm 2030 |
+| 11 | Mật độ dân số 3D | Ước tính từ dân số và diện tích các vùng |
+| 12 | Kiến trúc cảnh quan | 8 phân vùng cảnh quan, 5 vành đai, 4 hành lang đặc trưng |
+| 13 | Dự án và khu chức năng | Trung tâm tài chính quốc tế, trung tâm dữ liệu quốc gia, các dự án lớn |
+
+**Chương 4 · Giao thông và logistics**
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 14 | Đường sắt đô thị 2050 | 18 tuyến MRT, mạng LRT, cao tốc và vành đai |
+| 15 | Cửa ngõ và hướng biển | Cảng Cần Giờ, Cái Mép – Thị Vải, sân bay Long Thành |
+| 16 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
+| 17 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
+
+**Chương 5 · Hạ tầng và môi trường**
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 18 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
+| 19 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
+| 20 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
+| 21 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
 
 ## Nội dung bản đồ
 
