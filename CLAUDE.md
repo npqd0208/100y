@@ -36,8 +36,20 @@ Mục tiêu: không tốn lượt build cho những thay đổi chưa cần lên
   Mất khóa thì tạo khóa mới và thay mã băm ở cả hai trang.
 - Sau mỗi đợt sửa: commit và push `dev`, rồi cập nhật thư mục xem thử để tôi bấm F5 xem.
 
-### Có người commit thẳng lên `main`
-- Sếp có thể commit thẳng lên `main` từ máy công ty.
-- Khi bắt đầu một đợt sửa, khi tôi nói "đồng bộ", và trước mỗi lần "deploy": `git fetch`, rồi merge `origin/main`
-  vào `dev` (message bắt đầu bằng `[CF-Pages-Skip]`), không rebase, không force push. Có xung đột thì giữ thay đổi
-  của cả hai bên; chỗ nào phải chọn một trong hai thì hỏi tôi. Sau đó cập nhật thư mục xem thử.
+### Hai người cùng làm: vòng tuần hoàn sếp ↔ chủ repo
+Có hai người dùng Claude trên repo này, mỗi người một tài khoản:
+
+**Sếp** (tự giới thiệu là sếp, hoặc memory của tài khoản đó ghi là sếp):
+- Được commit và push thẳng lên `main`, không cần `[CF-Pages-Skip]`, không cần chờ "deploy". Web cập nhật ngay.
+- Mỗi lần push `main` tốn 1 lượt build, nên gom các thay đổi của một buổi lại rồi push một lần.
+- Trước khi sửa: `git pull` `main` để có bản mới nhất. Không force push, không xóa lịch sử.
+- Không đụng branch `dev` và thư mục xem thử của chủ repo.
+
+**Chủ repo** (tài khoản này) — tự động đồng bộ, không cần nhắc:
+- Đầu mỗi cuộc trò chuyện về dự án, khi tôi nói "đồng bộ", và trước mỗi lần "deploy":
+  1. `git fetch`, rồi merge `origin/main` vào `dev` (message bắt đầu bằng `[CF-Pages-Skip]`).
+     Không rebase, không force push. Xung đột thì giữ thay đổi của cả hai bên; chỗ nào phải chọn một thì hỏi tôi.
+  2. Push `dev` (không tốn lượt build).
+  3. Cập nhật thư mục xem thử trên Mac để tôi tự làm tiếp trên localhost.
+  4. Báo ngắn gọn sếp vừa đổi những gì.
+- Các quy tắc 1–7 ở trên vẫn áp dụng cho tài khoản này.
