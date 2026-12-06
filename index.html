@@ -54,7 +54,7 @@
   --acc2:#7dd3fc;
   --warn:#f5b851;
   --shadow:0 18px 42px -10px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.03) inset;
-  --blur:blur(12px) saturate(150%);
+  --blur:none;   /* nền khung đã đục 95%: làm mờ phía sau gần như không thấy mà tốn rất nhiều khi bản đồ chuyển động */
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;min-width:0}
@@ -88,7 +88,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 .maplibregl-canvas-container.maplibregl-interactive{cursor:grab}
 .maplibregl-canvas-container.maplibregl-interactive:active{cursor:grabbing}
 .maplibregl-ctrl-bottom-right{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:max(0px,calc(env(safe-area-inset-bottom) - 10px));z-index:2;pointer-events:none}
-.maplibregl-ctrl-attrib{font-size:10.5px;color:var(--mute);background:rgba(10,12,17,.65);backdrop-filter:blur(8px);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.maplibregl-ctrl-attrib{font-size:10.5px;color:var(--mute);background:rgba(10,12,17,.82);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
 .maplibregl-ctrl-attrib a{color:var(--acc2);text-decoration:none}.maplibregl-ctrl-attrib-button{display:none}
 
 #map{position:fixed;inset:0}
@@ -175,8 +175,7 @@ html.ldop:not(.ldin) .bar,html.ldop:not(.ldin) .scenes{animation:none;opacity:0}
 
 #res{
   position:absolute;top:52px;left:0;right:0;min-width:min(360px,calc(100vw - 24px));
-  background:rgba(14,17,23,.94);
-  backdrop-filter:blur(22px);
+  background:rgba(14,17,23,.97);
   border:1px solid var(--line-strong);
   border-radius:14px;
   box-shadow:0 24px 48px rgba(0,0,0,.75);
@@ -1376,6 +1375,8 @@ html[data-theme=light] .hb-sweep{background:conic-gradient(from 0deg,rgba(201,13
 .hb-bt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hb-bo{flex:none;padding:8px 13px;border-radius:99px;border:0;background:var(--c);color:#0b1117;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .hb-bub.sw .hb-bt,.hb-bub.sw .hb-bn{animation:moIn .35s var(--ease)}
+/* ô tóm tắt cao cố định: nội dung dài (nhánh 1) không làm sân khấu co lại, các nhánh không bị kéo thụt vào khi rê chuột */
+.hb-bub,.hb-bub.has{height:80px;min-height:0!important;box-sizing:border-box;overflow:hidden}
 .hb-bot{display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
 .hbm .mo-fx{justify-content:center}
 .hbm .mo-tk{justify-content:center;border-top:0;padding-top:0}
@@ -1579,9 +1580,10 @@ html[data-theme=light] .hb-bub.has{background:color-mix(in srgb,var(--c) 7%,#fff
 .chap[aria-expanded=true] .chv{transform:rotate(135deg)}
 .card{transition:border-color .22s,transform .22s var(--ease),background .22s,box-shadow .22s,width .45s var(--ease),padding .45s var(--ease),margin .45s var(--ease),opacity .3s,border-width .45s}
 /* thẻ con của chương: thấp hơn, gọn hơn thẻ chương để thấy rõ cấp bậc */
-.card.sub{align-self:center;padding-top:8px;padding-bottom:8px;border-radius:14px}
-.card.sub .n{font-size:20px;margin-top:3px}.card.sub .t{font-size:12.5px;margin-top:3px}.card.sub .s{-webkit-line-clamp:1;font-size:11px}
+.card.sub{align-self:stretch;margin:7px 0;padding-top:9px;padding-bottom:9px;border-radius:14px;justify-content:flex-start}
+.card.sub .n{font-size:20px;margin-top:4px}.card.sub .t{font-size:12.5px;margin-top:3px}.card.sub .s{-webkit-line-clamp:3;font-size:11px}
 .card.sub img{width:19px;height:19px}
+@media (min-width:1281px){.card.sub{width:236px}}
 .card.fold{width:0!important;padding-left:0!important;padding-right:0!important;border-width:0;margin-left:-9px;opacity:0;pointer-events:none}
 .track.anim .card>*{min-width:var(--cin)}
 .track.nofx .card,.track.nofx .chap{transition:none!important}
@@ -2854,17 +2856,17 @@ function prepFlow(){const mk=(c,col,N)=>{const L=[0];for(let i=1;i<c.length;i++)
 function at(f,u){const d=u*f.T;let i=1;while(i<f.L.length-1&&f.L[i]<d)i++;const a=f.c[i-1],b=f.c[i],t=(d-f.L[i-1])/((f.L[i]-f.L[i-1])||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 /* Hoạt ảnh nền (dòng chảy, vòng sáng cực) chỉ chạy khi người xem đang thao tác hoặc đang trình chiếu;
    12 giây không thao tác thì tự nghỉ để máy mát, đỡ tốn pin. Thao tác lại là chạy tiếp. */
-let lastT=0;const ANI={raf:0,last:performance.now(),idle:12000,fps:LOWEND?14:20,zz:0};
+let lastT=0,MOVING=0;const ANI={raf:0,last:performance.now(),idle:12000,fps:LOWEND?14:20,zz:0};
 function tick(now){
   ANI.raf=0;const live=!HOLD&&(now-ANI.last<ANI.idle||(typeof SHOW!=='undefined'&&SHOW.on)||(typeof timer!=='undefined'&&!!timer)),amb=(flowOn||metroOn||pulseOn)&&!RM;
   if(map&&amb&&!live&&!ANI.zz){ANI.zz=1;if(pulseOn&&map.getLayer('pole-pulse')){map.setPaintProperty('pole-pulse','circle-radius',26);map.setPaintProperty('pole-pulse','circle-stroke-opacity',.32)}}
-  if(map&&amb&&live&&now-lastT>1000/ANI.fps){lastT=now;ANI.zz=0;
+  if(map&&amb&&live&&!MOVING&&now-lastT>1000/ANI.fps){lastT=now;ANI.zz=0;   /* đang kéo/thu phóng: tạm dừng dòng chảy, nhịp đập để bản đồ ưu tiên vẽ khung hình */
     if(flowOn||metroOn){const pts=[];for(const f of FLOW){if(f.kind==='link'&&(!flowOn||(selLink&&selLink!==f.id)))continue;if(f.kind==='metro'&&!metroOn)continue;
       for(let j=0;j<f.N;j++){let u=(now/(f.kind==='link'?16000:22000)+j/f.N)%(f.pp?2:1);if(u>1)u=2-u;pts.push(pt(at(f,u),{c:f.col}))}}
       const s=map.getSource('flow');if(s)s.setData(FC(pts))}
     if(pulseOn&&map.getLayer('pole-pulse')){const u=(now%2600)/2600,g=[1,1.15,1.3,1.45,1.6,1.7,1.8][yi];map.setPaintProperty('pole-pulse','circle-radius',16+u*22*g);map.setPaintProperty('pole-pulse','circle-stroke-opacity',.7*(1-u))}}
   if(FOC&&map)focTick(now);
-  if(ISEL&&map&&!RM&&live)iflowTick(now);
+  if(ISEL&&map&&!RM&&live&&!MOVING)iflowTick(now);
   if((amb&&live)||FOC||(ISEL&&!RM&&live))ANI.raf=requestAnimationFrame(tick)}
 function wake(){ANI.last=performance.now();if(!ANI.raf)ANI.raf=requestAnimationFrame(tick)}
 ['pointerdown','pointermove','wheel','keydown','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
@@ -3068,7 +3070,7 @@ function chMark(i){const c=chOf(POS[i]??0);document.querySelectorAll('.chap').fo
   const ch=RAIL.open!==c;RAIL.open=c;railFold(ch);railCenter(i,ch&&!RM?470:0)}
 function buildCards(){
   const tr=$('#track');
-  tr.innerHTML=ORDER.map((i,p)=>{const s=SC[i],c=chOf(p),first=p===chStart(c);return (first&&CHN.length>1?`<button class="chap" data-c="${c}" aria-expanded="false" aria-label="Chương ${c+1}: ${esc(CHAP[c].t)}, ${CHN[c]} cảnh"><small>Chương ${c+1}<i>${CHN[c]} cảnh</i></small><b>${esc(CHAP[c].t)}</b><span>${esc(CHAP[c].d)}</span><em class="chi">${ORDER.slice(p,p+CHN[c]).map(k=>ic(SC[k].ic)).join('')}</em><i class="chv" aria-hidden="true"></i></button>`:'')+`<button class="card${CHN.length>1?' sub':''}" data-i="${i}" data-c="${c}" aria-pressed="false" aria-label="Cảnh ${CHN.length>1?(c+1)+'.'+(p-chStart(c)+1):p+1}: ${esc(s.t)}">
+  tr.innerHTML=ORDER.map((i,p)=>{const s=SC[i],c=chOf(p),first=p===chStart(c);return (first&&CHN.length>1?`<button class="chap" data-c="${c}" aria-expanded="false" aria-label="Chương ${c+1}: ${esc(CHAP[c].t)}, ${CHN[c]} cảnh"><small>Chương ${c+1}<i>${CHN[c]} cảnh</i></small><b>${esc(CHAP[c].t)}</b><span>${esc(CHAP[c].d)}</span><em class="chi">${ORDER.slice(p,p+CHN[c]).map(k=>ic(SC[k].ic)).join('')}</em><i class="chv" aria-hidden="true"></i></button>`:'')+`<button class="card${CHN.length>1?' sub':''}" data-i="${i}" data-c="${c}" aria-pressed="false" aria-label="Cảnh ${CHN.length>1?(c+1)+'.'+(p-chStart(c)+1):p+1}: ${esc(s.t)}" title="${esc(s.t)}: ${esc(s.s)}">
     <div class="card-top"><span class="idx">${CHN.length>1?(c+1)+'.'+(p-chStart(c)+1):String(p+1).padStart(2,'0')+'/'+SC.length}</span>${ic(s.ic)}</div>
     <div>
       <div class="n">${s.n}${s.u?`<small>${s.u}</small>`:''}</div>
@@ -3138,6 +3140,7 @@ function intro(){const c=SC[0].cam;setScene(0,true);map.jumpTo({...c,zoom:c.zoom
 function clearWard(){unfocus();if(selW!=null)map.setFeatureState({source:'wards',id:selW},{sel:false});selW=null;const s=map&&map.getSource('ins');s&&s.setData(FC([]));if(selP!=null){map.setFeatureState({source:'prov',id:selP},{sel:false});selP=null}}
 let selP=null;
 function interact(){
+  map.on('movestart',()=>{MOVING=1});map.on('moveend',()=>{MOVING=0;SL.need=true;slKick&&slKick(true);wake()});
   map.on('mousemove','ward-fill',e=>{const f=e.features[0];if(!f||map.queryRenderedFeatures(e.point,{layers:['pts']}).length)return;map.getCanvas().style.cursor='pointer';
     if(hoverW!==f.id){if(hoverW!=null)map.setFeatureState({source:'wards',id:hoverW},{hover:false});hoverW=f.id;map.setFeatureState({source:'wards',id:hoverW},{hover:true})}
     showTip(e.originalEvent.clientX,e.originalEvent.clientY,`${f.properties.name} · ${SN[f.properties.zone===11?3:f.properties.zone]}`)});
@@ -3661,7 +3664,7 @@ function slLayout(){const z=map.getZoom(),P=[],dots=[];
   vis.filter(it=>!it.L&&it.k!=='sel').forEach(it=>{let best=null,bd=1e9;out.forEach(o=>{if(o.k==='sel'||o.k==='lgz')return;const d=Math.hypot(o.ax-it.ax,o.ay-it.ay);if(d<bd){bd=d;best=o}});if(best&&bd<120)best.more.push(it);else{it.L=null}});
   SL.out=out;SL.hidden=vis.filter(it=>!it.L).length;SL.lz=z}
 function slFrame(){if(!SL.g)return;const now=performance.now();
-  if(SL.need||now-SL.lastCollect>160){SL.need=false;SL.lastCollect=now;slExcl();slCollect()}
+  if(SL.need||now-SL.lastCollect>(MOVING?520:160)){SL.need=false;SL.lastCollect=now;if(!MOVING||!SL.ex)slExcl();slCollect()}   /* khi đang lướt: gom điểm thưa hơn, không đo lại khung giao diện */
   const c=map.getCenter(),sig=[c.lng.toFixed(6),c.lat.toFixed(6),map.getZoom().toFixed(4),map.getBearing().toFixed(2),map.getPitch().toFixed(2),SL.W,SL.H,SL.items.map(i=>i.key).join('|'),SL.hover,SL.focus,(typeof THEME!=='undefined'?THEME.t:''),SL.ex.map(r=>(r.x0|0)+','+(r.y0|0)+','+(r.x1|0)+','+(r.y1|0)).join(' ')].join(';');
   if(sig===SL.sig&&!SL.anim)return;SL.sig=sig;
   slLayout();slDraw()}
@@ -4418,7 +4421,7 @@ function mmAll(){const A=$('#mmAll'),R=MMR,L=Array.isArray(R.c)?R.c:[],tot=moCou
   $('#moRootD').onclick=()=>{mmSetMode('cards');mmCards(R,1)};$('#moMir').onclick=()=>openMir();
   A.querySelector('.mo-bk').onclick=()=>moClose();
   HB.act=-1;HB.hov=-1;hbLayout(true);hbBub(-1);
-  if(HB.ro)HB.ro.disconnect();if(window.ResizeObserver){HB.ro=new ResizeObserver(()=>{cancelAnimationFrame(HB.t);HB.t=requestAnimationFrame(()=>hbLayout(false))});HB.ro.observe(st)}
+  if(HB.ro)HB.ro.disconnect();if(window.ResizeObserver){HB.ro=new ResizeObserver(()=>{cancelAnimationFrame(HB.t);HB.t=requestAnimationFrame(()=>{const g=HB.geo;if(g&&Math.abs(st.clientWidth-g.W)<4&&Math.abs(st.clientHeight-g.H)<4)return;hbLayout(false)})});HB.ro.observe(st)}
   hbCycle()}
 function hbArc(cx,cy,r,a1,a2,rev){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x1,y1]=p(rev?a2:a1),[x2,y2]=p(rev?a1:a2);
   return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 ${Math.abs(a2-a1)>Math.PI?1:0} ${rev?0:1} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
