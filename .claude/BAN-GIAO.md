@@ -54,6 +54,11 @@ E-map Quy hoạch tổng thể TP.HCM 2025–2050 (QĐ 7308/QĐ-UBND), https://1
   5 tỉnh, 36 điểm), so sánh, sơ đồ tư duy 4 chế độ, bản vẽ, câu chuyện, tìm kiếm, máy tính và điện thoại, `classic.html`: không còn lỗi JS.
   Lưu ý khi tự kiểm thử: khối script chính nằm trong `{…}` nên `const` như `SC`, `map` không truy cập được từ ngoài; đặt `window.__EMAP_DEV=1` để qua lớp chống sao chép.
 - Sửa tiếp: bảng Hiện tại ↔ Tương lai mở từ Sơ đồ tư duy, bấm "Trên bản đồ" / "Xem ngay trên bản đồ" bị sơ đồ che; nay `mirMap()` đóng sơ đồ rồi mới `cmpOn`.
+- Làm nổi theo chú giải (mọi cảnh): `LGI` (loại biểu tượng điểm), `lgfSet(spec)`, `lgfBind(L)`, `lgfCount()`. Mục chú giải có `data-lgi` (biểu tượng `pts` theo thuộc tính `i`),
+  `data-lgu` (loại đô thị, lớp `urb`), `data-lgk` (`poles`/`sats`), `data-lgl` (lớp GL: `nd-n`, `nd-b`, `cr`, `lc0`, `lc1`). Biểu tượng điểm vẽ trên canvas nhãn thông minh,
+  nên làm nổi qua `SL.lgf` trong `slDraw` (vòng sáng, to lên, loại khác mờ .3) và `SL.lgfv` trong chữ ký vẽ lại. `lgfCount` chạy sau `moveend`: ẩn loại không có trong khung nhìn
+  (bỏ phần bị khung trái, khung thông tin, thanh thẻ cảnh che), ghi số lượng. `legend()` gọi `lgfSet(null,1)` để bỏ làm nổi mỗi lần dựng lại.
+- Cảnh 3.3 Kiến trúc cảnh quan: hồ sơ không có bản đồ ranh giới cho "8 phân vùng" (chỉ là lời văn QĐ; bản vẽ 17 vẽ 10 vùng). Cảnh hiện `zones` + `road`, thẻ có ghi chú nói rõ. Không tự vẽ ranh giới 8 phân vùng.
 - Bản lưu hiện tại: bản lưu 1 = `1aafb97`, bản lưu 2 = `448e2aa`.
 
 ## Việc còn mở / cần để ý

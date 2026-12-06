@@ -1,6 +1,6 @@
 # Bản lưu để khôi phục
 
-Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (nút "Trên bản đồ" của bảng Hiện tại ↔ Tương lai mở từ Sơ đồ tư duy bị sơ đồ che; nay đóng sơ đồ trước khi ra bản đồ):
+Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (chú giải biểu tượng chỉ hiện loại có trên bản đồ, bấm để làm nổi; cảnh Kiến trúc cảnh quan có lớp bản đồ; nút "Trên bản đồ" của bảng Hiện tại ↔ Tương lai không còn bị Sơ đồ tư duy che):
 
 | Tệp | Phiên bản | Commit trên `main` |
 |---|---|---|
