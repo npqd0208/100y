@@ -1299,11 +1299,98 @@ html[data-theme=light] .info::before,html[data-theme=light] .left-dock::before,h
 @media (min-width:1101px) and (max-height:780px){.mo-hero p,.mo-l{display:none}.mo-hero h3{margin-bottom:0}}
 @media (min-width:1101px) and (max-height:940px){.mo{gap:10px}.mo-hero{padding:13px 18px 11px;gap:8px 18px}.mo-hero h3{font-size:23px}.mo-fx button{padding:7px 11px}.mo-fx b{font-size:18px}.mo-tk{padding-top:9px}.mo-t{padding:12px 13px 10px}.mo-tt{margin-top:3px}.mo-big{font-size:21px}.mo-g{margin-top:3px}.mo-go{padding-top:5px}}
 /* ngăn chi tiết (trượt lên từ dưới) */
+/* ===== Toàn cảnh: bánh xe quy hoạch ===== */
+.hbm{max-width:1520px;min-height:100%;gap:8px;padding:0}
+.hb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:0 2px}
+.hb-ttl h3{margin:4px 0 0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:#f3f7fb}
+.hb-ttl p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.hb-act{display:flex;gap:8px;flex-wrap:wrap}
+.hb-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;border:1px solid rgba(148,197,238,.24);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.hb-btn i{font-style:normal;color:#e9c48c}
+@media (hover:hover){.hb-btn:hover{border-color:rgba(233,196,140,.6);background:rgba(233,196,140,.08);transform:translateY(-1px)}}
+.hb-stage{position:relative;flex:1 1 auto;min-height:440px}
+.hb-g{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hb-orbit{fill:none;stroke:rgba(148,197,238,.2);stroke-width:1.2}
+.hb-spk{fill:none;stroke:var(--c);stroke-width:1.3;opacity:.34;transition:opacity .3s,stroke-width .3s}
+.hb-spk.on{opacity:.95;stroke-width:2.4}
+.hb-arc{fill:none;stroke-width:4;stroke-linecap:round;opacity:.8}
+.hb-at{font:800 10px "Be Vietnam Pro",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.hb-g.in .hb-dr{stroke-dasharray:1;stroke-dashoffset:1;animation:hbDraw 1s var(--d,0ms) cubic-bezier(.3,.7,.2,1) forwards}
+.hb-g.in .hb-at{opacity:0;animation:hbFade .6s var(--d,0ms) ease-out forwards}
+@keyframes hbDraw{to{stroke-dashoffset:0}}
+@keyframes hbFade{to{opacity:1}}
+.hb-ring{position:absolute;border-radius:50%;border:1px dashed rgba(233,196,140,.24);pointer-events:none;animation:hbSpin 120s linear infinite}
+.hb-comet{position:absolute;width:0;height:0;pointer-events:none;animation:hbSpin 20s linear infinite}
+.hb-comet i{position:absolute;left:var(--R);top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff1dc;box-shadow:0 0 12px 4px rgba(255,190,120,.55)}
+@keyframes hbSpin{to{transform:rotate(360deg)}}
+.hb-core{position:absolute;z-index:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;border:1px solid rgba(233,196,140,.45);background:radial-gradient(circle at 50% 34%,#202833 0%,#121821 62%,#0c1117 100%);color:#f6f1e8;font:inherit;cursor:pointer;box-shadow:0 0 0 10px rgba(233,196,140,.05),0 0 0 22px rgba(233,196,140,.025),0 30px 60px -28px rgba(0,0,0,.9);transition:transform .35s var(--ease)}
+.hb-cg{position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,rgba(233,196,140,.2),transparent 62%);animation:hbBreath 4.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes hbBreath{from{opacity:.45;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+.hb-lg{position:relative;width:34%;height:auto;margin-bottom:3px}
+.hb-lg.l{display:none}
+.hb-core b{position:relative;font-size:var(--f1);font-weight:800;letter-spacing:.01em;line-height:1.05}
+.hb-core small{position:relative;font-size:var(--f2);font-weight:700;color:#e9c48c;letter-spacing:.06em}
+.hb-core em{position:relative;font-style:normal;font-size:var(--f3);color:var(--mute);margin-top:2px}
+@media (hover:hover){.hb-core:hover{transform:scale(1.04)}}
+.hbp{position:absolute;z-index:2;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 48%,color-mix(in srgb,var(--c) 62%,#000) 100%);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent),0 14px 28px -12px rgba(0,0,0,.85);transition:transform .35s var(--ease),box-shadow .35s,opacity .3s}
+.hbp-ic{display:grid;place-items:center;width:48%;height:48%}
+.hbp-ic svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.hbp-no{position:absolute;top:-6px;right:-6px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#0e131a;border:1.5px solid var(--c);color:#fff;font-size:11.5px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.hbp-s{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#e8eef5;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.hbp:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hbp.on,.hbp.sel{transform:scale(1.13);box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 28%,transparent),0 0 34px -4px var(--c)}
+.hbp.pulse{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 30%,transparent),0 0 30px -4px var(--c)}
+.hbl{position:absolute;z-index:1;transform:translateY(-50%);cursor:pointer;transition:opacity .3s}
+.hbl.r{text-align:left}.hbl.l{text-align:right}
+.hbl b{display:block;font-size:var(--tf,14.5px);line-height:1.28;font-weight:700;color:#eef3f8}
+.hbl-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;margin-top:3px}
+.hbl .n{font-size:var(--nf,20px);line-height:1.1;font-weight:800;color:var(--c);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbl .m{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.hbl.l .hbl-v{flex-direction:row-reverse}
+.hbm.hov .hbp:not(.on){opacity:.42}.hbm.hov .hbl:not(.on){opacity:.32}
+@media (hover:hover){.hbl:hover b{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}}
+.hb-bub{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;width:min(780px,100%);margin:0 auto;padding:8px 10px 8px 14px;border-radius:16px;border:1px solid rgba(148,197,238,.14);background:rgba(255,255,255,.03);font-size:13px;color:var(--mute);transition:border-color .3s,background .3s}
+.hb-bub.has{justify-content:flex-start;border-color:color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 7%,rgba(255,255,255,.02))}
+.hb-bn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0b1117;font-weight:800;font-size:13px}
+.hb-bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.4}
+.hb-bt b{color:var(--ink);font-size:13.5px}
+.hb-bt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-bo{flex:none;padding:8px 13px;border-radius:99px;border:0;background:var(--c);color:#0b1117;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.hb-bub.sw .hb-bt,.hb-bub.sw .hb-bn{animation:moIn .35s var(--ease)}
+.hb-bot{display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
+.hbm .mo-fx{justify-content:center}
+.hbm .mo-tk{justify-content:center;border-top:0;padding-top:0}
+.hbm.cmp .hbl{display:none}
+.hbm.cmp .hbp-s{display:block}
+.hbm.cmp .hbp.up .hbp-s{top:auto;bottom:calc(100% + 6px)}
+.hbm.cmp .hb-core em{display:none}
+.hbm.cmp .hb-at{font-size:8px;letter-spacing:.14em}
+@media (max-width:760px){.hb-top{align-items:flex-start}.hb-ttl h3{font-size:20px}.hb-ttl p{font-size:12px}.hb-btn{padding:7px 11px;font-size:12px}.hb-stage{min-height:min(400px,92vw)}.hb-bub{min-height:64px}.hbm .mo-tk{display:none}}
+@media (min-width:761px) and (max-height:780px){.hb-ttl p{display:none}.hbm .mo-tk{display:none}.hb-stage{min-height:380px}}
+@media (prefers-reduced-motion:reduce){.hb-ring,.hb-comet,.hb-cg{animation:none}}
+html[data-theme=light] .hb-ttl h3{color:#14202c}
+html[data-theme=light] .hb-btn{background:#fff;border-color:rgba(20,40,64,.14);color:#1b2a38}
+html[data-theme=light] .hb-btn i{color:#a8742f}
+html[data-theme=light] .hb-orbit{stroke:rgba(20,60,100,.18)}
+html[data-theme=light] .hb-core{background:radial-gradient(circle at 50% 34%,#fff 0%,#f7f1e6 66%,#efe4d0 100%);border-color:rgba(168,116,47,.45);color:#1b2530;box-shadow:0 0 0 10px rgba(168,116,47,.06),0 0 0 22px rgba(168,116,47,.03),0 24px 50px -28px rgba(30,40,50,.45)}
+html[data-theme=light] .hb-core small{color:#a8742f}
+html[data-theme=light] .hb-cg{background:radial-gradient(circle,rgba(168,116,47,.16),transparent 62%)}
+html[data-theme=light] .hb-lg.d{display:none}
+html[data-theme=light] .hb-lg.l{display:block}
+html[data-theme=light] .hbp{border-color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 16%,transparent),0 12px 24px -12px rgba(30,40,50,.5)}
+html[data-theme=light] .hbp-no{background:#fff;color:#14202c}
+html[data-theme=light] .hbp-s{color:#1b2a38;text-shadow:0 1px 2px rgba(255,255,255,.95)}
+html[data-theme=light] .hbl b{color:#14202c}
+html[data-theme=light] .hbl .n{color:color-mix(in srgb,var(--c) 72%,#0b1117)}
+html[data-theme=light] .hb-ring{border-color:rgba(168,116,47,.28)}
+html[data-theme=light] .hb-comet i{background:#c98a3a;box-shadow:0 0 10px 3px rgba(201,138,58,.45)}
+html[data-theme=light] .hb-bub{background:#fff;border-color:rgba(20,40,64,.12)}
+html[data-theme=light] .hb-bub.has{background:color-mix(in srgb,var(--c) 7%,#fff)}
 .mo-ov{position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:center}
 .mo-ov[hidden]{display:none}
 .mo-bk{position:absolute;inset:0;background:rgba(5,7,10,.6);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s var(--ease)}
 .mo-ov.in .mo-bk{opacity:1}
-.mo-sht{position:relative;width:min(900px,100%);max-height:min(90%,860px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#11151c),#0f1319 260px);border:1px solid color-mix(in srgb,var(--c) 35%,rgba(148,197,238,.16));border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -30px 80px -20px rgba(0,0,0,.75);transform:translateY(48px);opacity:0;transition:transform .45s var(--ease),opacity .3s var(--ease)}
+.mo-sht{position:relative;width:min(900px,100%);max-height:min(90%,860px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#11151c),#0f1319 260px);border:1px solid color-mix(in srgb,var(--c) 35%,rgba(148,197,238,.16));border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -30px 80px -20px rgba(0,0,0,.75);transform:var(--z0,translateY(48px));opacity:0;transition:transform .45s var(--ease),opacity .3s var(--ease)}
 .mo-ov.in .mo-sht{transform:none;opacity:1}
 .mo-ov.out .mo-bk{opacity:0}.mo-ov.out .mo-sht{transform:translateY(36px);opacity:0;transition-duration:.25s}
 .mo-sht.swap .sh-hd,.mo-sht.swap .sh-bd{animation:shSwap .42s var(--ease)}
@@ -4110,7 +4197,7 @@ function mmList(){const L=$('#mmList');const row=n=>`<div class="ml d${Math.min(
 function mmListSync(){document.querySelectorAll('#mmList .mlh.sel').forEach(e=>e.classList.remove('sel'));if(mmSel){const b=document.querySelector(`#mmList .mlh[data-id="${mmSel.id}"]`);b&&b.classList.add('sel')}}
 function mmSetMode(m){if(m!=='all'&&typeof moClose==='function')moClose(1);mmMode=m;$('#mm').classList.toggle('listmode',m==='list');$('#mm').classList.toggle('cardmode',m==='cards');$('#mm').classList.toggle('allmode',m==='all');$('#mmStage').hidden=m!=='map';$('#mmList').hidden=m!=='list';$('#mmCards').hidden=m!=='cards';$('#mmAll').hidden=m!=='all';document.querySelectorAll('#mmMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   $('#mmSub').textContent=m==='cards'?'Mỗi lần chỉ một tầng · bấm thẻ để đi sâu · ← → chuyển ý · ⌫ quay lại':m==='list'?'Danh sách thu gọn · bấm dòng để mở nhánh':'Bấm vào nhánh để bung từng ý · kéo để di chuyển · lăn chuột hoặc chụm hai ngón để phóng to';
-  if(m==='all'){$('#mmSub').textContent='Ba tầng: Nền tảng → Phát triển → Thực hiện · bấm một ô để mở các mục bên trong';mmAll();return}
+  if(m==='all'){$('#mmSub').textContent='8 nhánh quanh một mục tiêu, đánh số theo chiều kim đồng hồ: Nền tảng → Phát triển → Thực hiện · bấm một nhánh để mở';mmAll();return}
   if(m==='cards'){mmCards(mmCur||mmSel||MMR,0);return}
   if(m==='list')mmList();else{if(!MMR.el){const {W,H}=mmStage();mmVS={s:1,x:W/2,y:H/2};mmApply();MMR.open=true}mmUpdate();setTimeout(()=>mmFit(),50);mmSelect(mmCur||MMR)}}
 /* Chế độ thẻ: mỗi lần một tầng */
@@ -4159,25 +4246,81 @@ const moT=t=>String(t).replace(/^\d+ · /,'');
 const moIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IP[k]||IP.star}</svg>`;
 const moKg=k=>k?`<div class="sh-kg">${k.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:'';
 function moCount(n){let c=0;(function w(x){(Array.isArray(x.c)?x.c:[]).forEach(y=>{c++;w(y)})})(n);return c}
+/* Toàn cảnh dạng "bánh xe quy hoạch": lõi là mục tiêu chung, 8 nhánh đánh số quanh vòng theo chiều kim đồng hồ,
+   3 cung màu là 3 giai đoạn (Nền tảng → Phát triển → Thực hiện). Bấm nhánh để mở bảng chi tiết. */
+const MOSH=['Phạm vi','Tầm nhìn','Không gian','Đô thị','Kinh tế','Hạ tầng','Dự án','Tổ chức'];
+const HBC=['#e9c48c','#7dd3fc','#fda4af'];
+var HB={ro:null,t:0,act:-1,cyc:0,hov:-1,geo:null};
 function mmAll(){const A=$('#mmAll'),R=MMR,L=Array.isArray(R.c)?R.c:[],tot=moCount(R);
-  let h=`<div class="mo" id="moRoot"><header class="mo-hero"><div class="mo-hl"><div class="mo-k">QĐ 7308/QĐ-UBND · 31/10/2026</div><h3>${esc(R.t)}</h3><p>${esc(R.s||'')}</p></div>
-   <div class="mo-fx">${MMF.map((f,i)=>`<button data-k="${f[3]}" style="--d:${140+i*60}ms" title="${esc(f[2])}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></button>`).join('')}</div>
-   <div class="mo-tk"><span><b>6.772,59 km²</b> diện tích</span><span><b>168</b> phường, xã, đặc khu</span><span><b>~27 triệu</b> dân năm 2050</span><span><b>2.000–2.500 tỷ USD</b> GRDP năm 2050</span><i class="sp"></i><button id="moMir">Hiện tại ↔ Tương lai ›</button><button id="moRootD">Tóm tắt toàn bộ ›</button></div></header><div class="mo-flow">`;
-  MOS.forEach((S,si)=>{if(si)h+='<i class="mo-arw" aria-hidden="true"></i>';
-    h+=`<section class="mo-stg${S.b.length>2?' w2':''}"><div class="mo-sh"><span class="mo-si">${si+1}</span><div><b>${S.t}</b><small>${S.d}</small></div></div><div class="mo-tiles">`;
-    S.b.forEach(i=>{const b=L[i];if(!b)return;const x=MOX[i]||{},k=Array.isArray(b.c)?b.c.length:0;
-      h+=`<button class="mo-t" data-b="${i}" style="--c:${b.col};--d:${170+i*55}ms"><span class="mo-top"><span class="mo-ic">${moIcon(x.ic)}</span><span class="mo-no">${i+1}</span><span class="mo-cnt">${k} mục</span></span><b class="mo-tt">${esc(moT(b.t))}</b>${x.n?`<span class="mo-big">${esc(x.n)}</span><span class="mo-l">${esc(x.l)}</span>`:''}${x.g?`<span class="mo-g">${esc(x.g)}</span>`:''}<span class="mo-go">Mở ${k} mục <i>›</i></span></button>`});
-    h+='</div></section>'});
-  h+=`</div><p class="mo-guide">Bấm một ô để mở các mục bên trong. Toàn bộ <b>${tot} ý</b> của quy hoạch có ở cả 4 chế độ: Toàn cảnh, Thẻ, Sơ đồ, Danh sách.</p></div>
+  let h=`<div class="mo hbm" id="moRoot"><header class="hb-top"><div class="hb-ttl"><div class="mo-k">QĐ 7308/QĐ-UBND · 31/10/2026</div><h3>${esc(R.t)}</h3><p>${esc(R.s||'')}</p></div>
+   <div class="hb-act"><button class="hb-btn" id="moMir" type="button"><i>⇆</i>Hiện tại ↔ Tương lai</button><button class="hb-btn" id="moRootD" type="button"><i>☰</i>Tóm tắt toàn bộ</button></div></header>
+   <div class="hb-stage" id="hbStage"><svg class="hb-g" id="hbG" aria-hidden="true"></svg><i class="hb-ring" aria-hidden="true"></i><i class="hb-comet" aria-hidden="true"><i></i></i>
+   <button class="hb-core" id="hbCore" type="button" aria-label="Tóm tắt toàn bộ quy hoạch"><span class="hb-cg" aria-hidden="true"></span><img class="hb-lg d" src="img/brand/logo.webp" alt=""><img class="hb-lg l" src="img/brand/logo-light.webp" alt="" loading="lazy"><b>TP.HCM</b><small>2025 – 2050</small><em>Tầm nhìn 100 năm</em></button>`;
+  L.forEach((b,i)=>{const x=MOX[i]||{},k=Array.isArray(b.c)?b.c.length:0;
+    h+=`<button class="hbp" type="button" data-b="${i}" style="--c:${b.col}" aria-label="Nhánh ${i+1}: ${esc(moT(b.t))}. ${k} mục"><span class="hbp-ic">${moIcon(x.ic)}</span><span class="hbp-no">${i+1}</span><span class="hbp-s">${esc(MOSH[i]||'')}</span></button>`;
+    h+=`<div class="hbl" data-b="${i}" style="--c:${b.col}" aria-hidden="true"><b>${esc(moT(b.t))}</b><span class="hbl-v">${x.n?`<span class="n">${esc(x.n)}</span>`:''}<span class="m">${k} mục</span></span></div>`});
+  h+=`</div><div class="hb-bub" id="hbBub" aria-live="polite"></div>
+   <div class="hb-bot"><div class="mo-fx">${MMF.map((f,i)=>`<button type="button" data-k="${f[3]}" style="--d:${140+i*60}ms" title="${esc(f[2])}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></button>`).join('')}</div>
+   <div class="mo-tk"><span><b>6.772,59 km²</b> diện tích</span><span><b>168</b> phường, xã, đặc khu</span><span><b>~27 triệu</b> dân năm 2050</span><span><b>2.000–2.500 tỷ USD</b> GRDP năm 2050</span><span>Toàn bộ <b>${tot} ý</b> có ở cả 4 chế độ</span></div></div></div>
    <div class="mo-ov" id="moOv" hidden><div class="mo-bk"></div><section class="mo-sht" id="moSht" role="dialog" aria-modal="true" aria-labelledby="moShT"></section></div>`;
   A.innerHTML=h;
-  A.querySelectorAll('.mo-t').forEach(t=>t.onclick=()=>moOpen(+t.dataset.b));
-  A.querySelectorAll('.mo-fx button').forEach(b=>b.onclick=()=>{const t=mmByKey(b.dataset.k);if(!t)return;const i=L.indexOf(t);if(i>=0)moOpen(i);else{mmSetMode('cards');mmCards(t,1)}});
+  const st=$('#hbStage');
+  st.querySelectorAll('.hbp,.hbl').forEach(el=>{const i=+el.dataset.b;el.onclick=()=>moOpen(i,st.querySelector(`.hbp[data-b="${i}"]`));
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hbFocus(i)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hbFocus(-1)})});
+  st.querySelectorAll('.hbp').forEach(el=>{el.addEventListener('focus',()=>hbFocus(+el.dataset.b));el.addEventListener('blur',()=>hbFocus(-1))});
+  $('#hbCore').onclick=()=>{mmSetMode('cards');mmCards(R,1)};
+  A.querySelectorAll('.mo-fx button').forEach(b=>b.onclick=()=>{const t=mmByKey(b.dataset.k);if(!t)return;const i=L.indexOf(t);if(i>=0)moOpen(i,st.querySelector(`.hbp[data-b="${i}"]`));else{mmSetMode('cards');mmCards(t,1)}});
   $('#moRootD').onclick=()=>{mmSetMode('cards');mmCards(R,1)};$('#moMir').onclick=()=>openMir();
-  A.querySelector('.mo-bk').onclick=moClose}
+  A.querySelector('.mo-bk').onclick=()=>moClose();
+  HB.act=-1;HB.hov=-1;hbLayout(true);hbBub(-1);
+  if(HB.ro)HB.ro.disconnect();if(window.ResizeObserver){HB.ro=new ResizeObserver(()=>{cancelAnimationFrame(HB.t);HB.t=requestAnimationFrame(()=>hbLayout(false))});HB.ro.observe(st)}
+  hbCycle()}
+function hbArc(cx,cy,r,a1,a2,rev){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x1,y1]=p(rev?a2:a1),[x2,y2]=p(rev?a1:a2);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 ${Math.abs(a2-a1)>Math.PI?1:0} ${rev?0:1} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+function hbLayout(intro){const st=$('#hbStage'),root=$('#moRoot');if(!st||!root||!st.isConnected)return;const W=st.clientWidth,H=st.clientHeight;if(W<60||H<60)return;
+  const L=MMR.c||[],n=L.length;if(!n)return;const cmp=W<720||H<380;root.classList.toggle('cmp',cmp);
+  const lw=cmp?0:Math.round(Math.max(140,Math.min(215,W*.16)));
+  const pr=Math.round(cmp?Math.max(19,Math.min(27,Math.min(W,H)*.06)):Math.max(25,Math.min(37,Math.min(W*.03,H*.058))));
+  let R=cmp?Math.min(W/2-pr-30,H/2-pr-26):Math.min(W/2-pr-20-lw,H/2-pr-22);R=Math.max(cmp?78:110,Math.floor(R));
+  const cx=W/2,cy=H/2,cr=Math.round(Math.max(cmp?38:52,Math.min(116,R*.4))),step=2*Math.PI/n,a0=-Math.PI/2-step/2;
+  const P=L.map((_,i)=>{const a=a0+i*step;return{a,x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)}});HB.geo={W,H,cx,cy,R,pr,cr,lw,P,cmp,step};
+  const core=$('#hbCore');Object.assign(core.style,{left:(cx-cr)+'px',top:(cy-cr)+'px',width:2*cr+'px',height:2*cr+'px'});
+  core.style.setProperty('--f1',Math.max(13,Math.round(cr*.25))+'px');core.style.setProperty('--f2',Math.max(10,Math.round(cr*.12))+'px');core.style.setProperty('--f3',Math.max(9.5,Math.round(cr*.105))+'px');
+  const rr=R+pr+(cmp?10:18),ring=st.querySelector('.hb-ring'),cm=st.querySelector('.hb-comet');
+  Object.assign(ring.style,{left:(cx-rr)+'px',top:(cy-rr)+'px',width:2*rr+'px',height:2*rr+'px'});Object.assign(cm.style,{left:cx+'px',top:cy+'px'});cm.style.setProperty('--R',R+'px');
+  st.querySelectorAll('.hbp').forEach(el=>{const p=P[+el.dataset.b];el.classList.toggle('up',Math.sin(p.a)<-.5);Object.assign(el.style,{left:(p.x-pr)+'px',top:(p.y-pr)+'px',width:2*pr+'px',height:2*pr+'px'})});
+  st.style.setProperty('--nf',(lw<176?17:20)+'px');st.style.setProperty('--tf',(lw<176?13.5:14.5)+'px');
+  st.querySelectorAll('.hbl').forEach(el=>{const p=P[+el.dataset.b],rt=Math.cos(p.a)>=0;el.classList.toggle('r',rt);el.classList.toggle('l',!rt);el.style.width=lw+'px';el.style.left=(rt?p.x+pr+14:p.x-pr-14-lw)+'px';el.style.top=p.y+'px'});
+  /* nét vẽ: quỹ đạo, nan hoa, 3 cung giai đoạn (chữ uốn theo cung, luôn đứng thẳng để dễ đọc) */
+  let g=`<circle class="hb-orbit hb-dr" cx="${cx}" cy="${cy}" r="${R}" pathLength="1" style="--d:120ms"/>`;
+  P.forEach((p,i)=>{const r1=cr+8,r2=R-pr-7;if(r2<=r1+4)return;g+=`<line class="hb-spk hb-dr" data-b="${i}" x1="${(cx+r1*Math.cos(p.a)).toFixed(1)}" y1="${(cy+r1*Math.sin(p.a)).toFixed(1)}" x2="${(cx+r2*Math.cos(p.a)).toFixed(1)}" y2="${(cy+r2*Math.sin(p.a)).toFixed(1)}" pathLength="1" style="--c:${L[i].col};--d:${300+i*45}ms"/>`});
+  const Ri=R-pr-17;
+  if(Ri>cr+16)MOS.forEach((S,si)=>{const i1=S.b[0],i2=S.b[S.b.length-1];if(!P[i1]||!P[i2])return;const a1=P[i1].a-step*.38,a2=P[i2].a+step*.38,m=(a1+a2)/2,rev=Math.sin(m)>.25,col=HBC[si]||'#e9c48c';
+    g+=`<path class="hb-arc hb-dr" d="${hbArc(cx,cy,Ri,a1,a2,false)}" pathLength="1" style="stroke:${col};--d:${560+si*150}ms"/>`;
+    const rt=rev?Ri-(cmp?4:5):Ri-(cmp?12:15);if(rt>cr+10){const id='hbT'+si;g+=`<path id="${id}" d="${hbArc(cx,cy,rt,a1,a2,rev)}" fill="none" stroke="none"/><text class="hb-at" style="fill:${col};--d:${820+si*150}ms"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${si+1} · ${esc(S.t)}</textPath></text>`}});
+  const svg=$('#hbG');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;svg.classList.toggle('in',!!intro&&!RM);
+  if(HB.hov>=0)hbFocus(HB.hov);if(intro)hbIntro()}
+function hbIntro(){if(RM)return;const g=HB.geo,st=$('#hbStage');if(!g||!st)return;const core=$('#hbCore');
+  if(core.animate)core.animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'none'}],{duration:640,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+  st.querySelectorAll('.hbp').forEach(el=>{const i=+el.dataset.b,p=g.P[i];if(el.animate)el.animate([{opacity:0,transform:`translate(${(g.cx-p.x).toFixed(1)}px,${(g.cy-p.y).toFixed(1)}px) scale(.25)`},{opacity:1,transform:'none'}],{duration:780,delay:160+i*60,easing:'cubic-bezier(.2,.9,.24,1.12)',fill:'backwards'})});
+  st.querySelectorAll('.hbl').forEach(el=>{const i=+el.dataset.b,r=el.classList.contains('r');if(el.animate)el.animate([{opacity:0,transform:`translate(${r?-14:14}px,-50%)`},{opacity:1,transform:'translate(0,-50%)'}],{duration:520,delay:540+i*60,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})});
+  [st.querySelector('.hb-ring'),st.querySelector('.hb-comet')].forEach(el=>{if(el&&el.animate)el.animate([{opacity:0},{opacity:1}],{duration:800,delay:760,fill:'backwards'})})}
+function hbFocus(i){HB.hov=i;const root=$('#moRoot');if(!root)return;root.classList.toggle('hov',i>=0);
+  root.querySelectorAll('.hbp,.hbl,.hb-spk').forEach(e=>e.classList.toggle('on',+e.dataset.b===i));hbBub(i>=0?i:HB.act)}
+function hbBub(i){const B=$('#hbBub');if(!B)return;const L=MMR.c||[],g=HB.geo;
+  if(i==null||i<0||!L[i]){B.style.removeProperty('--c');B.classList.remove('has');B.innerHTML=`<span class="hb-hint">${g&&g.cmp?'Chạm một nhánh để mở các mục bên trong':'Rê chuột vào một nhánh để xem tóm tắt · bấm để mở các mục bên trong'}</span>`;return}
+  const b=L[i],x=MOX[i]||{},k=Array.isArray(b.c)?b.c.length:0;B.style.setProperty('--c',b.col);B.classList.add('has');
+  B.innerHTML=`<span class="hb-bn">${i+1}</span><span class="hb-bt"><b>${esc(moT(b.t))}</b>${x.g?`<span>${esc(x.g)}</span>`:''}</span><button class="hb-bo" type="button">Mở ${k} mục ›</button>`;
+  B.querySelector('.hb-bo').onclick=()=>moOpen(i,$('#hbStage')&&$('#hbStage').querySelector(`.hbp[data-b="${i}"]`));
+  B.classList.remove('sw');void B.offsetWidth;B.classList.add('sw')}
+/* màn hẹp: lần lượt giới thiệu từng nhánh ở ô bên dưới (dừng khi người xem đang chạm, đang mở bảng) */
+function hbCycle(){clearInterval(HB.cyc);HB.cyc=0;if(RM)return;HB.cyc=setInterval(()=>{const root=$('#moRoot'),A=$('#mmAll');
+  if(!root||!root.isConnected||!A||A.hidden||!$('#mm').classList.contains('open')){clearInterval(HB.cyc);HB.cyc=0;return}
+  const O=$('#moOv');if(!HB.geo||!HB.geo.cmp||HB.hov>=0||(O&&!O.hidden))return;
+  HB.act=(HB.act+1)%(MMR.c||[]).length;root.querySelectorAll('.hbp').forEach(e=>e.classList.toggle('pulse',+e.dataset.b===HB.act));hbBub(HB.act)},3800)}
 function moBind(root,n){root.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>mmGo(n.go));root.querySelectorAll('[data-dw]').forEach(x=>x.onclick=()=>openDwg(x.dataset.dw));root.querySelectorAll('.dwl').forEach(x=>x.onclick=()=>openDwg(x.dataset.dwg))}
-function moOpen(i){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv'),S=$('#moSht'),x=MOX[i]||{},kids=Array.isArray(b.c)?b.c:[],st=MOS.findIndex(q=>q.b.includes(i));
-  document.querySelectorAll('.mo-t').forEach(t=>t.classList.toggle('on',+t.dataset.b===i));$('#moRoot').classList.add('sel');
+function moOpen(i,orig){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv'),S=$('#moSht'),x=MOX[i]||{},kids=Array.isArray(b.c)?b.c:[],st=MOS.findIndex(q=>q.b.includes(i));
+  const MR=$('#moRoot');if(MR){MR.querySelectorAll('.hbp,.hbl').forEach(t=>t.classList.toggle('sel',+t.dataset.b===i));MR.classList.add('sel')}
   let h=`<div class="sh-row"><span class="sh-stg"><i>${st+1}</i>${MOS[st]?MOS[st].t:''} · nhánh ${i+1}/${L.length}</span><span class="sp"></span><button class="sh-nv" data-d="-1" aria-label="Nhánh trước"${i?'':' disabled'}>‹</button><button class="sh-nv" data-d="1" aria-label="Nhánh sau"${i<L.length-1?'':' disabled'}>›</button><button class="sh-x" aria-label="Đóng">×</button></div>
     <header class="sh-hd"><div class="sh-ttl"><span class="mo-ic">${moIcon(x.ic)}</span><div><h3 id="moShT">${esc(moT(b.t))}</h3>${b.s?`<p>${esc(b.s)}</p>`:''}</div></div>
     ${x.n?`<div class="sh-big"><b>${esc(x.n)}</b><span>${esc(x.l)}</span></div>`:''}${x.g?`<p class="sh-g">${esc(x.g)}</p>`:''}
@@ -4185,7 +4328,11 @@ function moOpen(i){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv'),S=$(
   if(b.d||b.tb||b.k)h+=`<div class="sh-sum">${moKg(b.k)}${mmDetail(b)}</div>`;
   h+=`<h4 class="sh-h">${kids.length} mục bên trong · bấm để mở</h4><div class="sh-its">${kids.map((c,j)=>{const kk=Array.isArray(c.c)?c.c.length:0,k0=c.k&&c.k[0];return `<div class="sh-it" data-j="${j}" style="--d:${60+Math.min(j,14)*35}ms"><button class="sh-ih" aria-expanded="false"><span class="sh-in">${j+1}</span><span class="sh-tx"><b>${esc(moT(c.t))}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</span>${k0?`<em>${esc(k0[0])}</em>`:kk?`<em class="c">${kk} ý</em>`:''}<i class="sh-cv" aria-hidden="true"></i></button><div class="sh-ib"><div class="sh-ibi"></div></div></div>`}).join('')}</div></div>`;
   S.innerHTML=h;S.style.setProperty('--c',b.col);S.scrollTop=0;
-  if(O.hidden){O.hidden=false;O.classList.remove('in','out');void O.offsetWidth;O.classList.add('in')}else{S.classList.remove('swap');void S.offsetWidth;S.classList.add('swap')}
+  if(O.hidden){O.hidden=false;O.classList.remove('in','out');S.style.transition='none';S.style.removeProperty('--z0');
+    /* bảng mở ra từ chính nhánh vừa bấm (chỉ transform/opacity) */
+    if(orig&&!RM&&orig.getBoundingClientRect){const pr=orig.getBoundingClientRect(),orc=O.getBoundingClientRect();if(pr.width){const sx=orc.left+S.offsetLeft+S.offsetWidth/2,sy=orc.top+S.offsetTop+S.offsetHeight/2;
+      S.style.setProperty('--z0',`translate(${Math.round(pr.left+pr.width/2-sx)}px,${Math.round(pr.top+pr.height/2-sy)}px) scale(.16)`)}}
+    void S.offsetWidth;S.style.transition='';void S.offsetWidth;O.classList.add('in')}else{S.classList.remove('swap');void S.offsetWidth;S.classList.add('swap')}
   S.querySelector('.sh-x').onclick=moClose;S.querySelectorAll('.sh-nv').forEach(n=>n.onclick=()=>moOpen(i+(+n.dataset.d)));
   const sc=S.querySelector('[data-sc]');if(sc)sc.onclick=()=>{closeMM();setScene(+sc.dataset.sc)};
   S.querySelector('[data-cards]').onclick=()=>{moClose(1);mmSetMode('cards');mmCards(b,1)};
@@ -4198,7 +4345,7 @@ function moOpen(i){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv'),S=$(
       it.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);
       if(on)setTimeout(()=>{const r=it.getBoundingClientRect(),sr=S.getBoundingClientRect();if(r.bottom>sr.bottom-8)it.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})},380)}});
   setTimeout(()=>{const f=S.querySelector('.sh-x');f&&f.focus({preventScroll:true})},60)}
-function moClose(fast){const O=$('#moOv');if(!O||O.hidden)return;document.querySelectorAll('.mo-t.on').forEach(t=>t.classList.remove('on'));const r=$('#moRoot');r&&r.classList.remove('sel');
+function moClose(fast){const O=$('#moOv');if(!O||O.hidden)return;const r=$('#moRoot');if(r){r.querySelectorAll('.sel').forEach(t=>t.classList.remove('sel'));r.classList.remove('sel')}const S=$('#moSht');if(S)S.style.removeProperty('--z0');
   if(fast||RM){O.hidden=true;O.classList.remove('in','out');return}O.classList.remove('in');O.classList.add('out');setTimeout(()=>{O.hidden=true;O.classList.remove('out')},260)}
 function mmAllLinks(){}
 
