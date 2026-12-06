@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c11">
-<script>try{if(localStorage.getItem("emap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#e9eef3"}}catch(e){}</script>
+<script>document.documentElement.classList.add("ldop");try{if(localStorage.getItem("emap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#e9eef3"}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=13">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -107,8 +107,13 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   display:flex;align-items:center;gap:10px;
   background:none;border:0;box-shadow:none;backdrop-filter:none;
   pointer-events:none;
-  animation:slideDown .6s var(--ease) backwards;
+  animation:slideDown .8s cubic-bezier(.16,1,.3,1) .24s backwards;
 }
+/* Trong lúc màn hình chờ mở: tắt làm mờ nền (backdrop-filter) của các bảng. Bảng vốn đục 95% nên nhìn
+   không khác, nhưng card đồ họa không phải tính lại vùng mờ mỗi khung hình, nên hai cánh cửa trượt đều.
+   Thanh trên và dải cảnh chỉ trượt vào khi cửa bắt đầu mở (trước đây chạy khuất sau màn hình chờ). */
+html.ldop .glass,html.ldop .srch input,html.ldop .maplibregl-ctrl-attrib,html.ldop #res{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.ldop:not(.ldin) .bar,html.ldop:not(.ldin) .scenes{animation:none;opacity:0}
 .bar>*{pointer-events:auto}
 @keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 
@@ -458,7 +463,7 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
   left:14px;right:14px;bottom:14px;height:162px;padding:7px;border-radius:20px;
   background:rgba(9,12,17,.97);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);
   display:flex;gap:8px;align-items:stretch;
-  animation:slideUp .65s var(--ease) .14s backwards;
+  animation:slideUp .85s cubic-bezier(.16,1,.3,1) .34s backwards;
 }
 @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
@@ -595,10 +600,10 @@ svg text{font-family:"Be Vietnam Pro",sans-serif}
 @keyframes ldShn{0%{transform:translateY(0)}100%{transform:translateY(282%)}}
 #loading.open .ld-brand,#loading.open .ld-prog,#loading.open .ld-meta{animation:none;opacity:0;transform:translateY(8px);transition:opacity .24s ease-out,transform .3s ease-out}
 #loading.open .ld-emb::before{animation:none;transition:opacity .35s ease-out;opacity:0}
-.ld-fly{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;opacity:0}
-.ld-fly::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,130,.32) 0%,rgba(255,196,130,.1) 42%,transparent 68%)}
-.ld-fly img{position:relative}
-.ld-fly img{display:block;width:100%;height:100%;object-fit:contain}
+.ld-fly{position:fixed;z-index:60;pointer-events:none;will-change:transform;opacity:.001}
+.ld-fly>b{position:absolute;inset:0;display:block;will-change:transform}
+.ld-fly>b::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,130,.32) 0%,rgba(255,196,130,.1) 42%,transparent 68%)}
+.ld-fly img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .ld-hud{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ld-hud.a{animation:ldSpin 48s linear infinite}
 .ld-hud.b{animation:ldSpin 22s linear infinite reverse}
@@ -2641,7 +2646,7 @@ function hideTip(){tip.style.opacity=0}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* máy yếu (ít nhân, ít RAM): giảm độ phân giải vẽ và nhịp hoạt ảnh */
 const LOWEND=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
-var LDB={a:null,hi:0},POSTQ=[],OPENED=false;
+var LDB={a:null,hi:0},POSTQ=[],OPENED=false,HOLD=true;
 /* trạng thái thanh tiến độ màn hình chờ (khai báo sớm vì được gọi ngay khi bắt đầu tải) */
 
 const MQP=matchMedia('(max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait)'),MQL=matchMedia('(max-height:520px) and (orientation:landscape)');
@@ -2716,8 +2721,13 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   let built=false;const go=async()=>{if(built||!map.isStyleLoaded())return;built=true;ldProg(80,'Đang dựng các lớp quy hoạch…');let ok=true;try{await build()}catch(e){ok=false;console.error(e)}
     try{intro()}catch(e){console.error(e)}relayout();ldProg(92,'Đang vẽ bản đồ…');
     /* chỉ mở màn hình chờ khi bản đồ đã vẽ xong (hoặc tối đa vài giây), để lúc mở máy rảnh tay */
-    await new Promise(res=>{let f=false,ok=0;const fin=()=>{if(!f){f=true;clearInterval(iv);res()}};map.once('idle',fin);setTimeout(fin,LOWEND?2800:3200);
-      const iv=setInterval(()=>{let t=false;try{t=map.areTilesLoaded()}catch(e){t=true}ok=t?ok+1:0;if(ok>=2)fin()},110)});
+    await new Promise(res=>{let f=false,ok=0,tl=0;const fin=()=>{if(!f){f=true;clearInterval(iv);clearTimeout(tl);res()}};map.once('idle',fin);setTimeout(fin,LOWEND?2800:3200);
+      const iv=setInterval(()=>{let t=false;try{t=map.areTilesLoaded()}catch(e){t=true}ok=t?ok+1:0;if(ok>=2&&!tl)tl=setTimeout(fin,260)},110)});
+    /* chữ Be Vietnam Pro tải xong trước khi mở, để lúc cửa mở chữ không đổi phông nhảy dòng */
+    try{if(document.fonts&&document.fonts.status!=='loaded')await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))])}catch(e){}
+    /* đợi biểu trưng diễn xong phần xuất hiện (máy nhanh có thể sẵn sàng sớm hơn), để lúc bay không lệch cỡ */
+    try{const EM=document.querySelector('#loading .ld-emb'),fa=EM&&EM.getAnimations?EM.getAnimations({subtree:true}).filter(x=>{const tm=x.effect&&x.effect.getComputedTiming();return tm&&isFinite(tm.endTime)&&x.playState==='running'}):[];
+      if(fa.length)await Promise.race([Promise.all(fa.map(x=>x.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,1600))])}catch(e){}
     try{performance.mark('emap-ready')}catch(e){}
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     ldDone();
@@ -2816,7 +2826,7 @@ function at(f,u){const d=u*f.T;let i=1;while(i<f.L.length-1&&f.L[i]<d)i++;const 
    12 giây không thao tác thì tự nghỉ để máy mát, đỡ tốn pin. Thao tác lại là chạy tiếp. */
 let lastT=0;const ANI={raf:0,last:performance.now(),idle:12000,fps:LOWEND?14:20,zz:0};
 function tick(now){
-  ANI.raf=0;const live=now-ANI.last<ANI.idle||(typeof SHOW!=='undefined'&&SHOW.on)||(typeof timer!=='undefined'&&!!timer),amb=(flowOn||metroOn||pulseOn)&&!RM;
+  ANI.raf=0;const live=!HOLD&&(now-ANI.last<ANI.idle||(typeof SHOW!=='undefined'&&SHOW.on)||(typeof timer!=='undefined'&&!!timer)),amb=(flowOn||metroOn||pulseOn)&&!RM;
   if(map&&amb&&!live&&!ANI.zz){ANI.zz=1;if(pulseOn&&map.getLayer('pole-pulse')){map.setPaintProperty('pole-pulse','circle-radius',26);map.setPaintProperty('pole-pulse','circle-stroke-opacity',.32)}}
   if(map&&amb&&live&&now-lastT>1000/ANI.fps){lastT=now;ANI.zz=0;
     if(flowOn||metroOn){const pts=[];for(const f of FLOW){if(f.kind==='link'&&(!flowOn||(selLink&&selLink!==f.id)))continue;if(f.kind==='metro'&&!metroOn)continue;
@@ -4586,29 +4596,44 @@ function ldDone(){const L=document.getElementById('loading');if(!L||L.classList.
   ldFlyPrep(L);setTimeout(()=>ldOpen(L),D+90)}
 /* chuẩn bị sẵn bản sao biểu trưng (ẩn) để lúc bay không phải vẽ mới */
 function ldFlyPrep(L){if(RM||L._fly)return;const img=L.querySelector('.ld-img');if(!img||!img.animate)return;const a=img.getBoundingClientRect();if(!a.width)return;
-  const fly=document.createElement('div');fly.className='ld-fly';const src=img.querySelector('img');const c=src?src.cloneNode(false):new Image();if(!src)c.src='img/brand/emblem.webp';
-  fly.appendChild(c);Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(fly);L._fly=fly}
+  const fly=document.createElement('div');fly.className='ld-fly';const inn=document.createElement('b');const src=img.querySelector('img');const c=src?src.cloneNode(false):new Image();if(!src)c.src='img/brand/emblem.webp';
+  inn.appendChild(c);fly.appendChild(inn);Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(fly);L._fly=fly}
 /* việc nặng chưa cần ngay được để sau khi màn hình chờ mở xong, để lúc mở không bị khựng */
 function afterOpen(f){if(OPENED)setTimeout(f,0);else POSTQ.push(f)}
-function opened(){if(OPENED)return;OPENED=true;POSTQ.splice(0).forEach((f,i)=>setTimeout(()=>{try{f()}catch(e){console.error(e)}},220+i*160))}
+function opened(){if(OPENED)return;OPENED=true;const q=POSTQ.splice(0),ric=window.requestIdleCallback||(f=>setTimeout(f,1));
+  q.forEach((f,i)=>setTimeout(()=>ric(()=>{try{f()}catch(e){console.error(e)}},{timeout:700}),180+i*170))}
 /* "Mở cửa": hai cánh trượt ra, vệt sáng ở giữa, biểu trưng bay về logo góc trái, bản đồ phía sau lùi nhẹ về đúng vị trí.
    Chỉ dùng transform/opacity nên chạy trên card đồ họa, mượt cả khi máy đang bận. */
-function ldOpen(L){let fin=false;const done=()=>{if(fin)return;fin=true;if(L.isConnected)L.remove();try{performance.mark('emap-opened')}catch(e){}opened()};try{performance.mark('emap-open')}catch(e){}
+function ldOpen(L){let fin=false;const R=document.documentElement;
+  const done=()=>{if(fin)return;fin=true;try{performance.mark('emap-opened')}catch(e){}
+    /* mọi chuyển động đã dừng: dọn màn hình chờ, bật lại làm mờ nền, rồi mới cho bản đồ chạy hiệu ứng và làm việc nặng */
+    requestAnimationFrame(()=>{if(L.isConnected)L.remove();if(L._fly&&L._fly.isConnected)L._fly.remove();R.classList.remove('ldop');
+      setTimeout(()=>{HOLD=false;wake();opened()},140)})};
+  try{performance.mark('emap-open')}catch(e){}
   const doors=L.querySelectorAll('.ld-door'),seam=L.querySelector('.ld-seam'),img=L.querySelector('.ld-img'),lg=document.querySelector('#brandHome .logo'),mp=document.getElementById('map');
+  /* đo chỗ đáp của biểu trưng trước khi thanh trên bắt đầu trượt vào */
+  const lr=lg&&lg.offsetParent?lg.getBoundingClientRect():null;
+  R.classList.add('ldin');
   if(RM||doors.length<2||!L.animate){L.classList.add('out');setTimeout(done,650);return}
-  const T=LOWEND?.86:1;L.classList.add('open');
-  L.querySelectorAll('.ld-hud').forEach(h=>h.animate([{opacity:1,scale:'1'},{opacity:0,scale:'1.55'}],{duration:520*T,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}));
-  if(seam)seam.animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)',offset:.3},{opacity:1,transform:'scaleY(1)',offset:.42},{opacity:0,transform:'scaleY(1.04)'}],{duration:980*T,easing:'cubic-bezier(.3,.6,.3,1)',fill:'forwards'});
-  if(!L._fly)ldFlyPrep(L);const fly=L._fly;
-  if(fly&&lg&&lg.offsetParent){const a=fly.getBoundingClientRect(),b=lg.getBoundingClientRect();
-    if(a.width&&b.width){fly.style.opacity='1';img.style.visibility='hidden';
-      const sx=b.width/a.width,dx=b.left-a.left,dy=b.top-a.top;
-      const an=fly.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.05}px,${dy*.03-16}px) scale(1.07)`,offset:.22},{transform:`translate(${dx}px,${dy}px) scale(${sx})`}],{duration:1000*T,delay:110,easing:'cubic-bezier(.6,0,.22,1)',fill:'forwards'});
+  const T=LOWEND?.86:1,anims=[];L.classList.add('open');
+  /* vòng định vị nở ra rồi tan (dùng transform để mọi trình duyệt, kể cả Safari, đều chạy bằng card đồ họa) */
+  const emb=L.querySelector('.ld-emb');if(emb)emb.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.3)'}],{duration:560*T,easing:'cubic-bezier(.33,1,.68,1)',fill:'forwards'});
+  /* vệt sáng ở khe cửa */
+  if(seam)seam.animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)',offset:.3,easing:'cubic-bezier(.4,0,.6,1)'},{opacity:0,transform:'scaleY(1)'}],{duration:900*T,easing:'cubic-bezier(.33,1,.68,1)',fill:'forwards'});
+  /* biểu trưng bay về logo góc trái: một đường trượt liền (không có điểm gãy), thu nhỏ quanh tâm */
+  const fly=L._fly;
+  if(fly&&lr&&lr.width){const a=fly.getBoundingClientRect();
+    if(a.width){fly.style.opacity='1';img.style.visibility='hidden';
+      const sx=lr.width/a.width,dx=lr.left+lr.width/2-(a.left+a.width/2),dy=lr.top+lr.height/2-(a.top+a.height/2),D=1080*T,E='cubic-bezier(.3,0,.12,1)';
+      const an=fly.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],{duration:D,delay:60,easing:E,fill:'forwards'});
+      fly.firstChild.animate([{transform:'scale(1)'},{transform:`scale(${sx})`}],{duration:D,delay:60,easing:'cubic-bezier(.45,0,.15,1)',fill:'forwards'});
       const land=()=>{if(!fly.isConnected)return;fly.remove();lg.classList.remove('land');void lg.offsetWidth;lg.classList.add('land');setTimeout(()=>lg.classList.remove('land'),1000)};
-      an.onfinish=land;setTimeout(land,2400)}else fly.remove()}else if(fly)fly.remove();
-  const da=[...doors].map((d,i)=>d.animate([{transform:'translateX(0)'},{transform:`translateX(${i?101:-101}%)`}],{duration:1080*T,delay:230,easing:'cubic-bezier(.72,0,.16,1)',fill:'forwards'}));
-  if(mp&&mp.animate)mp.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:1500*T,delay:180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
-  Promise.all(da.map(x=>x.finished)).then(done,done);setTimeout(done,2600)}
+      an.onfinish=land;setTimeout(land,2600)}else fly.remove()}else if(fly)fly.remove();
+  /* hai cánh cửa: bắt đầu trượt ngay (không đứng chờ), chậm dần khi ra tới mép */
+  doors.forEach((d,i)=>anims.push(d.animate([{transform:'translateX(0)'},{transform:`translateX(${i?101:-101}%)`}],{duration:1000*T,delay:90,easing:'cubic-bezier(.42,0,.1,1)',fill:'forwards'})));
+  /* bản đồ phía sau lùi nhẹ về đúng vị trí (bản đồ đã vẽ xong và đứng yên nên chỉ là phóng ảnh có sẵn) */
+  if(mp&&mp.animate)anims.push(mp.animate([{transform:'scale(1.04)'},{transform:'none'}],{duration:1250*T,delay:60,easing:'cubic-bezier(.25,.1,.2,1)',fill:'backwards'}));
+  Promise.all(anims.map(x=>x.finished)).then(done,done);setTimeout(done,2800)}
 function ldMsg(t,retry){const el=document.querySelector('#loading .ld-txt');if(!el)return;const LL=document.getElementById('loading');if(LL)LL.classList.add('err');if(LDB.a)LDB.a.pause();el.textContent=t;if(retry){const b=document.createElement('button');b.type='button';b.className='ld-retry';b.textContent='Tải lại';b.onclick=()=>location.reload();el.appendChild(b)}}
 function toast(msg,act,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
   t.textContent='';const sp=document.createElement('span');sp.textContent=msg;t.appendChild(sp);
