@@ -566,6 +566,16 @@ html.ldop:not(.ldin) .bar,html.ldop:not(.ldin) .scenes{animation:none;opacity:0}
 .navb:disabled{opacity:.3;cursor:default}
 
 /* Tooltip */
+.htc button{display:inline-flex;align-items:center;gap:6px}.htc button i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.htc button[aria-pressed=false]{opacity:.45}.htc button[aria-pressed=false] i{background:transparent!important;outline:1.5px solid currentColor}
+.htn{font-size:12px;opacity:.8;margin:6px 0 10px}
+.htpop .maplibregl-popup-content{background:rgba(12,22,38,.96);color:#e8eef6;border-radius:12px;padding:12px 14px 10px;font-size:13px;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.htpop .maplibregl-popup-tip{border-top-color:rgba(12,22,38,.96);border-bottom-color:rgba(12,22,38,.96)}
+.htpop b{display:block;font-size:14px;padding-right:14px}.htpop small{display:block;opacity:.75;margin-top:2px}
+.htpop table{margin-top:6px;border-collapse:collapse;width:100%}.htpop td{padding:2px 0;vertical-align:top}.htpop td:first-child{opacity:.7;padding-right:8px;white-space:nowrap}
+.htpop em{display:block;margin-top:6px;font-size:11px;opacity:.6;font-style:normal}.htpop .maplibregl-popup-close-button{color:#cbd5e1;font-size:18px;right:4px;top:2px}
+:where(html[data-theme=light]) .htpop .maplibregl-popup-content{background:#fff;color:#14283f;box-shadow:0 10px 28px rgba(15,30,50,.18)}
+:where(html[data-theme=light]) .htpop .maplibregl-popup-tip{border-top-color:#fff;border-bottom-color:#fff}
 .tip{
   position:absolute;pointer-events:none;
   background:rgba(241,246,250,.96);color:#0b0f15;
@@ -3069,7 +3079,7 @@ function hDrag(el){let x0=0,s0=0,down=false,moved=false;
 
 function setScene(i,noFly){
   if(CMP&&CMP.on)cmpOff(1);
-  scene=i;const s=SC[i];selLink=null;clearWard();CHIS.length=0;chCur=null;if(typeof clearInfraSel==='function'&&map&&map.getSource&&map.getSource('isel'))clearInfraSel();lgzShow(false);ovAutoOff();wake();
+  scene=i;const s=SC[i];selLink=null;clearWard();CHIS.length=0;chCur=null;if(typeof clearInfraSel==='function'&&map&&map.getSource&&map.getSource('isel'))clearInfraSel();lgzShow(false);ovAutoOff();if(typeof htOff==='function')htOff();wake();
   Object.keys(VIS).forEach(k=>VIS[k]=k==='wards'?1:0);Object.assign(VIS,s.v);apply();
   document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
   $('#prevS').disabled=(POS[i]??i)===0;
@@ -3116,6 +3126,7 @@ function interact(){
       if(h){const it=h.it;showTip(e.originalEvent.clientX,e.originalEvent.clientY,h.more?`${h.more.length} điểm khác ở gần · bấm để phóng to`:(it.tt!==it.t?it.t:(it.k==='sel'?it.t:it.t+' · bấm để xem')))}else hideTip()}});
   map.on('click',e=>{const PG=c=>ping(e.lngLat,c);
     {const h=slAt(e.point);if(h&&slAct(h))return}
+    if(typeof htClick==='function'&&htClick(e)){PG('#38bdf8');return}
     let p=map.queryRenderedFeatures(e.point,{layers:['pts']})[0];
     if(p&&p.properties.k==='mst'&&map.getZoom()<10.8)p=null;
     if(p){PG();const id=p.properties.id;if(id.startsWith('ms'))return openStation(+id.slice(2));const d=MK.find(m=>m.id===id);if(d)return openMark(d)}
@@ -3335,7 +3346,84 @@ const MET=a=>`<div class="g2">${a.map(m=>`<div class="met"><b>${m[0]}</b><span>$
 function ovAutoOff(){if(!OV.auto||!OV.auto.size)return;OV.auto.forEach(k=>OV.s.delete(k));OV.auto.clear();if(map&&map.getStyle)try{setOverlay()}catch(e){}}
 function ovScene(ks){OV.auto=OV.auto||new Set();ks.forEach(k=>{if(!OV.s.has(k)){OV.s.add(k);OV.auto.add(k)}});try{setOverlay()}catch(e){}}
 function ovPick(ks){return `<div class="chips ovp">${ks.map(k=>`<button data-ovs="${k}" aria-pressed="${OV.s.has(k)}">${esc(OVD[k].replace(/^\d+ · /,''))}</button>`).join('')}</div>`}
-function waterCard(){ovScene(['12']);
+/* ===== Hạ tầng kỹ thuật vẽ lại từ bản vẽ quy hoạch 10–14 (năng lượng, hạ tầng số, thoát nước mưa, nước thải, chất thải rắn – nghĩa trang) ===== */
+const HT={src:{},want:new Set(),off:new Set()};
+const HTZ=(a,b,c)=>['interpolate',['linear'],['zoom'],8,a,11,b,14,c];
+const HTQH=['match',['get','st'],'ht',0,1];   /* 1 = quy hoạch (vẽ rỗng / nét đứt) */
+const HTT={ln500:'Đường dây 500 kV',ln220:'Đường dây 220 kV',tba500:'Trạm biến áp 500 kV',tba220:'Trạm biến áp 220 kV',plant:'Nhà máy điện',
+  fo_lt:'Cáp quang liên tỉnh',fo_qg:'Cáp quang quốc gia',fo_qt:'Cáp quang biển quốc tế',tt_vt:'Trung tâm viễn thông',tt_bc:'Trung tâm bưu chính',tt_vet:'Trạm vệ tinh',tt_dl:'Trung tâm dữ liệu',tt_cns:'Khu công viên phần mềm, công nghệ số',
+  basin:'Lưu vực thoát nước mưa',pump:'Trạm bơm tiêu',divide:'Đường phân lưu vực chính',culvert:'Cống hộp thoát nước mưa chính',dyke:'Đê (quy hoạch)',
+  wwtp:'Trạm xử lý nước thải',wtp:'Khu xử lý chất thải rắn',wts:'Trạm trung chuyển chất thải rắn',cem:'Nghĩa trang'};
+const HTPT={th:'Nhiệt điện, điện khí',sol:'Điện mặt trời',hyd:'Thủy điện',waste:'Điện rác',bio:'Điện sinh khối',wind:'Điện gió'};
+const HTPC={th:'#d946ef',sol:'#f59e0b',hyd:'#06b6d4',waste:'#a8a29e',bio:'#84cc16',wind:'#22d3ee'};
+const HTST={ht:'Hiện trạng',qh:'Quy hoạch',dd:'Quy hoạch đợt đầu',dh:'Quy hoạch dài hạn'};
+/* nhóm hiển thị: [bản vẽ, tên nhóm, màu mẫu, các lớp] */
+const HTG={
+  e_line:['d10','Đường dây 500 kV, 220 kV','#ef4444',['ht-ln500','ht-ln500q','ht-ln220','ht-ln220q']],
+  e_sta:['d10','Trạm biến áp','#3b82f6',['ht-tba220','ht-tba500']],
+  e_pl:['d10','Nhà máy điện','#f59e0b',['ht-plant']],
+  t_fo:['d11','Cáp quang','#60a5fa',['ht-folt','ht-foqg','ht-foqt']],
+  t_pt:['d11','Viễn thông, bưu chính, dữ liệu','#22c55e',['ht-tt']],
+  w_bas:['d12','Lưu vực, đường phân lưu','#4ade80',['ht-divide','ht-basin']],
+  w_net:['d12','Trạm bơm, cống hộp, đê','#f0abfc',['ht-culvert','ht-dyke','ht-pump']],
+  u_ww:['d13','Trạm xử lý nước thải','#0ea5e9',['ht-wwtp']],
+  u_sw:['d14','Chất thải rắn, nghĩa trang','#d97706',['ht-cem','ht-wts','ht-wtp']]};
+const HTCLICK=['ht-plant','ht-tba500','ht-tba220','ht-tt','ht-basin','ht-pump','ht-wwtp','ht-wtp','ht-wts','ht-cem','ht-ln500','ht-ln500q','ht-ln220','ht-ln220q','ht-folt','ht-foqg','ht-foqt','ht-culvert','ht-dyke','ht-divide'];
+function htAdd(d,data){
+  if(map.getSource('ht_'+d))return;map.addSource('ht_'+d,{type:'geojson',data});
+  const K=k=>['==',['get','k'],k],A=(...c)=>['all',...c],B=map.getLayer('pole-pulse')?'pole-pulse':undefined;
+  const L=(id,f,p,dash)=>map.addLayer({id,type:'line',source:'ht_'+d,filter:f,layout:{visibility:'none','line-cap':dash?'butt':'round','line-join':'round'},paint:Object.assign({'line-opacity':.95},p,dash?{'line-dasharray':dash}:{})},B);
+  const C=(id,f,col,r,minz,hollow)=>map.addLayer({id,type:'circle',source:'ht_'+d,filter:f,minzoom:minz||0,layout:{visibility:'none'},paint:{
+    'circle-radius':HTZ(r*.7,r,r*1.5),'circle-color':hollow?['case',['==',HTQH,1],'rgba(255,255,255,.92)',col]:col,
+    'circle-stroke-color':hollow?col:'rgba(255,255,255,.9)','circle-stroke-width':hollow?['case',['==',HTQH,1],2,1.2]:1.2}},B);
+  if(d==='d10'){
+    L('ht-ln500',A(K('ln500'),['==',['get','st'],'ht']),{'line-color':'#ef4444','line-width':HTZ(1.6,2.6,4)});
+    L('ht-ln500q',A(K('ln500'),['!=',['get','st'],'ht']),{'line-color':'#ef4444','line-width':HTZ(1.6,2.6,4)},[2.2,1.4]);
+    L('ht-ln220',A(K('ln220'),['==',['get','st'],'ht']),{'line-color':'#3b82f6','line-width':HTZ(1.1,1.9,3)});
+    L('ht-ln220q',A(K('ln220'),['!=',['get','st'],'ht']),{'line-color':'#3b82f6','line-width':HTZ(1.1,1.9,3)},[2.2,1.4]);
+    C('ht-tba220',K('tba220'),'#3b82f6',4.5,0,1);C('ht-tba500',K('tba500'),'#ef4444',6,0,1);
+    C('ht-plant',K('plant'),['match',['get','t'],...Object.entries(HTPC).flat(),'#f59e0b'],5);
+  }else if(d==='d11'){
+    L('ht-folt',K('fo_lt'),{'line-color':'#60a5fa','line-width':HTZ(1.2,2,3)},[3,1.5]);
+    L('ht-foqg',K('fo_qg'),{'line-color':'#d946ef','line-width':HTZ(1.4,2.2,3.4)},[4,1.5,.6,1.5]);
+    L('ht-foqt',K('fo_qt'),{'line-color':'#f87171','line-width':HTZ(1.4,2.2,3.4)},[4,1.5,.6,1.5]);
+    C('ht-tt',['in',['get','k'],['literal',['tt_vt','tt_bc','tt_vet','tt_dl','tt_cns']]],['match',['get','k'],'tt_vt','#38bdf8','tt_bc','#2dd4bf','tt_vet','#a78bfa','tt_dl','#22c55e','#8b5cf6'],4.5);
+  }else if(d==='d12'){
+    L('ht-divide',K('divide'),{'line-color':'#4ade80','line-width':HTZ(1.4,2.2,3.2)},[3,1.2,.8,1.2]);
+    L('ht-culvert',K('culvert'),{'line-color':'#f0abfc','line-width':HTZ(1.4,2.4,3.6)});
+    L('ht-dyke',K('dyke'),{'line-color':'#fb923c','line-width':HTZ(1.8,2.8,4)});
+    C('ht-pump',K('pump'),'#22c55e',4.5,0,1);
+    C('ht-basin',K('basin'),'#38bdf8',8);
+  }else if(d==='d13'){C('ht-wwtp',K('wwtp'),'#0ea5e9',5)}
+  else if(d==='d14'){C('ht-cem',K('cem'),'#94a3b8',4,0,1);C('ht-wts',K('wts'),'#facc15',3.5,0,1);C('ht-wtp',K('wtp'),'#d97706',6,0,1)}
+  const own=HTCLICK.filter(x=>map.getLayer(x)&&HT.src[x]===undefined);own.forEach(id=>{HT.src[id]=d;
+    map.on('mousemove',id,e=>{map.getCanvas().style.cursor='pointer';const p=e.features[0].properties;showTip(e.originalEvent.clientX,e.originalEvent.clientY,(p.n||HTT[p.k]||'')+' · bấm để xem')});
+    map.on('mouseleave',id,()=>{map.getCanvas().style.cursor='';hideTip()})});
+}
+function htLoad(d){if(HT['p'+d])return HT['p'+d];
+  return HT['p'+d]=fetch('gis/d5/'+d+'.geojson').then(r=>r.json()).then(data=>{HT['j'+d]=data;const go=()=>{try{htAdd(d,data);htSync()}catch(e){map.once('idle',go)}};go()}).catch(e=>{HT['p'+d]=null})}
+function htSync(){if(!map||!map.getStyle)return;Object.entries(HTG).forEach(([g,[d,,,ids]])=>{const on=HT.want.has(d)&&!HT.off.has(g);ids.forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')})});wake&&wake()}
+function htShow(ds){HT.want=new Set(ds);HT.off.clear();ds.forEach(htLoad);htSync()}
+function htOff(){if(!HT.want.size)return;HT.want.clear();htSync();HT.pop&&HT.pop.remove()}
+function htLegend(ds,note){const gs=Object.entries(HTG).filter(([,v])=>ds.includes(v[0]));
+  return `<h4>Trên bản đồ: vẽ lại từ bản vẽ ${ds.map(d=>d.slice(1)).join(', ')}</h4><div class="chips htc">${gs.map(([g,v])=>`<button data-htg="${g}" aria-pressed="${!HT.off.has(g)}"><i style="background:${v[2]}"></i>${esc(v[1])}</button>`).join('')}</div>
+  <p class="htn">${note||''}Nét liền, chấm đặc là hiện trạng; nét đứt, chấm rỗng là quy hoạch. Vị trí lấy theo bản vẽ quy hoạch nên chỉ gần đúng. Bấm vào từng đối tượng để xem tên và thông số.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-htg]');if(!b)return;const g=b.dataset.htg;HT.off.has(g)?HT.off.delete(g):HT.off.add(g);b.setAttribute('aria-pressed',!HT.off.has(g));htSync()});
+function htClick(e){const ids=HTCLICK.filter(x=>map.getLayer(x)&&map.getLayoutProperty(x,'visibility')==='visible');if(!ids.length)return false;
+  const T=narrow()?14:7,f=map.queryRenderedFeatures([[e.point.x-T,e.point.y-T],[e.point.x+T,e.point.y+T]],{layers:ids})[0];if(!f)return false;
+  const p=f.properties,rows=[];const R=(a,b)=>rows.push(`<tr><td>${a}</td><td>${b}</td></tr>`);
+  let t=HTT[p.k]||'';if(p.k==='plant'&&p.t)t=HTPT[p.t]||t;
+  if(p.st&&HTST[p.st]&&p.k!=='plant')R('Tình trạng',HTST[p.st]);
+  if(p.cap)R('Công suất',fmt(+p.cap,0)+' m³/ngày đêm');
+  if(p.area)R('Diện tích',esc(p.area));if(p.elev)R('Cao độ nền',esc(p.elev));if(p.out)R('Hướng thoát nước',esc(p.out));
+  if(p.qd)R('Ghi chú',esc(p.qd));if(p.note)R('Ghi chú',esc(p.note));
+  if(p.approx||p.nopos)R('Vị trí','gần đúng (ước theo bản vẽ)');
+  const name=p.n||t;const src={d10:'10',d11:'11',d12:'12',d13:'13',d14:'14'}[HT.src[f.layer.id]]||'';
+  HT.pop&&HT.pop.remove();
+  HT.pop=new maplibregl.Popup({closeButton:true,maxWidth:'300px',className:'htpop',offset:10}).setLngLat(f.geometry.type==='Point'?f.geometry.coordinates:e.lngLat)
+    .setHTML(`<b>${esc(name)}</b>${p.n?`<small>${esc(t)}</small>`:''}${rows.length?`<table>${rows.join('')}</table>`:''}<em>Theo bản vẽ quy hoạch số ${src} (QĐ 7308)</em>`).addTo(map);
+  return true}
+function waterCard(){htShow(['d12']);
   card('Thích ứng với nước','Chống ngập, thủy lợi, biến đổi khí hậu',MET([['≥ 40%','Nước mưa giữ, thấm tại chỗ ở khu mới (2031–2050)'],['− 50%','Thiệt hại do ngập lụt (đến 2030)'],['7','Tiểu vùng kiểm soát ngập ở khu trung tâm'],['2045','Mục tiêu phát thải ròng bằng 0']])+
   `<p>QĐ 7308 chuyển từ tư duy “chống ngập” sang “thích ứng với nước”: chọn giải pháp theo từng lưu vực, kết hợp công trình, phi công trình và giải pháp dựa vào thiên nhiên.</p>
   <ul class="pts"><li>Khu trung tâm chia 7 tiểu vùng kiểm soát ngập: Bắc, Tây, Nam I, Nam II, Nhiêu Lộc – Thị Nghè, Tân Hóa – Lò Gốm, Tàu Hũ – Bến Nghé.</li>
@@ -3343,24 +3431,24 @@ function waterCard(){ovScene(['12']);
   <li>Đô thị bọt biển: 100% khu phát triển mới và 60% đô thị hiện hữu sau chỉnh trang tự giữ, thấm và tuần hoàn tối thiểu 40% lượng nước mưa.</li>
   <li>Khu đô thị mới, khu công nghiệp dành 5–10% diện tích cho hồ điều tiết, không gian xanh thấm nước; giữ lại, khôi phục tối thiểu 30% vùng trũng tự nhiên ở Nam Bình Chánh, Nhà Bè, Cần Giờ.</li>
   <li>Cần Giờ thích ứng linh hoạt với ngập, giữ cấu trúc sinh thái rừng ngập mặn; dải cây xanh, không gian trữ nước dọc sông Sài Gòn, Đồng Nai, Nhà Bè.</li></ul>
-  <h4>Bản vẽ gốc chồng lên bản đồ</h4>${ovPick(['12','13'])}${DWB('12')}
+  ${htLegend(['d12'],'Mỗi chấm xanh lớn là một lưu vực thoát nước mưa (bấm để xem diện tích, cao độ nền, hướng thoát). ')}<h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['12','13'])}${DWB('12')}
   <div class="src">Nguồn: ${SRC_QD}, tr.59–62 (cao độ nền, thoát nước, chống ngập, thủy lợi) và tr.71–72 (phòng, chống thiên tai, biến đổi khí hậu).</div>`,'URB');bindAll()}
-function utilCard(){ovScene(['13','14']);
+function utilCard(){htShow(['d13','d14']);
   card('Hạ tầng môi trường','Cấp nước, nước thải, chất thải rắn, nghĩa trang',MET([['3','Vùng cấp nước liên thông'],['80%','Nước thải sinh hoạt được xử lý (2050)'],['> 90%','Rác tái chế, thu hồi năng lượng'],['7','Khu xử lý chất thải rắn tập trung']])+
   `<ul class="pts"><li>Cấp nước theo 3 vùng: trung tâm, phía Bắc (Bình Dương trước sắp xếp), phía Đông Nam (Bà Rịa – Vũng Tàu trước sắp xếp), chia sẻ nguồn nước giữa các vùng.</li>
   <li>Thu gom, xử lý nước thải sinh hoạt đạt 70% năm 2030 và 80% năm 2050; nước thải y tế, công nghiệp đạt 100%.</li>
   <li>100% chất thải rắn sinh hoạt đô thị được thu gom, xử lý; trên 90% tái chế, xử lý công nghệ mới, thu hồi năng lượng; chôn lấp hợp vệ sinh không quá 10%.</li>
   <li>7 khu xử lý tập trung: Khu Công nghệ Môi trường Xanh tại xã Tân Long, Tây Ninh (cấp quốc gia); Tây Bắc; Đa Phước; Nam Bình Dương; Tân Long (xã An Long); Bình Mỹ; Tóc Tiên (có nhà máy đốt rác phát điện).</li>
   <li>Mạng lưới phòng cháy, chữa cháy bố trí theo phân bố dân cư, nguy cơ cháy nổ và thời gian tiếp cận.</li></ul>
-  <h4>Bản vẽ gốc chồng lên bản đồ</h4>${ovPick(['13','14'])}${DWB('13')}${DWB('14')}
+  ${htLegend(['d13','d14'],'Bản vẽ 13 có 50 trạm xử lý nước thải; trạm Phú Giáo 02 (5.000 m³/ngày đêm) không xác định được vị trí nên chưa chấm lên bản đồ. ')}<h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['13','14'])}${DWB('13')}${DWB('14')}
   <div class="src">Nguồn: ${SRC_QD}, tr.62–65 (cấp nước, phòng cháy chữa cháy, thoát nước thải, chất thải rắn, nghĩa trang).</div>`);bindAll()}
-function energyCard(){ovScene(['10','11']);
+function energyCard(){htShow(['d10','d11']);
   card('Năng lượng và hạ tầng số','Điện xanh, lưới thông minh, trung tâm dữ liệu',MET([['10','Vùng phụ tải điện'],['LNG','Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4'],['~100%','Dân số được phủ sóng băng rộng di động'],['40 ha','Trung tâm dữ liệu quốc gia 3 (Long Sơn)']])+
   `<ul class="pts"><li>Chuyển dịch sang năng lượng xanh, phát thải thấp: năng lượng tái tạo, LNG, hydrogen, hệ thống lưu trữ năng lượng (BESS), lưới điện thông minh.</li>
   <li>Cải tạo, xây mới lưới truyền tải 500 kV, 220 kV, 110 kV; từng bước ngầm hóa đường dây 220 kV, 110 kV trong khu đô thị tập trung.</li>
   <li>Cấp xăng dầu, khí đốt hiện đại, an toàn, có dự phòng; chiếu sáng đô thị hiệu suất cao, điều khiển thông minh.</li>
   <li>Phổ cập 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; thu hút trung tâm dữ liệu tối thiểu chuẩn Tier 3.</li></ul>
-  <h4>Bản vẽ gốc chồng lên bản đồ</h4>${ovPick(['10','11'])}${DWB('10')}${DWB('11')}
+  ${htLegend(['d10','d11'],'Mạng cáp quang nội hạt (dày đặc dọc các trục đường) không vẽ lại, xem trong bản vẽ gốc 11. ')}<h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['10','11'])}${DWB('10')}${DWB('11')}
   <div class="src">Nguồn: ${SRC_QD}, tr.65–67 (cấp điện, năng lượng, chiếu sáng, bưu chính, viễn thông, hạ tầng số).</div>`,'dc3');bindAll()}
 function underCard(){
   card('Không gian ngầm và tầm thấp','Ba tầng ngầm, ga ngầm và bầu trời cho UAV',MET([['3','Tầng ngầm: nông, sâu, rất sâu'],['400 m','Bán kính quy hoạch quanh ga ngầm'],['6','Trung tâm không gian ngầm chính'],['< 3.000 m','Không gian tầm thấp cho UAV']])+
@@ -3913,7 +4001,7 @@ if('caches' in window&&!offInfo())caches.has(OFFC).then(h=>{if(h&&!offInfo()){tr
 const offUse=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>e.usage||0).catch(()=>0):Promise.resolve(0);
 async function offList(){
   const F=new Set(['./','manifest.webmanifest','icon-192.png','icon-512.png','favicon-32.png','img/brand/emblem.webp','img/brand/logo.webp','img/brand/logo-light.webp',
-    'gis/wards.geojson','gis/zones.geojson','gis/city.geojson','gis/provinces.geojson',...['cross','extra','gaps','links','local07','nodes07','rail08','road07','stations08','water08'].map(n=>'gis/d5/'+n+'.geojson'),
+    'gis/wards.geojson','gis/zones.geojson','gis/city.geojson','gis/provinces.geojson',...['cross','extra','gaps','links','local07','nodes07','rail08','road07','stations08','water08','d10','d11','d12','d13','d14'].map(n=>'gis/d5/'+n+'.geojson'),
     ...['space-now','space-fut','road-now','road-fut','rail-fut'].map(n=>'img/mir/'+n+'.webp'),'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js',STYLES[0]]);
   Object.values(IMG).forEach(m=>F.add('img/'+m[0]+'.jpg'));CH.forEach(c=>F.add('img/'+c.img+'.jpg'));Object.keys(DW).forEach(n=>F.add('dwg/'+n+'s.jpg'));
   /* những gì trang đã dùng (phông chữ, thư viện, ảnh vừa xem) cũng được giữ lại */
