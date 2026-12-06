@@ -3612,8 +3612,10 @@ function thBase(id,type){
   if(id==='building-top')return [['fill-color','#e8ecf0']];
   if(type==='symbol')return [['text-color','#334155'],['text-halo-color','rgba(255,255,255,.95)']];
   return []}
-function applyMapTheme(){if(!map||!map.getStyle||!map.isStyleLoaded())return;thRestore();
-  if(THEME.t==='light'){(map.getStyle().layers||[]).forEach(l=>{if(BASE_IDS.includes(l.id))thBase(l.id,l.type).forEach(([p,v])=>thKeep(l.id,p,v))});
+/* đổi màu bản đồ theo giao diện sáng/tối. Không chờ map.isStyleLoaded(): hàm đó trả về false khi các lớp dữ liệu
+   vừa thêm còn đang nạp (đúng lúc mở trang), làm bản đồ giữ màu tối trong khi khung đã sáng */
+function applyMapTheme(){if(!map||!BMREADY)return;thRestore();
+  if(THEME.t==='light'){BASE_IDS.forEach(id=>{const l=map.getLayer(id);if(l)thBase(id,l.type).forEach(([p,v])=>thKeep(id,p,v))});
     thKeep('land','fill-color','#f3f5f8');thKeep('ward-line','line-color','#3b4f63');thKeep('prov-line','line-color','#5b6b7b');thKeep('city-line','line-color','#0284c7');thKeep('city-glow','line-opacity',.18);
     thKeep('metro-case','line-color','#ffffff');thKeep('rings','line-color','#64748b');thKeep('sat-links','line-color','#0891b2')}
   try{bldColor()}catch(e){}SL.mc&&SL.mc.clear();slKick(true)}
