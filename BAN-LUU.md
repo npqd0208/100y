@@ -1,14 +1,13 @@
 # Bản lưu để khôi phục
 
-Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (vẽ lại mạng đường, sửa giao diện sáng):
+Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (vẽ lại hạ tầng kỹ thuật từ bản vẽ 10–14, bảng Hiện tại ↔ Tương lai có số đếm, sơ đồ có vòng quét, thẻ cảnh đánh số theo chương):
 
 | Tệp | Phiên bản | Commit trên `main` |
 |---|---|---|
-| `index-ban-luu-1.html` | Bản ngay trước (màn mở đầu mượt hơn) | `a8c3083` |
-| `index-ban-luu-2.html` | Bản trước đó nữa (sơ đồ Toàn cảnh dạng bánh xe, màn mở đầu cũ) | `d20a71d` |
+| `index-ban-luu-1.html` | Bản ngay trước (mạng đường vẽ lại liền nét, sửa nền tối ở giao diện sáng) | `347c48b` |
+| `index-ban-luu-2.html` | Bản trước đó nữa (màn mở đầu mượt hơn) | `a8c3083` |
 
-Lần cập nhật này còn thay dữ liệu đường trong `gis/d5/` (đường chính, đường đô thị, đường thủy, đường sắt, trục liên kết).
-Muốn trả cả dữ liệu đường về như cũ thì chạy thêm `git checkout a8c3083 -- gis/d5/` trong các lệnh bên dưới.
+Lần cập nhật này thêm 5 tệp dữ liệu mới trong `gis/d5/` (`d10`…`d14.geojson`); bản lưu 1 không dùng đến chúng nên để nguyên cũng không sao.
 
 ## Cách khôi phục
 
@@ -20,7 +19,7 @@ Muốn trả cả dữ liệu đường về như cũ thì chạy thêm `git che
 
 ```bash
 git checkout main
-git checkout a8c3083 -- index.html sw.js gis/d5/
+git checkout 347c48b -- index.html sw.js
 git commit -m "Khôi phục bản lưu 1"
 git push origin main
 ```
