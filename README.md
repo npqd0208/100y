@@ -73,8 +73,10 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **Trình chiếu** | Tự chạy lần lượt qua các cảnh, có thanh tiến trình; phù hợp để trình bày trong cuộc họp |
 | **Hiểu nhanh** | 9 chương ngắn giải thích quy hoạch 100 năm cho người chưa có chuyên môn |
 | **Sơ đồ tư duy** | Toàn cảnh 3 tầng (Nền tảng → Phát triển → Thực hiện), 8 nhánh đánh số thống nhất; bấm một ô để mở các mục bên trong; xem thêm dạng thẻ, sơ đồ nhánh hoặc danh sách |
-| **Hiện tại ↔ Tương lai** | Đặt số liệu đã công bố của TP.HCM (ghi nguồn, năm) cạnh mục tiêu QĐ 7308 cho 2030, 2050, 2075; kéo thanh so sánh hai bản vẽ chính thức hiện trạng và định hướng (không gian, đường bộ, đường sắt – thủy – hàng không) |
+| **Hiện tại ↔ Tương lai** | Đặt số liệu đã công bố của TP.HCM (ghi nguồn, năm) cạnh mục tiêu QĐ 7308. Bấm tab 2030, 2050 hoặc 2075+ để số và thanh tỷ lệ chạy tới mốc đó; lăn xuống, các hàng hiện dần và giữ nguyên năm đang chọn. Có thêm chế độ kéo thanh so sánh hai bản vẽ chính thức hiện trạng và định hướng (không gian, đường bộ, đường sắt – thủy – hàng không) |
 | **Dòng thời gian 2030 → 2125** | Dân số, GRDP, tỷ lệ đô thị hóa và hệ thống đô thị thay đổi theo từng mốc |
+| **Hạ tầng kỹ thuật** | Năng lượng, hạ tầng số, thoát nước mưa, nước thải, chất thải rắn và nghĩa trang được vẽ lại từ bản vẽ 10–14 thành lớp bản đồ: mỗi loại công trình một hình, một màu; bấm vào để xem tên, công suất, tình trạng |
+| **Chú giải hạ tầng** | Nằm ở tab Chú giải của khung trái. Bấm tên một loại để làm nổi loại đó, các loại khác mờ đi; công tắc bật / tắt từng loại; nút Bật hết, Tắt hết |
 | **25 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
 
 ### Trải nghiệm bản đồ
@@ -85,6 +87,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **3 nền bản đồ** | Nền quy hoạch, bản đồ đường phố hiện tại, ảnh vệ tinh; dựng khối nhà cao tầng 3D |
 | **Vòng xoay 360°** | Nắm và kéo để xoay bản đồ theo mọi hướng, kim la bàn luôn chỉ hướng Bắc |
 | **Chi tiết theo mức phóng** | Nhìn rộng thấy cấu trúc tổng thể; phóng to thấy tên đường, sông, công viên |
+| **Bấm lại để bỏ chọn** | Bấm một phường, xã hay tỉnh để nâng lên và xem thông tin; bấm lần nữa để hạ xuống |
 | **Bấm là thấy tuyến** | Chọn một tuyến, ga hay cảng là cả hành lang sáng lên với hiệu ứng dòng chảy |
 | **Vị trí của tôi** | Cho biết bạn đang ở phường nào, thuộc vùng nào, cách ga metro, cực động lực, vành đai bao xa |
 | **Tìm kiếm** | Tra nhanh phường, xã, cảng, ga, vùng quy hoạch |
@@ -92,54 +95,54 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 
 ## 22 cảnh trình bày
 
-Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến từng hệ thống hạ tầng. Mỗi cảnh mở đầu bằng một đoạn tóm tắt bằng lời thường; các thuật ngữ chuyên môn có giải nghĩa khi rê chuột hoặc chạm vào.
+Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến từng hệ thống hạ tầng. Mỗi cảnh đánh số theo chương (1.1, 1.2 … 5.4), trùng với số trên thẻ cảnh ở thanh dưới bản đồ. Mỗi cảnh mở đầu bằng một đoạn tóm tắt bằng lời thường; các thuật ngữ chuyên môn có giải nghĩa khi rê chuột hoặc chạm vào.
 
 **Chương 1 · Tổng quan**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 1 | Tổng quan quy hoạch | Siêu đô thị đa cực, cấu trúc 5 · 5 · 5 · 10 |
-| 2 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
-| 3 | Phường, xã, đặc khu | 113 phường, 54 xã, 1 đặc khu |
-| 4 | Lộ trình 100 năm | Chỉ tiêu theo từng mốc đến năm 2125 |
+| 1.1 | Tổng quan quy hoạch | Siêu đô thị đa cực, cấu trúc 5 · 5 · 5 · 10 |
+| 1.2 | Vùng liên kết | TP.HCM và 4 tỉnh trong phạm vi nghiên cứu |
+| 1.3 | Phường, xã, đặc khu | 113 phường, 54 xã, 1 đặc khu |
+| 1.4 | Lộ trình 100 năm | Chỉ tiêu theo từng mốc đến năm 2125 |
 
 **Chương 2 · Cấu trúc không gian**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 5 | Vùng quản trị phát triển | 10 vùng ghép từ 168 phường, xã, đặc khu |
-| 6 | Cực động lực | Tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế |
-| 7 | Trung tâm vệ tinh | Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên |
-| 8 | Hệ liên kết chiến lược | Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng, xanh – xanh dương |
-| 9 | Không gian biển | Chuỗi Cần Giờ – Gành Rái – Cái Mép – Thị Vải – Long Sơn – Vũng Tàu – Long Hải – Hồ Tràm – Côn Đảo |
-| 10 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
+| 2.1 | Vùng quản trị phát triển | 10 vùng ghép từ 168 phường, xã, đặc khu |
+| 2.2 | Cực động lực | Tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế |
+| 2.3 | Trung tâm vệ tinh | Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên |
+| 2.4 | Hệ liên kết chiến lược | Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng, xanh – xanh dương |
+| 2.5 | Không gian biển | Chuỗi Cần Giờ – Gành Rái – Cái Mép – Thị Vải – Long Sơn – Vũng Tàu – Long Hải – Hồ Tràm – Côn Đảo |
+| 2.6 | Đặc khu Côn Đảo | Đảo xanh, di sản, sân bay cấp 4E |
 
 **Chương 3 · Đô thị và dân cư**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 11 | Hệ thống đô thị | Các đô thị lên loại 2 sau năm 2030 |
-| 12 | Mật độ dân số 3D | Ước tính từ dân số và diện tích các vùng |
-| 13 | Kiến trúc cảnh quan | 8 phân vùng cảnh quan, 5 vành đai, 4 hành lang đặc trưng |
-| 14 | Dự án và khu chức năng | Trung tâm tài chính quốc tế, trung tâm dữ liệu quốc gia, các dự án lớn |
+| 3.1 | Hệ thống đô thị | Các đô thị lên loại 2 sau năm 2030 |
+| 3.2 | Mật độ dân số 3D | Ước tính từ dân số và diện tích các vùng |
+| 3.3 | Kiến trúc cảnh quan | 8 phân vùng cảnh quan, 5 vành đai, 4 hành lang đặc trưng |
+| 3.4 | Dự án và khu chức năng | Trung tâm tài chính quốc tế, trung tâm dữ liệu quốc gia, các dự án lớn |
 
 **Chương 4 · Giao thông và logistics**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 15 | Đường sắt đô thị 2050 | 18 tuyến MRT, mạng LRT, cao tốc và vành đai |
-| 16 | Cửa ngõ và hướng biển | Cảng Cần Giờ, Cái Mép – Thị Vải, sân bay Long Thành |
-| 17 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
-| 18 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
+| 4.1 | Đường sắt đô thị 2050 | 18 tuyến MRT, mạng LRT, cao tốc và vành đai |
+| 4.2 | Cửa ngõ và hướng biển | Cảng Cần Giờ, Cái Mép – Thị Vải, sân bay Long Thành |
+| 4.3 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
+| 4.4 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
 
 **Chương 5 · Hạ tầng và môi trường**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 19 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
-| 20 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
-| 21 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
-| 22 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
+| 5.1 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
+| 5.2 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
+| 5.3 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
+| 5.4 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
 
 ## Nội dung bản đồ
 
@@ -191,6 +194,24 @@ Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến 
 
 </details>
 
+<details>
+<summary><b>Hạ tầng kỹ thuật (bản vẽ 10–14)</b></summary>
+<br>
+
+Biểu tượng đặc, nét liền là hiện trạng; biểu tượng rỗng (nền trắng, viền màu), nét đứt là quy hoạch.
+
+| Bản vẽ | Cảnh | Nội dung trên bản đồ |
+|---|---|---|
+| 10 · Năng lượng | 5.3 | 18 trạm biến áp 500 kV, 59 trạm 220 kV; nhà máy nhiệt điện – điện khí LNG, điện mặt trời, điện gió, thủy điện, điện rác, điện sinh khối (67 nhà máy); đường dây 500 kV và 220 kV |
+| 11 · Hạ tầng số | 5.3 | Trung tâm dữ liệu, khu công viên phần mềm – công nghệ số, trung tâm viễn thông, trạm vệ tinh, trung tâm bưu chính (309 điểm, 226 điểm có tên đọc từ bản vẽ); cáp quang liên tỉnh, quốc gia, cáp quang biển quốc tế |
+| 12 · Thoát nước mưa | 5.1 | 15 lưu vực kèm diện tích, cao độ nền, hướng thoát; 34 trạm bơm tiêu; đường phân lưu vực, cống hộp chính, đê quy hoạch |
+| 13 · Nước thải | 5.2 | 49 trên 50 trạm xử lý nước thải, kèm công suất |
+| 14 · Chất thải rắn, nghĩa trang | 5.2 | 11 khu xử lý chất thải rắn, 69 trạm trung chuyển, 37 nghĩa trang |
+
+Giới hạn: mạng cáp quang nội hạt (dày đặc dọc các trục đường) không vẽ lại, xem trong bản vẽ gốc 11. Trạm xử lý nước thải Phú Giáo 02 (5.000 m³/ngày đêm) có trong bảng của bản vẽ 13 nhưng không xác định được vị trí nên chưa chấm lên bản đồ. Vị trí lấy theo bản vẽ quy hoạch nên chỉ gần đúng.
+
+</details>
+
 ## Nguồn dữ liệu và độ tin cậy
 
 | Nguồn | Nội dung sử dụng |
@@ -222,6 +243,7 @@ Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến 
 | Xếp nhãn | Bộ xếp nhãn riêng trên canvas: tránh chồng, đường dẫn, gom nhóm, chuyển động 60 khung hình/giây |
 | Dữ liệu | GeoJSON (WGS84 · EPSG:4326); bản vẽ gốc dạng ô ảnh WebP z8–12 |
 | Giao diện | HTML, CSS, JavaScript thuần, không phụ thuộc framework |
+| Phông chữ | Inter cho nội dung và số liệu, Playfair Display cho tiêu đề lớn; cả hai có đủ bộ dấu tiếng Việt |
 | Ngoại tuyến | Service Worker lưu đệm dữ liệu và ô bản đồ |
 | Hạ tầng | Cloudflare Pages: CDN toàn cầu, HTTPS |
 
@@ -237,11 +259,14 @@ manifest.webmanifest  Cấu hình cài đặt dạng ứng dụng
 _headers, _redirects  Chính sách bộ nhớ đệm và đường dẫn trên Cloudflare
 gis/                  Ranh thành phố, vùng quy hoạch, phường xã, tỉnh lân cận
 gis/d5/               Hạ tầng số hóa: đường bộ, đường sắt, nhà ga, đường thủy, nút giao,
-                      cầu hầm, luồng, cảng, depot, logistics, hệ liên kết chiến lược
+                      cầu hầm, luồng, cảng, depot, logistics, hệ liên kết chiến lược;
+                      d10–d14: hạ tầng kỹ thuật vẽ lại từ bản vẽ 10–14
 data/                 Điểm, vùng, chỉ tiêu quy hoạch
 ov/                   Ô ảnh bản vẽ gốc nắn chỉnh
 dwg/                  Ảnh các bản vẽ quy hoạch
 img/                  Ảnh phối cảnh, ảnh hiện trạng trích từ hồ sơ
+index-ban-luu-1.html  Hai bản lưu liền trước lần cập nhật gần nhất, để khôi phục nhanh
+index-ban-luu-2.html  (cách khôi phục xem BAN-LUU.md; trên web bị chặn truy cập công khai)
 ```
 
 </details>
