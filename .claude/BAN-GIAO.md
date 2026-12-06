@@ -29,7 +29,7 @@ E-map Quy hoạch tổng thể TP.HCM 2025–2050 (QĐ 7308/QĐ-UBND), https://1
 - Bảng "Hiện tại ↔ Tương lai": `openMir`, `mirSet(hz,dur)`, `mirCount`, `mirObs` (hàng hiện dần khi cuộn, KHÔNG chạy số); số chỉ chạy khi bấm tab năm. Mặc định mở ở 2050.
 - Sơ đồ tổng quan (hub): `hbIntro` vòng quét, các nhánh hiện lần lượt; bong bóng cao cố định 80px để rê chuột không làm nhảy bố cục.
 - Phông: Inter (nội dung, số) + Playfair Display (tiêu đề lớn: `.info .hd>h3`, `.mir-tt h2`, `.hb-ttl h3`…), tải từ Google Fonts.
-- `sw.js`: tăng `const V` (hiện `v21`) mỗi lần deploy để trình duyệt lấy bản mới; danh sách precache gồm `gis/d5/d10–d14.geojson`.
+- `sw.js`: tăng `const V` (hiện `v22`) mỗi lần deploy để trình duyệt lấy bản mới; danh sách precache gồm `gis/d5/d10–d14.geojson`.
 
 ## Dữ liệu
 - `gis/d5/`: hạ tầng số hóa. `d10` năng lượng, `d11` hạ tầng số, `d12` thoát nước mưa, `d13` nước thải (49/50 trạm; Phú Giáo 02 không rõ vị trí),
@@ -53,7 +53,8 @@ E-map Quy hoạch tổng thể TP.HCM 2025–2050 (QĐ 7308/QĐ-UBND), https://1
   Đã kiểm tra tự động bằng Playwright + MapLibre thật (WebGL phần mềm): 22 cảnh, chú giải, khung thông tin, 209 bảng (168 phường xã,
   5 tỉnh, 36 điểm), so sánh, sơ đồ tư duy 4 chế độ, bản vẽ, câu chuyện, tìm kiếm, máy tính và điện thoại, `classic.html`: không còn lỗi JS.
   Lưu ý khi tự kiểm thử: khối script chính nằm trong `{…}` nên `const` như `SC`, `map` không truy cập được từ ngoài; đặt `window.__EMAP_DEV=1` để qua lớp chống sao chép.
-- Bản lưu hiện tại: bản lưu 1 = `448e2aa`, bản lưu 2 = `1af5c47`.
+- Sửa tiếp: bảng Hiện tại ↔ Tương lai mở từ Sơ đồ tư duy, bấm "Trên bản đồ" / "Xem ngay trên bản đồ" bị sơ đồ che; nay `mirMap()` đóng sơ đồ rồi mới `cmpOn`.
+- Bản lưu hiện tại: bản lưu 1 = `1aafb97`, bản lưu 2 = `448e2aa`.
 
 ## Việc còn mở / cần để ý
 - Độ mượt trên máy thật: đã bỏ blur và tạm dừng hiệu ứng khi kéo bản đồ; nếu chủ repo còn thấy giật thì đo bằng DevTools Performance trên máy họ.

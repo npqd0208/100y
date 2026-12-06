@@ -4004,7 +4004,8 @@ function mirObs(){const R=$('#mirRows');if(MIR.io)MIR.io.disconnect();R.querySel
 function mirIntro(){clearTimeout(MIR.tq);(MIR.tqs||[]).forEach(clearTimeout);MIR.tqs=[];if(RM){mirSet('2075',0);return}
   $('#mirY').dataset.y='2025';const seq=[['2030',700,250],['2050',1500,1300],['2075',1500,0]];let t=200;
   seq.forEach(([h,d,hold])=>{MIR.tqs.push(setTimeout(()=>{if($('#mir').classList.contains('open'))mirSet(h,d)},t));t+=d+hold})}
-function mirView(v){if(v==='map'){closeMir();cmpOn(MIR.p);return}MIR.view=v;document.querySelectorAll('#mirTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function mirMap(){closeMir();if($('#mm').classList.contains('open'))closeMM();cmpOn(MIR.p)}
+function mirView(v){if(v==='map'){mirMap();return}MIR.view=v;document.querySelectorAll('#mirTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('#mirNum').hidden=v!=='num';$('#mirDw').hidden=v!=='dwg';$('#mirHz').hidden=v!=='num';if(v==='dwg')mirPair(MIR.p,1)}
 function mirX(x){MIR.x=Math.max(0,Math.min(100,x));const C=$('#mirCmp');C.style.setProperty('--x',MIR.x+'%');const h=C.querySelector('.mir-hdl');h&&h.setAttribute('aria-valuenow',Math.round(MIR.x))}
 function mirPair(p,intro){MIR.p=p;const P=MIRP[p],C=$('#mirCmp');document.querySelectorAll('#mirPs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
@@ -4024,7 +4025,7 @@ function closeMir(){(MIR.tqs||[]).forEach(clearTimeout);$('#mir').classList.remo
   C.addEventListener('pointerdown',e=>{if(e.button)return;drag=1;C.classList.add('drag');try{C.setPointerCapture(e.pointerId)}catch(_){}mirX(pos(e))});
   C.addEventListener('pointermove',e=>{if(drag)mirX(pos(e))});const up=()=>{drag=0;C.classList.remove('drag')};C.addEventListener('pointerup',up);C.addEventListener('pointercancel',up);
   C.querySelector('.mir-hdl').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){mirX(MIR.x+(e.key==='ArrowLeft'?-4:4));e.preventDefault();e.stopPropagation()}});
-  $('#mirBtn').onclick=()=>openMir();$('#mirX').onclick=closeMir;$('#mirOnMap').onclick=()=>{closeMir();cmpOn(MIR.p)};
+  $('#mirBtn').onclick=()=>openMir();$('#mirX').onclick=closeMir;$('#mirOnMap').onclick=mirMap;
   document.querySelectorAll('#mirHz button').forEach(b=>b.onclick=()=>{(MIR.tqs||[]).forEach(clearTimeout);mirSet(b.dataset.h,1200)});
   document.querySelectorAll('#mirTabs button').forEach(b=>b.onclick=()=>mirView(b.dataset.v));
   document.querySelectorAll('#mirPs button').forEach(b=>b.onclick=()=>mirPair(b.dataset.p,0));
