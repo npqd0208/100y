@@ -400,6 +400,7 @@ html.ldop:not(.ldin) .bar,html.ldop:not(.ldin) .scenes{animation:none;opacity:0}
   padding:10px 13px;
 }
 .fut h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--acc2)}
+.stkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 6px;font-size:12px;color:var(--mute)}.stkey b{color:var(--tx,#e2e8f0);font-size:13px}
 .src{margin-top:14px;font-size:11px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;line-height:1.45}
 .warn{
   margin-top:12px;font-size:12px;color:#fcd38d;
@@ -811,6 +812,10 @@ button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-col
 /* nhãn loại ảnh, độ tin cậy */
 .tag{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(9,12,17,.86);border:1px solid var(--line);letter-spacing:.01em}
 .tag.real{color:#86efac;border-color:rgba(134,239,172,.4)}.tag.ill{color:#fcd38d;border-color:rgba(252,211,141,.4)}.tag.dwg{color:#7dd3fc;border-color:rgba(125,211,252,.4)}
+.cn-it .ci-n:empty{display:none}
+.cn-it[data-i="7"] .ci-t{display:none}
+.cn-it .ci-n:empty+.ci-t{margin-top:6px;font-size:21px;line-height:1.15;letter-spacing:-.015em;color:#fff}
+html[data-theme=light] .cn-it .ci-n:empty+.ci-t{color:#242424}
 .tile .tag{left:auto;right:6px;top:6px;font-size:9.5px;padding:1px 6px}
 .acc{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;margin:0 0 10px;border:1px solid}
 .acc i{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -2625,14 +2630,14 @@ const MK=[
   d:'Công nghiệp công nghệ cao, logistics, đô thị công nghiệp thế hệ mới; trung tâm thể thao phía Bắc.',li:['Sản xuất thông minh, công nghiệp xanh','Hạ tầng logistics đường bộ, đường sắt','Dự án lớn: TOD công nghiệp thông minh Bàu Bàng (bản vẽ 20)'],src:'QĐ 7308, tr.14'},
  {id:'sat5',t:'sat',n:'Bắc Tân Uyên',ll:[106.8529,11.1329],s:'Trung tâm vệ tinh',
   d:'Dịch vụ công nghiệp, logistics, giáo dục đại học và đô thị sinh thái ven sông Đồng Nai.',li:['Cảng, bến thủy, dịch vụ kỹ thuật','Công viên và không gian công cộng ven sông'],src:'QĐ 7308, tr.14. NQ 123 ghi “Tân Uyên – Bắc Tân Uyên”.'},
- {id:'tsn',t:'gate',ic:'i-plane',n:'Cảng hàng không quốc tế Tân Sơn Nhất',ll:[106.6519,10.8188],s:'Cửa ngõ hàng không',
+ {id:'tsn',t:'gate',ic:'i-plane',st:'now',n:'Cảng hàng không quốc tế Tân Sơn Nhất',ll:[106.6519,10.8188],s:'Cửa ngõ hàng không',
   d:'Cấp 4E, công suất thiết kế khoảng 50 triệu khách/năm đến 2030. Phấn đấu đến 2050 là một trong hai trung tâm trung chuyển hàng không quốc tế lớn nhất cả nước.',fu:{2030:'Công suất thiết kế ~50 triệu khách/năm.',2050:'Một trong hai đầu mối trung chuyển quốc tế lớn nhất cả nước.'},src:'QĐ 7308, tr.55'},
- {id:'lt',t:'gate',ic:'i-plane',n:'Cảng hàng không quốc tế Long Thành',ll:[107.0468,10.7675],s:'Cửa ngõ hàng không (tỉnh Đồng Nai)',
+ {id:'lt',t:'gate',ic:'i-plane',st:'soon',n:'Cảng hàng không quốc tế Long Thành',ll:[107.0468,10.7675],s:'Cửa ngõ hàng không (tỉnh Đồng Nai)',
   d:'Nằm ngoài ranh TP.HCM, là cảng hàng không trong khu vực có liên quan.',fu:{2030:'Giai đoạn 1: khoảng 25 triệu khách và 1,2 triệu tấn hàng/năm.',2035:'Năng lực khoảng 100 triệu khách và 5 triệu tấn hàng/năm.'},src:'QĐ 7308, tr.55'},
- {id:'cdap',t:'gate',ic:'i-plane',n:'Cảng hàng không Côn Đảo',ll:[106.6328,8.7319],s:'Sân bay · đặc khu Côn Đảo',d:'Đạt cấp 4E. Đến năm 2050 nâng công suất thiết kế lên 5 triệu khách/năm, phù hợp quy hoạch cảng hàng không toàn quốc và yêu cầu quốc phòng, an ninh.',fu:{2050:'Công suất thiết kế 5 triệu khách/năm, cấp 4E.'},src:'QĐ 7308, tr.55'},
- {id:'datdo',t:'gate',ic:'i-plane',n:'Sân bay chuyên dụng Đất Đỏ',ll:[107.362,10.497],s:'Sân bay chuyên dụng · cấp 4C, lưỡng dụng',d:'Sân bay chuyên dụng cấp 4C, sử dụng chung dân sự và quốc phòng (lưỡng dụng), phục vụ dải đô thị – du lịch biển phía Đông.',w:'Vị trí gần đúng (khu vực Lộc An – Láng Dài cũ, sai số 2–3 km). Ranh giới, quy mô do quy hoạch hệ thống cảng hàng không quốc gia xác định.',src:'QĐ 7308, tr.55'},
- {id:'gogang',t:'gate',ic:'i-plane',n:'Sân bay Gò Găng',ll:[107.103,10.418],s:'Sân bay trực thăng, UAV',d:'Phục vụ trực thăng, phương tiện bay không người lái (UAV), kinh tế tầm thấp và một số hoạt động kinh tế – xã hội khác.',w:'Vị trí gần đúng (đảo Gò Găng, khu vực Long Sơn – Vũng Tàu), sai số 1–2 km.',src:'QĐ 7308, tr.55; bản vẽ 25'},
- {id:'dautieng',t:'gate',ic:'i-plane',n:'Sân bay chuyên dụng khu vực Dầu Tiếng',ll:[106.392,11.300],s:'Sân bay chuyên dụng',d:'Sân bay chuyên dụng khu vực Dầu Tiếng. Ranh giới, quy mô, công suất sẽ được nghiên cứu cụ thể.',w:'Vị trí gần đúng: chỉ là điểm đại diện khu vực Dầu Tiếng, sai số có thể tới 5 km.',src:'QĐ 7308, tr.55'},
+ {id:'cdap',t:'gate',ic:'i-plane',st:'now',n:'Cảng hàng không Côn Đảo',ll:[106.6328,8.7319],s:'Sân bay · đặc khu Côn Đảo',d:'Đạt cấp 4E. Đến năm 2050 nâng công suất thiết kế lên 5 triệu khách/năm, phù hợp quy hoạch cảng hàng không toàn quốc và yêu cầu quốc phòng, an ninh.',fu:{2050:'Công suất thiết kế 5 triệu khách/năm, cấp 4E.'},src:'QĐ 7308, tr.55'},
+ {id:'datdo',t:'gate',ic:'i-plane',st:'plan',n:'Sân bay chuyên dụng Đất Đỏ',ll:[107.362,10.497],s:'Sân bay chuyên dụng · cấp 4C, lưỡng dụng',d:'Sân bay chuyên dụng cấp 4C, sử dụng chung dân sự và quốc phòng (lưỡng dụng), phục vụ dải đô thị – du lịch biển phía Đông.',w:'Vị trí gần đúng (khu vực Lộc An – Láng Dài cũ, sai số 2–3 km). Ranh giới, quy mô do quy hoạch hệ thống cảng hàng không quốc gia xác định.',src:'QĐ 7308, tr.55'},
+ {id:'gogang',t:'gate',ic:'i-plane',st:'plan',n:'Sân bay Gò Găng',ll:[107.103,10.418],s:'Sân bay trực thăng, UAV',d:'Phục vụ trực thăng, phương tiện bay không người lái (UAV), kinh tế tầm thấp và một số hoạt động kinh tế – xã hội khác.',w:'Vị trí gần đúng (đảo Gò Găng, khu vực Long Sơn – Vũng Tàu), sai số 1–2 km.',src:'QĐ 7308, tr.55; bản vẽ 25'},
+ {id:'dautieng',t:'gate',ic:'i-plane',st:'plan',n:'Sân bay chuyên dụng khu vực Dầu Tiếng',ll:[106.392,11.300],s:'Sân bay chuyên dụng',d:'Sân bay chuyên dụng khu vực Dầu Tiếng. Ranh giới, quy mô, công suất sẽ được nghiên cứu cụ thể.',w:'Vị trí gần đúng: chỉ là điểm đại diện khu vực Dầu Tiếng, sai số có thể tới 5 km.',src:'QĐ 7308, tr.55'},
  {id:'caimep',t:'gate',ic:'i-anchor',n:'Cụm cảng Cái Mép – Thị Vải',ll:[107.020,10.530],s:'Cửa ngõ hàng hải quốc tế',
   d:'Cảng cửa ngõ, trung chuyển quốc tế; tàu container 80.000–250.000 DWT. Hành lang Cái Mép – Thị Vải – vịnh Gành Rái kết nối sân bay Long Thành.',src:'QĐ 7308, tr.55–56'},
  {id:'cgport',t:'gate',ic:'i-anchor',n:'Cảng trung chuyển quốc tế Cần Giờ',ll:[106.9927,10.4983],dw:'08',s:'Cửa ngõ hàng hải quốc tế',
@@ -2653,10 +2658,10 @@ const MK=[
  {id:'ganhrai',t:'proj',ic:'i-wave',n:'Phát triển tích hợp vịnh Gành Rái',ll:[107.0193,10.3744],s:'Vịnh · bản vẽ 22',d:'Vịnh Gành Rái – cửa ngõ hướng biển của TP.HCM.',src:'Bản vẽ 22'},
  {id:'bdvh',t:'proj',ic:'i-star',n:'Khu phức hợp văn hóa – phường Bình Dương',ll:[106.7141,11.0664],s:'Khu phức hợp văn hóa · bản vẽ 22',d:'Khu phức hợp trung tâm văn hóa, kết nối các công trình văn hóa qua mạng lưới không gian xanh trong khu đô thị TOD.',w:'Đặt trong ranh phường Bình Dương; vị trí theo sơ đồ bản vẽ 22 (không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
  {id:'thudnc',t:'proj',ic:'i-edu',n:'Khu nghiên cứu và đào tạo – Thủ Đức',ll:[106.8229,10.8807],s:'Khu nghiên cứu và đào tạo · bản vẽ 22',d:'Thủ Đức – đô thị tri thức mở, trung tâm đổi mới sáng tạo mới của TP.HCM; nối các khuôn viên đại học, khu phố đô thị và khu công nghiệp bằng đường sắt quốc gia và metro.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
- {id:'mykhanh',t:'proj',ic:'i-wave',n:'Khu đô thị ven sông (TOD) – đảo Mỹ Khánh',ll:[106.7388,10.6756],s:'TOD ven sông · bản vẽ 22',d:'Phát triển TOD đảo Mỹ Khánh, mở mặt tiền đô thị ra sông.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
- {id:'phumykdt',t:'proj',ic:'i-gear',n:'Khu đô thị kết hợp việc làm – Phú Mỹ',ll:[107.0774,10.5296],s:'Khu đô thị kết hợp việc làm · bản vẽ 22',d:'Phú Mỹ – trung tâm đô thị quanh ga, kết nối việc làm tại FTZ.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
+ {id:'mykhanh',t:'proj',ic:'i-metro',n:'Khu đô thị ven sông (TOD) – đảo Mỹ Khánh',ll:[106.7388,10.6756],s:'TOD ven sông · bản vẽ 22',d:'Phát triển TOD đảo Mỹ Khánh, mở mặt tiền đô thị ra sông.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
+ {id:'phumykdt',t:'proj',ic:'i-city',n:'Khu đô thị kết hợp việc làm – Phú Mỹ',ll:[107.0774,10.5296],s:'Khu đô thị kết hợp việc làm · bản vẽ 22',d:'Phú Mỹ – trung tâm đô thị quanh ga, kết nối việc làm tại FTZ.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
  {id:'longdien',t:'proj',ic:'i-bank',n:'Trung tâm hành chính – Long Điền',ll:[107.2246,10.4972],s:'Trung tâm hành chính · bản vẽ 22',d:'Trung tâm hành chính Long Điền – nơi hội tụ đời sống cộng đồng. Đặt trong ranh xã Long Điền.',w:'Đặt trong ranh xã Long Điền; vị trí theo sơ đồ bản vẽ 22 (không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
- {id:'baubangtod',t:'proj',ic:'i-gear',n:'Khu nghiên cứu và đào tạo – Bàu Bàng',ll:[106.612,11.3188],s:'Khu nghiên cứu và đào tạo · bản vẽ 22',d:'Bàu Bàng – đô thị công nghiệp thông minh ở phía Bắc TP.HCM.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
+ {id:'baubangtod',t:'proj',ic:'i-edu',n:'Khu nghiên cứu và đào tạo – Bàu Bàng',ll:[106.612,11.3188],s:'Khu nghiên cứu và đào tạo · bản vẽ 22',d:'Bàu Bàng – đô thị công nghiệp thông minh ở phía Bắc TP.HCM.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
  {id:'west',t:'proj',ic:'i-med',n:'Khu phức hợp y tế – Bình Chánh',ll:[106.5196,10.744],s:'Khu phức hợp y tế · bản vẽ 22',d:'Bình Chánh – khu đô thị y tế, giáo dục xanh sinh thái ở phía Tây TP.HCM.',w:'Vị trí đọc từ sơ đồ bản vẽ 22 (sơ đồ không có ranh giới), sai số khoảng 1–2 km.',src:'Bản vẽ 22 (sơ đồ và phối cảnh)'},
  {id:'rachchiec',t:'proj',hid:1,ic:'i-sport',n:'Khu liên hợp thể dục thể thao Rạch Chiếc',ll:[106.758,10.8045],s:'Điểm nhấn cấp quốc gia',d:'Trung tâm thể thao gắn hành lang sông Sài Gòn.',src:'Bản vẽ 20'},
  {id:'dhqg',t:'proj',hid:1,ic:'i-edu',n:'Khu đô thị ĐHQG-HCM',ll:[106.8025,10.8735],s:'1 trong 6 khu đô thị đại học',d:'Mục tiêu ĐHQG-HCM vào top 100 thế giới (2045).',src:'Bản vẽ 26; QĐ 7308, tr.41'},
@@ -3057,7 +3062,9 @@ function openInfraSummary(){if(!INFRA.road){document.body.dataset.infraPending=1
    <div class="btnrow"><button class="btn-dwg" data-dwg="07">Bản vẽ 07 · Đường bộ ›</button><button class="btn-dwg" data-dwg="08">Bản vẽ 08 · Đường sắt, thủy ›</button></div><div class="src">Nguồn: QĐ 7308/QĐ-UBND, tr.54–57; bản vẽ 07, 08</div>`,'METRO');bindAll()}
 
 const TYPES={pole:'poles',sat:'sats',gate:'gates',road:'gates',hub:'hubs',proj:'proj'};
-const ICONOF=d=>d.t==='pole'?'pole'+d.id.slice(-1):d.t==='sat'?'sat':d.t==='road'?'road':({'i-plane':'plane','i-anchor':'port','i-train':'train','i-bank':'bank','i-data':'data','i-wave':'wave','i-gear':'gear','i-star':'star','i-sport':'sport','i-edu':'edu','i-chip':'chip','i-med':'med'})[d.ic]||'star';
+const STS={now:['●','Hiện hữu, đang khai thác','Hiện hữu'],soon:['◐','Đã xây xong, sắp khai thác (dự kiến 24/12/2026)','Sắp khai thác'],plan:['○','Quy hoạch, chưa xây','Quy hoạch, chưa xây']};
+const stTxt=d=>(d.st?STS[d.st][0]+' ':'')+(LBL[d.id]||d.n);
+const ICONOF=d=>d.t==='pole'?'pole'+d.id.slice(-1):d.t==='sat'?'sat':d.t==='road'?'road':({'i-plane':'plane','i-anchor':'port','i-train':'train','i-bank':'bank','i-data':'data','i-wave':'wave','i-gear':'gear','i-star':'star','i-sport':'sport','i-edu':'edu','i-chip':'chip','i-med':'med','i-metro':'metro','i-city':'city'})[d.ic]||'star';
 const YNUM={pop:[18,20.5,23,25,27],grdp:[212.5,425,875,1500,2250],pc:[14500,25000,45000,75000,90000],pt:[42.5,55,null,65,65],dig:[35,60,null,null,null],land:[285,310,337.5,356,377.5],lab:[8.2,9,9.9,10.7,11.3]};
 
 /* ============ TIỆN ÍCH ============ */
@@ -3240,7 +3247,7 @@ async function build(){
   URB.forEach((u,i)=>addText('U_'+i,[{t:u[0].replace('Đô thị ',''),s:11.5,w:600,c:'#fecaca'}]));
   map.addLayer({id:'urb-lbl',type:'symbol',source:'urb',layout:{visibility:'none','icon-image':['get','l'],'icon-anchor':'left','icon-offset':[14,0],'icon-padding':2}});
 
-  const PTS=FC([...MK.filter(d=>!d.hid).map(d=>pt(d.ll,{id:d.id,k:TYPES[d.t],i:ICONOF(d),t:LBL[d.id]||d.n,r:d.t==='pole'?0:d.t==='gate'?1:d.t==='sat'?2:3,rot:d.t==='road'?-Math.atan2(d.ll[1]-10.78,d.ll[0]-106.70)*180/Math.PI:0})),
+  const PTS=FC([...MK.filter(d=>!d.hid).map(d=>pt(d.ll,{id:d.id,k:TYPES[d.t],i:ICONOF(d),t:stTxt(d),r:d.t==='pole'?0:d.t==='gate'?1:d.t==='sat'?2:3,rot:d.t==='road'?-Math.atan2(d.ll[1]-10.78,d.ll[0]-106.70)*180/Math.PI:0})),
     ...MSTA.map((s,i)=>pt([s[1],s[2]],{id:'ms'+i,k:'mst',i:'metro',t:s[0],r:2}))]);map.addSource('pts',{type:'geojson',data:PTS});
   map.addLayer({id:'pole-pulse',type:'circle',source:'pts',filter:['==',['get','k'],'poles'],layout:{visibility:'none'},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#38bdf8','circle-stroke-width':2,'circle-stroke-opacity':.6}});
   map.addLayer({id:'pts',type:'symbol',source:'pts',filter:['in',['get','k'],['literal',[]]],layout:{'icon-image':['get','i'],'icon-rotate':['coalesce',['get','rot'],0],'icon-allow-overlap':true,'symbol-sort-key':['get','r']},paint:{'icon-opacity':['interpolate',['linear'],['zoom'],10.6,['case',['==',['get','k'],'mst'],0,1],11.4,1]}});
@@ -3365,7 +3372,7 @@ function apply(){wake();
 const ic=k=>`<img src="${iconURL(k)}" alt="">`;
 /* ===== LÀM NỔI THEO CHÚ GIẢI: bấm một loại biểu tượng → mọi đối tượng loại đó sáng, to lên; loại khác mờ nhẹ =====
    Biểu tượng điểm (pts, urb) vẽ trên lớp nhãn canvas nên lọc qua SL.lgf; lớp GL (nút giao, cầu, đường tỉnh, dây vệ tinh) đổi độ mờ. */
-const LGI=[['plane','Sân bay'],['port','Cảng biển'],['road','Cửa ngõ đường bộ'],['train','Ga đường sắt'],['bank','Tài chính'],['data','Hạ tầng dữ liệu'],['chip','Công nghệ cao'],['edu','Đại học'],['med','Y tế chuyên sâu'],['sport','Thể thao'],['gear','Đô thị gắn giao thông công cộng (TOD)'],['wave','Không gian biển'],['star','Dự án lớn']];
+const LGI=[['plane','Sân bay'],['port','Cảng biển'],['road','Cửa ngõ đường bộ'],['train','Ga đường sắt'],['bank','Trung tâm hành chính'],['data','Hạ tầng dữ liệu'],['chip','Công nghệ cao'],['edu','Khu nghiên cứu và đào tạo'],['med','Khu phức hợp y tế'],['sport','Thể thao'],['gear','Khu công nghiệp, việc làm'],['city','Khu đô thị kết hợp việc làm'],['metro','Khu đô thị theo ga (TOD) ven sông'],['wave','Vịnh, không gian biển'],['star','Khu phức hợp văn hóa']];
 const LGF_GL=['nd-n','nd-b','cr','lc0','lc1','sat-links'];const LGF0={};let LGF=null;
 const lgfProp=id=>{const t=map.getLayer(id).type;return t==='line'?'line-opacity':t==='circle'?'circle-opacity':'icon-opacity'};
 const lgfScale=(e,f)=>Array.isArray(e)&&e[0]==='interpolate'&&JSON.stringify(e[2])==='["zoom"]'?e.map((v,i)=>i>3&&i%2===0?(typeof v==='number'?v*f:['*',v,f]):v):(typeof e==='number'?e*f:['*',e,f]);
@@ -3416,16 +3423,16 @@ function legend(){const L=$('#legend');let h='';lgfSet(null,1);const lgIcons=()=
 
 /* ============ DẢI THẺ CẢNH KỂ CHUYỆN ============ */
 const SC=[
- {n:'5·5·5·10',t:'5-5-5-10',s:'5 cực · 5 vệ tinh · 5 liên kết · 10 vùng',ic:'star',v:{zones:1,poles:1},cam:HOME,go:()=>fiveCard()},
+ {n:'',t:'Cấu trúc 5-5-5-10',s:'5 cực · 5 vệ tinh · 5 liên kết · 10 vùng',ic:'star',v:{zones:1,poles:1},cam:HOME,go:()=>fiveCard()},
  {n:'10',u:'vùng',t:'Vùng quản trị phát triển',s:'Màu là vùng; ghép từ 168 phường, xã',ic:'bank',v:{zones:1,zlab:1},cam:{...HOME,pitch:35},go:()=>zonesCard()},
  {n:'5',u:'cực',t:'Cực động lực',s:'Tài chính, đổi mới, công nghiệp, cảng, y tế – giáo dục',ic:'pole1',v:{poles:1},cam:{center:[106.82,10.85],zoom:8.9,pitch:45,bearing:-12},go:()=>polesCard()},
  {n:'5',u:'vệ tinh',t:'Trung tâm vệ tinh',s:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',ic:'sat',v:{sats:1},cam:{...HOME,zoom:8.4},go:()=>satsCard()},
  {n:'5',u:'liên kết',t:'Hệ liên kết chiến lược',s:'Bắc – Nam, Đông – Tây, logistics, đa tầng, xanh',ic:'road',v:{links:1},cam:{...HOME,pitch:40},go:()=>linksCard()},
  {n:'24.000',u:'TEU',t:'Đường biển',s:'Cảng Cần Giờ, Cái Mép – Thị Vải, Hiệp Phước, Cát Lái, luồng hàng hải',ic:'port',v:{chan:1,port:1},cam:{center:[106.95,10.55],zoom:9.4,pitch:45,bearing:10},go:()=>gatesCard()},
  {n:'960',u:'km',t:'Đường sắt đô thị 2050',s:'18 tuyến MRT, ~450 km LRT và đường sắt quốc gia',ic:'metro',v:{metro:1,rail:1},cam:{center:[106.70,10.82],zoom:9.9,pitch:50,bearing:-20},go:()=>metroCard()},
- {n:'7',u:'đô thị',t:'7 đô thị lên loại 2',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
+ {n:'7',u:'đô thị lên loại 2',t:'7 đô thị lên loại 2',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
  {n:'≈35',u:'nghìn/km²',t:'Mật độ dân số 3D (ước tính)',s:'Tính từ dân số, diện tích các vùng trong QĐ',ic:'gear',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
- {n:'8',u:'khu chức năng',t:'Dự án & khu chức năng',s:'Theo sơ đồ bản vẽ 22',ic:'bank',v:{proj:1},cam:{center:[106.84,10.86],zoom:8.8,pitch:40,bearing:-8},go:()=>projCard()},
+ {n:'8',u:'điểm chức năng',t:'Dự án & khu chức năng',s:'Theo sơ đồ bản vẽ 22',ic:'bank',v:{proj:1},cam:{center:[106.84,10.86],zoom:8.8,pitch:40,bearing:-8},go:()=>projCard()},
  {n:'168',u:'đơn vị',t:'Phường, xã, đặc khu',s:'113 phường, 54 xã, 1 đặc khu',ic:'edu',v:{wards:1},cam:{center:[106.69,10.79],zoom:11.3,pitch:45,bearing:-15},go:()=>wardsCard()},
  {n:'2125',u:'năm',t:'Tổng quan',s:'Mục tiêu, quy mô, chỉ tiêu theo từng mốc năm',ic:'chip',v:{zones:1,poles:1},cam:HOME,go:()=>overview()},
  {n:'5',u:'triệu khách',t:'Đặc khu Côn Đảo',s:'Đảo xanh, di sản, sân bay 4E năm 2050',ic:'plane',v:{zones:1,gates:1},cam:{center:[106.61,8.69],zoom:11,pitch:45,bearing:0},go:()=>openCD(false)},
@@ -3466,7 +3473,7 @@ const SUM=['5 cực động lực: tài chính quốc tế, đổi mới sáng t
  'Đường sắt là xương sống giao thông tương lai: 18 tuyến metro cùng tàu điện nhẹ và đường sắt quốc gia, giảm phụ thuộc xe cá nhân.',
  'Nhiều khu vực sẽ phát triển thành đô thị loại 2, loại 3 sau 2030, tạo mạng lưới đô thị khắp Thành phố thay vì chỉ một lõi. 7 đô thị loại 2 sau 2030: Bàu Bàng, Bắc Tân Uyên, Hóc Môn, Bình Chánh, Nhà Bè – Hiệp Phước, Châu Đức, Phước Hải – Hồ Tràm. Màu nền: đỏ sẫm là khu vực loại 2 có trung tâm đô thị loại đặc biệt, loại 1, đỏ là loại 2, hồng là loại 3.',
  'Bản đồ 3D cho thấy dân số dự kiến tập trung ở đâu: khối càng cao, mật độ càng lớn. Số liệu là ước tính từ dân số và diện tích từng vùng. Lõi trung tâm đông gấp khoảng 50 lần vùng sinh thái và dự trữ.',
- 'Bản vẽ 22 đánh dấu 8 khu chức năng quanh 3 trung tâm: Bến Cát – Bàu Bàng, Hồ Chí Minh, Bà Rịa – Vũng Tàu. Phía Bắc có khu nghiên cứu và đào tạo Bàu Bàng và khu phức hợp văn hóa phường Bình Dương. Ở giữa và phía Tây có khu nghiên cứu và đào tạo Thủ Đức, khu phức hợp y tế Bình Chánh. Phía Nam có TOD đảo Mỹ Khánh, khu đô thị việc làm Phú Mỹ, trung tâm hành chính Long Điền và vịnh Gành Rái.',
+ 'Bản vẽ 22 đánh dấu 8 điểm chức năng quanh 3 trung tâm: Bến Cát – Bàu Bàng, Hồ Chí Minh, Bà Rịa – Vũng Tàu. Có 2 khu nghiên cứu và đào tạo (Bàu Bàng, Thủ Đức) và 2 khu phức hợp (văn hóa phường Bình Dương, y tế Bình Chánh). Có 2 khu đô thị (ven sông đảo Mỹ Khánh, kết hợp việc làm Phú Mỹ), 1 trung tâm hành chính Long Điền và vịnh Gành Rái.',
  'Từ ngày 1/7/2025, Thành phố có 168 đơn vị hành chính: 113 phường, 54 xã và đặc khu Côn Đảo. Tổng diện tích đo trên ranh là 6.685 km². Xã An Thới Đông lớn nhất, 237 km².',
  'Hướng tới tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Lấy con người làm trung tâm, xây dựng hệ sinh thái đổi mới sáng tạo, thể chế linh hoạt và cạnh tranh, không gian tích hợp ưu tiên hạ tầng số và dữ liệu. Định vị Thành phố là đô thị đặc biệt, siêu đô thị quốc tế, cực tăng trưởng quốc gia và hạt nhân của vùng phía Nam, giữ vị trí chiến lược về quốc phòng, an ninh. Tổ chức không gian đa cực, đa trung tâm thay vì dồn vào lõi cũ, quay mặt ra biển, lấy đường sắt đô thị làm xương sống.',
  'Côn Đảo là đặc khu và trung tâm vệ tinh hướng biển: phát triển du lịch xanh, bảo tồn di sản và thiên nhiên, nâng cấp sân bay cấp 4E.',
@@ -3583,7 +3590,7 @@ const YR_SC=new Set([11]);
 function yrBox(){const b=$('#iBody');if(!b)return;const o=b.querySelector('.yrbox');o&&o.remove();if(!YR_SC.has(scene))return;
   const d=document.createElement('div');d.className='yrbox';
   d.innerHTML=`<div class="yrb-h"><b>Mốc thời gian</b><small>${YEARS[yi].v?'Tầm nhìn, chỉ có định hướng':'Chỉ tiêu quy hoạch'}</small></div><div class="yrb-c" role="group" aria-label="Mốc thời gian">${YEARS.map((Y,k)=>`<button type="button" data-k="${k}" class="${Y.v?'v':''}" aria-pressed="${k===yi}">${Y.y}</button>`).join('')}</div>`;
-  const lead=b.querySelector('.lead');lead?lead.after(d):b.prepend(d);
+  const lead=b.querySelector('.lead');lead?lead.after(d):b.prepend(d);const sv=b.querySelector(':scope > svg');if(sv)d.after(sv);
   d.querySelectorAll('button').forEach(x=>x.onclick=()=>{stopPlay();setYear(+x.dataset.k)})}
 
 
@@ -3672,7 +3679,7 @@ function sceneFmt(b){const lead=b.querySelector(':scope > .lead');if(!lead)retur
   b.querySelectorAll(':scope > .btn-dwg').forEach(e=>{if(!dr.includes(e))dr.push(e)});
   const mets=[...b.querySelectorAll(':scope > .g2')],heros=[...b.querySelectorAll(':scope > figure.hero')];
   let at=lead.nextElementSibling;const yb=b.querySelector(':scope > .yrbox');
-  let ref=lead;[...mets,...heros,...dr].forEach(e=>{ref.after(e);ref=e});
+  let ref=lead;mets.forEach(e=>{ref.after(e);ref=e});const src=b.querySelector(':scope > .src');[...heros,...dr].forEach(e=>{if(src)b.insertBefore(e,src);else b.appendChild(e)});
   b.querySelectorAll(':scope > h4').forEach(h=>{const n=h.nextElementSibling;if(!n||n.tagName==='H4'||n.classList.contains('src'))h.remove()})}
 const CHIS=[];let chCur=null,chSkip=false;
 function chSnap(){const s=map&&map.getSource&&map.getSource('isel'),sl=map&&map.getSource&&map.getSource('isell');return {sel:s&&s._data?JSON.parse(JSON.stringify(s._data)):null,lbl:sl&&sl._data?JSON.parse(JSON.stringify(sl._data)):null,cam:map?{center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}:null}}
@@ -3681,16 +3688,17 @@ function cardBack(){const s=CHIS.pop();if(!s)return;chSkip=true;card(s.k,s.t,s.h
   const sl=map.getSource('isell');if(sl)sl.setData(s.lbl||FC([]));
   const src=map.getSource('isel');if(src&&s.sel){src.setData(s.sel);ISEL=s.sel.features&&s.sel.features.length?1:null;infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(s.sel.features);else{ISF=null;const fl=map.getSource('iflow');fl&&fl.setData(FC([]))}}
   if(typeof unfocus==='function')unfocus();if(s.cam)map.easeTo({...s.cam,duration:RM?0:900});chBtn()}
-function card(k,t,h,img){
+let QUIET=false;
+function card(k,t,h,img){const keepTop=QUIET?$('#iBody').scrollTop:0;
   if(LEAD){h=LEAD+h;LEAD=''}
   if(!chSkip){if(chCur&&!(chCur.k===k&&chCur.t===t)){Object.assign(chCur,chSnap());CHIS.push(chCur);if(CHIS.length>25)CHIS.shift()}chCur={k,t,h,img}}
   showInfoPanel();
   $('#iKick').textContent=k;$('#iTitle').textContent=t;
   let isSc=false;{let ld='';const e=h.indexOf('<!--/lead-->');if(h.startsWith('<div class="lead"')&&e>0){ld=h.slice(0,e+12);h=h.slice(e+12);isSc=true}$('#iBody').innerHTML=ld+(img?hero(img):'')+h}bulletize($('#iBody'));if(isSc)sceneFmt($('#iBody'));try{glossify($('#iBody'))}catch(e){}$('#iBody').querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{stopPlay();setScene(+b.dataset.sc)});$('#iBody').querySelectorAll('[data-dwg]').forEach(b=>b.onclick=e=>{e.stopPropagation();openDwg(b.dataset.dwg)});
   info.classList.remove('min');
-  if(!RM){const hd=$('#infoHd');hd.classList.remove('flash');void hd.offsetWidth;hd.classList.add('flash')}
-  $('#iBody').scrollTop=0;
-  if(!RM)$('#iBody').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});
+  if(!RM&&!QUIET){const hd=$('#infoHd');hd.classList.remove('flash');void hd.offsetWidth;hd.classList.add('flash')}
+  $('#iBody').scrollTop=keepTop;
+  if(!RM&&!QUIET)$('#iBody').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});
   chBtn();
 }
 const futHtml=fu=>{if(!fu)return'';const y=YEARS[yi].y,ks=Object.keys(fu).map(Number).sort();const cur=ks.filter(v=>v<=y).pop()??ks[0];return `<div class="fut"><h4>Theo mốc thời gian</h4>${ks.map(v=>`<div style="opacity:${v===cur?1:.55};margin-top:3px"><b>${v}:</b> ${esc(fu[v])}</div>`).join('')}</div>`};
@@ -3711,7 +3719,7 @@ function bindAll(){document.querySelectorAll('#iBody [data-ovs]').forEach(b=>b.o
 function openMark(d,nc){if(!VIS[TYPES[d.t]]){VIS[TYPES[d.t]]=1;apply()}
   (nc?()=>0:card)(d.s,LBL[d.id]&&d.t!=='road'?LBL[d.id]:d.n,`<p>${esc(d.d)}</p>${d.li?`<ul>${d.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${futHtml(d.fu)}${d.w&&!/sai số|ký hiệu|gần đúng|minh họa/i.test(d.w)?`<div class="warn">${esc(d.w)}</div>`:''}<div class="src">Nguồn: ${esc(d.src)} · ${d.ll[1].toFixed(4)}° B, ${d.ll[0].toFixed(4)}° Đ</div>`,d.id);
   try{history.replaceState(null,'','#m='+d.id)}catch(e){}
-  clearWard();focusPoint(d.ll,ICONOF(d),LBL[d.id]||d.n,d.s,d.t==='pole'?'#38bdf8':d.t==='sat'?'#22d3ee':ICOL[ICONOF(d)]||'#38bdf8',d.id);
+  clearWard();focusPoint(d.ll,ICONOF(d),LBL[d.id]||d.n,d.s+(d.st?' · '+STS[d.st][1]:''),d.t==='pole'?'#38bdf8':d.t==='sat'?'#22d3ee':ICOL[ICONOF(d)]||'#38bdf8',d.id);
   goTo({center:d.ll,zoom:Math.max(map.getZoom(),d.t==='road'?9.4:d.t==='pole'?10.5:12),pitch:is3d?Math.max(map.getPitch(),40):0,padding:pad(),duration:1300});bindAll()}
 function openStation(i){const s=MSTA[i];card('Ga metro',s[0],hero('ms'+i)+`<p>${esc(s[3])}.</p><p>Metro số 1 (Bến Thành – Suối Tiên) đang vận hành; Metro số 2 (Bến Thành – Tham Lương) đang xây dựng.</p>`,'METRO');clearWard();focusPoint([s[1],s[2]],'metro',s[0],'Ga metro · '+s[3],'#e11d48','ms'+i);setTimeout(()=>{const m1=METRO.find(x=>x.id==='m1');const near=linesNear([s[1],s[2]],.25,['rail']).filter(f=>f.properties.k==='mrt'||f.properties.k==='lrt');const fs=[{geometry:{coordinates:m1.p}}];near.forEach(f=>fs.push(...groupOf(f)));selInfra(fs,'#f43f5e',true)},40);goTo({center:[s[1],s[2]],zoom:Math.max(map.getZoom(),13),padding:pad(),duration:1100})}
 function openUrb(n,nc){const u=URB.find(x=>x[0]===n);if(!u)return;const a=u[3].replace('*',''),b=u[4].replace('*','');clearWard();focusPoint([u[1],u[2]],null,n,a!==b?`Loại ${a} → loại ${b} sau 2030`:`Đô thị loại ${a}`,'#ef4444');
@@ -3760,10 +3768,8 @@ function fiveCard(){card('5-5-5-10','Cấu trúc không gian của Thành phố'
 const MINID={poles:'Tài chính, đổi mới sáng tạo, công nghiệp – logistics, cảng biển, y tế – giáo dục',sats:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',links:'Bắc – Nam, Đông – Tây, logistics, đa tầng, xanh',zones:'Đơn vị quản trị phát triển, ghép từ 168 phường, xã'};
 function overview(){const Y=YEARS[yi];card('Tổng quan','TP.HCM – siêu đô thị đa cực',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
   <p>Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
-  ${yi===0?'':`<div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>`}
   ${roadBody()}
-  <button class="btn-dwg" data-trust="1">Nguồn & độ tin cậy của từng lớp dữ liệu ›</button>
-  <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');$('#iBody [data-trust]').onclick=trustCard;const rb=document.getElementById('rmMir');if(rb)rb.onclick=()=>openMir(Y.y<=2030?'2030':Y.y<=2050?'2050':'2075','num')}
+  <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');const rb=document.getElementById('rmMir');if(rb)rb.onclick=()=>openMir(Y.y<=2030?'2030':Y.y<=2050?'2050':'2075','num')}
 function zonesCard(){card('10 vùng quản trị','Cấu trúc 10 vùng phát triển',miniTabs(1)+`<p>Vùng là đơn vị quản trị phát triển, không phải đơn vị hành chính. Ghép 168 phường, xã theo bản vẽ 17 thì diện tích từng vùng khớp với số trong Quyết định.</p><div class="zn">${[1,2,3,4,5,6,7,8,9,10].map(q=>`<button class="zb" data-z="${q}"><i style="background:${PAL[q]}"></i>${esc(SN[q])}</button>`).join('')}</div><button class="btn-dwg" data-dwg="06">Xem bản vẽ 06 gốc: định hướng phát triển không gian ›</button><div class="src">Nguồn: QĐ 7308, tr.16–18</div>`);bindAll();document.querySelectorAll('#iBody .zb[data-z]').forEach(b=>b.onclick=()=>openZone(+b.dataset.z))}
 function xpItem(p,icon,id,extra){return `<div class="xp" data-xp="${id}"><button class="li xph" data-pf="${id}" aria-expanded="false">${icon}<span><b>${esc(LBL[id]||p.n)}</b></span><span class="chev">›</span></button><div class="xpb"><p>${esc(p.d)}</p>${p.li?`<ul>${p.li.filter(x=>!/5 triệu khách/.test(x)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${extra||''}</div></div>`}
 function xpBind(){const tog=(id,fn)=>{document.querySelectorAll('#iBody .xp').forEach(x=>{const on=x.dataset.xp===id&&!x.classList.contains('open');x.classList.toggle('open',on);x.classList.toggle('on',on);const h=x.querySelector('.xph');h&&h.setAttribute('aria-expanded',on)});if(document.querySelector('#iBody .xp.open'))fn()};
@@ -3772,9 +3778,9 @@ function xpBind(){const tog=(id,fn)=>{document.querySelectorAll('#iBody .xp').fo
 function polesCard(){const P=MK.filter(m=>m.t==='pole');card('5 cực động lực','Năm động lực tăng trưởng',miniTabs(2)+hero('POLES')+`<p>Mỗi cực nằm trong một vùng quản trị; vùng đó được khoanh màu trên bản đồ, chấm là vị trí đại diện của cực.</p><p>Cực động lực là không gian tập trung ngành kinh tế chủ lực, dẫn dắt tăng trưởng toàn vùng. Vòng sáng quanh mỗi cực lan rộng theo mốc năm, tương ứng GRDP tăng từ 200–225 tỷ USD (2030) lên 2.000–2.500 tỷ USD (2050).</p>${P.map(p=>xpItem(p,ic(ICONOF(p)),p.id)).join('')}<div class="src">Nguồn: QĐ 7308, tr.13–14</div>`);bindAll();xpBind()}
 function satsCard(){const S=MK.filter(m=>m.t==='sat');card('5 trung tâm vệ tinh','Bổ trợ cho các cực',miniTabs(3)+hero('SATS')+'<p>Mỗi trung tâm nằm trong một vùng quản trị; vùng đó được khoanh màu trên bản đồ, chấm là vị trí đại diện.</p>'+`<p>Vệ tinh tạo việc làm, dịch vụ và hạ tầng tại chỗ, giảm dồn ép vào lõi. Đường chấm nối mỗi vệ tinh với cực gần nhất. Côn Đảo xem ở thẻ riêng.</p>${S.map(p=>xpItem(p,ic('sat'),p.id)).join('')}<div class="src">Nguồn: QĐ 7308, tr.14</div>`);bindAll();xpBind()}
 function linksCard(){card('5 hệ liên kết','Mạch kết nối siêu đô thị',miniTabs(4)+`<p>Chấm sáng chạy dọc mỗi hệ liên kết thể hiện dòng người, hàng hóa, dữ liệu. Bấm tên một hệ để làm nổi bật trên bản đồ.</p>${LINKS.map(l=>xpItem(l,`<span style="width:26px;height:4px;border-radius:2px;background:${l.c};margin:0 2px"></span>`,l.id).replace('data-pf=','data-lf=')).join('')}<button class="btn-dwg" data-dwg="19">Xem 5 hệ liên kết trên bản vẽ 19 gốc ›</button><div class="src">Nguồn: QĐ 7308, tr.15–16</div>`,'L4');bindAll();xpBind()}
-function ptList(G){return G.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(LBL[p.id]||p.n)}</b><small>${esc(p.s)}</small></span><span class="chev">›</span></button>`).join('')}
+function ptList(G){return G.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(stTxt(p))}</b><small>${esc(p.s)}${p.st?' · '+STS[p.st][1]:''}</small></span><span class="chev">›</span></button>`).join('')}
 function gatesCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-anchor');card('Đường biển','Cảng biển và luồng hàng hải',`<div class="g2"><div class="met"><b>24.000 TEU</b><span>Cảng trung chuyển Cần Giờ</span></div><div class="met"><b>250.000 DWT</b><span>Tàu vào Cái Mép</span></div></div><p>Cát Lái giữ quy mô hiện hữu; các bến trên sông Sài Gòn di dời.</p>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.55–56</div>`,'cgport');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#bae6fd',p:1})))}
-function airCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-plane');card('Hàng không','Sân bay và các cảng hàng không liên quan',`<div class="g2"><div class="met"><b>~50 triệu khách</b><span>Tân Sơn Nhất 2030</span></div><div class="met"><b>~100 triệu khách</b><span>Long Thành 2035</span></div><div class="met"><b>5 triệu khách</b><span>Côn Đảo 2050</span></div><div class="met"><b>${G.length}</b><span>Sân bay trên bản đồ</span></div></div>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.24, 55–56</div>`,'tsn');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#fde68a',p:1})))}
+function airCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-plane');card('Hàng không','Sân bay và các cảng hàng không liên quan',`<div class="g2"><div class="met"><b>~50 triệu khách</b><span>Tân Sơn Nhất 2030</span></div><div class="met"><b>~100 triệu khách</b><span>Long Thành 2035</span></div><div class="met"><b>5 triệu khách</b><span>Côn Đảo 2050</span></div><div class="met"><b>${G.length}</b><span>Sân bay trên bản đồ</span></div></div><div class="stkey">${Object.values(STS).map(v=>`<span><b>${v[0]}</b> ${v[2]}</span>`).join('')}</div>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.24, 55–56. Tình trạng khai thác cập nhật theo tin báo chí tháng 11–12/2026.</div>`,'tsn');bindAll();selLbl(G.map(m=>({n:stTxt(m),ll:m.ll,c:m.st==='plan'?'#cbd5e1':'#fde68a',p:1})))}
 const RDG=[['ring','Vành đai','5','2, 3, 4, 4,5, 5','#fbbf24'],['hwy','Cao tốc','7','Trục hướng tâm, nối vùng','#22c55e'],['ql','Quốc lộ','9','QL nâng cấp, đường ven biển','#fca5a5'],['loc','Đường tỉnh','','Đường tỉnh, đường đô thị','#e879f9'],['acc','Đường dẫn','','Cao tốc, liên cảng','#f8fafc'],['mrt','Metro MRT','18 tuyến','~960 km','#e11d48'],['lrt','Tàu điện nhẹ','~450 km','LRT, tramway','#a3e635'],['rail','Đường sắt quốc gia','','Hiện trạng và quy hoạch','#ef4444']];
 const RING_IDS=['CT40','CT41','VD2','VD2.5','VD3.5','VD4.5','VD5'],RDSEL=new Set();
 function rdgFeats(k){const R=INFRA.road&&INFRA.road.features||[],X=INFRA.extra&&INFRA.extra.features||[];
@@ -3796,7 +3802,11 @@ function roadCard(){RDSEL.clear();const G=MK.filter(m=>m.t==='road');card('Đư�
 function metroCard(){card('Đường sắt','Đường sắt làm xương sống',`<div class="g2"><div class="met"><b>18 tuyến</b><span>MRT đến 2050</span></div><div class="met"><b>~960 km</b><span>Tổng chiều dài MRT</span></div><div class="met"><b>~450 km</b><span>LRT/tramway</span></div><div class="met"><b>15 · 30 phút</b><span>Đô thị 15 phút, đa tâm 30 phút</span></div></div>${hero('TOD')}<div class="src">Nguồn: QĐ 7308, tr.21, 54, 57</div>`,'METRO');}
 function urbCard(){card('Hệ thống đô thị','7 đô thị lên loại 2',`${URB.filter(u=>u[3]!==u[4]).map(u=>`<button class="li li2" data-urb="${esc(u[0])}"><span><b>${esc(u[0])}</b></span></button>`).join('')}<div class="src">Nguồn: bản vẽ 05 (QH20)</div>`,'URB');document.querySelectorAll('#iBody [data-urb]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#iBody [data-urb]').forEach(x=>x.classList.toggle('on',x===b));openUrb(b.dataset.urb,1)})}
 function densCard(){card('Mật độ','Dân số dồn về đâu?',`${rank(null,'dens','Người/km²',v=>fmtD(v).replace(' nghìn','k'))}<div class="src">Tính từ QĐ 7308, tr.16–18</div>`);bindAll()}
-function projCard(){const P=MK.filter(m=>m.t==='proj'&&!m.hid);card('Dự án','Dự án lớn & khu chức năng',P.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(LBL[p.id]||p.n)}</b><small>${esc(p.s)}</small></span><span class="chev">›</span></button>`).join('')+'<div class="src">Nguồn: bản vẽ 22 (sơ đồ vị trí và phối cảnh)</div>','bdvh');bindAll()}
+function projCard(){const P=MK.filter(m=>m.t==='proj'&&!m.hid);
+  const GR=[['Khu nghiên cứu và đào tạo',['baubangtod','thudnc']],['Khu phức hợp',['bdvh','west']],['Khu đô thị',['mykhanh','phumykdt']],['Trung tâm hành chính',['longdien']],['Vịnh',['ganhrai']]];
+  const row=p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(LBL[p.id]||p.n)}</b><small>${esc(p.s)}</small></span><span class="chev">›</span></button>`;
+  card('Dự án','Khu chức năng theo bản vẽ 22',MET([['8','Điểm chức năng trên bản vẽ 22'],['2','Khu nghiên cứu và đào tạo'],['2','Khu phức hợp: văn hóa, y tế'],['2','Khu đô thị: ven sông, kết hợp việc làm'],['1','Trung tâm hành chính'],['1','Vịnh Gành Rái']])+
+   GR.map(([t,ids])=>`<h4 style="margin:12px 0 6px;font-size:12.5px;color:var(--mute)">${t} · ${ids.length}</h4>`+ids.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(row).join('')).join('')+'<div class="src">Nguồn: bản vẽ 22 (sơ đồ vị trí và phối cảnh)</div>','bdvh');bindAll()}
 function wardsCard(){const n={P:0,X:0};WARDS.features.forEach(f=>f.properties.type==='Phường'?n.P++:f.properties.type==='Xã'?n.X++:0);
   const big=[...WARDS.features].sort((a,b)=>b.properties.area-a.properties.area).slice(0,6);
   card('Hành chính','168 phường, xã, đặc khu',`<div class="g2"><div class="met"><b>${n.P} phường</b><span>${n.X} xã · 1 đặc khu</span></div><div class="met"><b>${fmt(WARDS.features.reduce((s,f)=>s+f.properties.area,0),0)} km²</b><span>Tổng diện tích đo trên ranh</span></div></div><div class="rk"><h4>Lớn nhất theo diện tích</h4><div class="chips">${big.map(o=>`<button data-w="${o.id}">${esc(o.properties.name)} · ${fmt(o.properties.area,0)} km²</button>`).join('')}</div></div><div class="src">Ranh giới: Bản đồ đơn vị hành chính sau sắp xếp (sapnhap.bando.com.vn), bản 11/3/2026, qua dự án vietnamese-provinces-database (MIT).</div>`);bindAll()}
@@ -5209,7 +5219,6 @@ function roadBody(){const Y=YEARS[yi],v=Y.v;
    <table class="kt">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
    <div class="fut"><h4>Điểm nhấn ${Y.y}</h4>${esc(Y.cap)}<ul>${Y.ev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
    <p style="color:var(--mute);font-size:12px">Trên bản đồ: vòng sáng của 5 cực lan rộng dần theo quy mô kinh tế; chọn mốc sau 2030 thì ở thẻ "7 đô thị lên loại 2", các đô thị được nâng loại hiện vòng đỏ đặc.</p>
-   <button class="btn-dwg mir-cta" id="rmMir">So sánh hiện tại ↔ tương lai ›</button>
    `}
 function roadmap(){overview()}
 
@@ -5226,8 +5235,7 @@ function setYear(i){
   $('#kb').innerHTML=[['Dân số',Y.pop==='—'?'—':Y.pop+' triệu',k(YNUM.pop)],['GRDP (tỷ USD)',Y.grdp,k(YNUM.grdp)],['GRDP/người (USD)',Y.pc,Y.y===2075?100:k(YNUM.pc)],['Vận tải công cộng',Y.pt,Y.v||YNUM.pt[j]==null?0:YNUM.pt[j]/65*100]]
     .map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b><i style="--w:${x[2]}%"></i></div>`).join('');
   if(map&&map.getSource('urb'))map.getSource('urb').setData(FC(URB.map(u=>{const v=Y.y<=2030?u[3]:u[4];const up=Y.y>2030&&u[3]!==u[4];return pt([u[1],u[2]],{n:u[0],l:'U_'+URB.indexOf(u),i:up?'u2up':v.includes('*')?'u2s':v==='2'?'u2':'u3'})})));map.once('idle',()=>lgfCount());
-  const t=$('#iKick').textContent;if(t.startsWith('Tổng quan')){if(scene===11)LEAD=leadHTML(11);overview()}else if(t.startsWith('Lộ trình'))roadmap();
-  yrBox();
+  const t=$('#iKick').textContent;QUIET=true;try{if(t.startsWith('Tổng quan')){if(scene===11)LEAD=leadHTML(11);overview()}else if(t.startsWith('Lộ trình'))roadmap();yrBox()}finally{QUIET=false}
 }
 
 /* ============ TRÌNH CHIẾU TỰ ĐỘNG ============ */
