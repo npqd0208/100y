@@ -2072,7 +2072,9 @@ body.cmp-on #chnav,body.cmp-on .cn-reopen,body.cmp-on #layPop{display:none!impor
 .tmenu,.lay-pop{background:#0f141b;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme=light] .tmenu,html[data-theme=light] .lay-pop{background:#fff}
 
-:root{--cnW:clamp(212px,15.5vw,268px);--infW:clamp(330px,26.5vw,396px);--dkW:clamp(220px,17.5vw,276px)}
+:root{--cnW:clamp(190px,13.2vw,232px);--infW:clamp(306px,22.8vw,352px);--dkW:clamp(200px,14.8vw,236px)}
+.info-reopen{right:auto!important;width:max-content;max-width:calc(100vw - 28px);height:38px;padding:0 15px 0 12px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(99,102,241,.18));border:1px solid rgba(125,211,252,.45);color:#e0f2fe;box-shadow:0 8px 22px -8px rgba(0,0,0,.65),0 0 0 3px rgba(56,189,248,.08)}.info-reopen svg{color:#7dd3fc}@media (hover:hover){.info-reopen:hover{background:linear-gradient(135deg,rgba(56,189,248,.34),rgba(99,102,241,.28));transform:translateY(-1px)}}
+@media (min-width:981px){.info .bd{padding:12px 15px 16px}.info .bd .lead p{font-size:14px;line-height:1.55}.info .bd p,.info li{font-size:13.5px}.info h3,html .info .hd>h3{font-size:18px}.cn-it{padding:9px 11px}.cn-it .ci-t{font-size:inherit}#leftDock .legend{font-size:12.5px}}
 .cn-sc{padding:4px 0 8px 10px}.cn-sc::before{display:none}
 .cn-it{flex-direction:column;align-items:stretch;gap:0;padding:11px 13px;margin-bottom:7px;border:1px solid var(--line);background:#141920;border-radius:16px;font-size:inherit;transition:border-color .22s,background .22s,box-shadow .22s,transform .22s var(--ease)}
 .cn-it::before{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:linear-gradient(90deg,var(--acc),#818cf8);opacity:0;transition:opacity .22s}
@@ -4562,7 +4564,7 @@ function closeMir(){(MIR.tqs||[]).forEach(clearTimeout);$('#mir').classList.remo
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;const [k,v]=h.split('=');
   if(k==='w'){const f=WARDS.features.find(x=>String(x.properties.code)===v);if(f){openWard(f.id);return true}}
   if(k==='p'&&PROV[v]){openProv(v);return true}
-  if(k==='view'&&v==='mm'){openMM();return true}
+  if(k==='view'&&v==='mm'){try{history.replaceState(null,'','#')}catch(e){}return false}/* không tự mở Key Takeaways khi mở web hoặc bấm F5 */
   if(k==='m'){const m=MK.find(x=>x.id===v);if(m){openMark(m);return true}}
   return false}
 
