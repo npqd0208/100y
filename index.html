@@ -3450,6 +3450,7 @@ const hostOf=i=>SUBS.has(i)?(SUB_HOST===23?23:0):(HOST[i]??i);
 const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị, khu chức năng, dân cư',d:'Đô thị loại 2, mật độ dân số, khu chức năng'},{t:'Giao thông',d:'Hàng không, đường bộ và đường sắt, đường biển, ngầm'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'}];
 let CHN=[4,2,3,4,2,3];
 if(new Set(ORDER).size!==ORDER.length||ORDER.some(i=>!SC[i])||CHN.reduce((a,b)=>a+b,0)!==ORDER.length){ORDER=SC.map((_,i)=>i);CHN=[SC.length]}
+scene=ORDER[0];/* cảnh mặc định lúc mở web là 1.1 (2125 năm), không phải cảnh số 0 */
 const POS={};ORDER.forEach((i,p)=>POS[i]=p);
 const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=CHN[c]}return CHN.length-1};
 const chStart=c=>CHN.slice(0,c).reduce((a,b)=>a+b,0);
