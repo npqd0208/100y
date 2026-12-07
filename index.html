@@ -2056,11 +2056,10 @@ html[data-theme=light] .cn-it{background:#f2f4f7}
 html[data-theme=light] .cn-it .ci-n{color:#242424}
 html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160deg,#ecf0f3,#f2f4f7 65%)}
 
-#viewSeg{position:absolute;left:calc(var(--g) + var(--sl));bottom:calc(var(--scB) + 2px);z-index:6}
-.chnav{bottom:calc(var(--pnB) + 48px)}
-body.cn-off .info{bottom:calc(var(--pnB) + 48px)}
+.chnav{bottom:var(--pnB)}
+body.cn-off .info{bottom:var(--pnB)}
 .theme-btn{width:40px;padding:0!important;justify-content:center}
-@media (max-width:980px){.info{bottom:calc(var(--pnB) + 48px)}}
+@media (max-width:980px){.info{bottom:var(--pnB)}}
 @media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait){
   #viewSeg{display:none}
   .info{bottom:calc(var(--scB) + var(--scH,0px) + 10px)}
@@ -2106,11 +2105,19 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
 .mapdock .dgc{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold,#e9c48c);opacity:.85;line-height:1;white-space:nowrap}
 .mapdock .dsep{align-self:stretch;height:auto;margin:2px 3px}
 .mapdock .dt span{display:inline!important}
-.mapdock.dk-v .dg,.mapdock.dk-v .dgr{display:contents}
-.mapdock.dk-v .dgc{display:none}
+.mapdock.dk-v .dg,.mapdock.dk-v .dgr,.mapdock.dk-n .dg,.mapdock.dk-n .dgr{display:contents}
+.mapdock.dk-v .dgc,.mapdock.dk-n .dgc{display:none}
 .mapdock.dk-c .dt span,.mapdock.dk-v .dt span{display:none!important}
 @media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){.mapdock .dg,.mapdock .dgr{display:contents}.mapdock .dgc{display:none}.mapdock .dt span{display:none!important}}
 @media (max-width:980px){.mapdock .dg,.mapdock .dgr{display:contents}.mapdock .dgc{display:none}.mapdock .dt span{display:none!important}}
+
+.mapdock .seg{position:relative;left:auto;bottom:auto;height:38px;padding:3px;background:rgba(148,197,238,.08);border:1px solid var(--line);border-radius:12px;box-shadow:none;z-index:auto}
+.mapdock .seg .pill{top:3px;bottom:3px;left:3px;width:44px;border-radius:9px}
+.mapdock .seg[data-mode="3d"] .pill{transform:translateX(46px)}
+.mapdock .seg button,.mapdock .seg button[aria-pressed]{width:44px;height:30px;padding:0;justify-content:center;background:none!important;border:0!important;border-radius:9px;color:var(--mute);font-size:12.5px;font-weight:800}
+.mapdock .seg button[aria-pressed=true]{color:#1b1307}
+.mapdock.dk-n{flex-wrap:wrap;justify-content:center;row-gap:4px}
+.mapdock.dk-n .dsep{display:none}
 </style>
 </head>
 <body>
@@ -2122,6 +2129,13 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
     <button data-bm="real" aria-pressed="false" title="Bản đồ đường phố hiện tại"><i class="th th-real"></i><span>Thực tế</span></button>
     <button data-bm="sat" aria-pressed="false" title="Ảnh vệ tinh hiện tại"><i class="th th-sat"></i><span>Vệ tinh</span></button>
   </div></div></div>
+  <span class="dsep"></span>
+  <div class="dg"><span class="dgc">Chế độ xem</span><div class="dgr"><div class="seg" id="viewSeg" data-mode="3d" role="group" aria-label="Chế độ xem">
+    <div class="pill"></div>
+    <button id="v2d" aria-pressed="false">2D</button>
+    <button id="v3d" aria-pressed="true">3D</button>
+  </div>
+</div></div>
   <span class="dsep"></span>
   <div class="dg"><span class="dgc">Hiển thị</span><div class="dgr">
   <button class="dt" id="bldBtn" aria-pressed="true" title="Nhà cao tầng dựng khối 3D (phóng to để thấy)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l6 3v14M16 21v-9l3 1.5V21"/></svg><span>Nhà 3D</span></button>
@@ -2277,11 +2291,6 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
   <div class="cn-ft"><button class="cn-pn" id="cnPrev" type="button" aria-label="Cảnh trước">‹ Trước</button><button class="cn-pn" id="cnNext" type="button" aria-label="Cảnh sau">Sau ›</button></div>
 </nav>
 <button class="cn-reopen glass" id="cnReopen" type="button" aria-label="Mở danh sách chương"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="cnReopenT">Chương</span></button>
-<div class="seg glass" id="viewSeg" data-mode="3d" role="group" aria-label="Chế độ xem">
-    <div class="pill"></div>
-    <button id="v2d" aria-pressed="false">2D</button>
-    <button id="v3d" aria-pressed="true">3D</button>
-  </div>
 <!-- Bộ phận cũ (mốc năm, trình chiếu tự động, dải thẻ) giữ ẩn để mã cũ không lỗi -->
 <section class="pnl scenes" id="scenes" hidden aria-hidden="true">
   <div class="tl glass">
@@ -5046,7 +5055,7 @@ function syncDk(){const ld=$('#leftDock');document.body.classList.toggle('dk-ope
 function placeDock(){const d=$('#mapDock');if(!d)return;const ld=$('#leftDock'),nv=$('#chnav'),wide=innerWidth>980,
     ldOn=!!ld&&(wide?!ld.classList.contains('collapsed'):ld.classList.contains('mobile-open')),iOn=!info.classList.contains('closed'),nvOn=wide&&nv&&!nv.classList.contains('collapsed');
   const LE=()=>iOn&&info.offsetParent?info.offsetLeft+info.offsetWidth:(nvOn&&nv.offsetParent?nv.offsetLeft+nv.offsetWidth:0),RE=()=>ldOn&&ld.offsetParent?ld.offsetLeft:innerWidth;
-  syncDk();d.classList.remove('dk-c','dk-v','dk-x','dk-s');d.style.left='';d.style.top='';
+  syncDk();d.classList.remove('dk-c','dk-v','dk-x','dk-s','dk-n');d.style.left='';d.style.top='';d.style.maxWidth='';
   if(narrow()){/* dọc bên phải: không đè lên thẻ thông tin đang thu nhỏ */
     const lim=(iOn&&!document.body.classList.contains('sheet')?info.offsetTop:innerHeight-34)-8;
     if(d.offsetTop+d.offsetHeight>lim){d.classList.add('dk-s');if(d.offsetTop+d.offsetHeight>lim)d.classList.add('dk-x')}return}
@@ -5054,7 +5063,7 @@ function placeDock(){const d=$('#mapDock');if(!d)return;const ld=$('#leftDock'),
     d.classList.add('dk-c');d.style.left=(LE()+10)+'px';
     if(d.offsetLeft+d.offsetWidth>RE()-8)d.classList.add('dk-x');return}
   const L=LE()+10,R=RE()-10;
-  let w=d.offsetWidth;if(w>R-L){d.classList.add('dk-c');w=d.offsetWidth}
+  let w=d.offsetWidth;if(w>R-L){d.classList.add('dk-c');w=d.offsetWidth}if(w>R-L){d.classList.add('dk-n');d.style.maxWidth=Math.max(200,R-L)+'px';w=d.offsetWidth}
   if(w>R-L){d.classList.add('dk-x');return}
   d.style.left=Math.round(Math.max(L+w/2,Math.min(R-w/2,(L+R)/2)))+'px'}
 function ftrFit(){const f=$('#ftr'),a=f&&f.querySelector('.maplibregl-ctrl-attrib'),c=f&&f.querySelector('.copyr');if(!a||!c)return;
