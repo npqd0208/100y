@@ -2184,6 +2184,8 @@ html[data-theme=light] .bar .npill .np-home,html[data-theme=light] .npill .np-b[
 html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill .np-b[data-k=home].on{color:#3b2300}
 @media (max-width:760px){.bar .npill .np-b span{display:none}.bar .npill .np-b{padding:0;width:38px;justify-content:center}.bar .npill .np-b .np-led{position:absolute;top:7px;right:7px}}
 @media (prefers-reduced-motion:reduce){.npill .np-led,.npill.gold .np-i{animation:none}}
+
+.lead .lead-goal{margin:2px 0 8px;font-size:15.5px;font-weight:750;letter-spacing:-.01em;color:var(--gold,#f5c06a)}
 </style>
 </head>
 <body>
@@ -3395,7 +3397,7 @@ const SUM=['Tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông 
  'Biển là động lực tăng trưởng lâu dài: một chuỗi liên kết từ Cần Giờ, vịnh Gành Rái, Cái Mép – Thị Vải, Long Sơn, Vũng Tàu, Long Hải – Hồ Tràm ra tới Côn Đảo. Mỗi nơi một vai trò: cảng, năng lượng, du lịch, bảo tồn.',
  'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.'];
 let LEAD='';
-function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div><p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
+function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===0?'<h4 class="lead-goal">Mục tiêu quy hoạch 100 năm</h4>':''}<p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
 /* giải nghĩa thuật ngữ: rê chuột hoặc chạm vào chữ có gạch chân chấm */
 const GL={'TOD':'Phát triển đô thị quanh nhà ga giao thông công cộng: nhà ở, văn phòng, dịch vụ gom trong bán kính đi bộ.',
  'MRT':'Tàu điện ngầm hoặc trên cao sức chở lớn (metro).','LRT':'Tàu điện nhẹ, sức chở vừa, chạy trên ray riêng hoặc chung đường.',
@@ -3650,7 +3652,7 @@ function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);if(fl
   card('Vùng 10 · Trung tâm vệ tinh','Đặc khu Côn Đảo',hero('Z10')+`<div class="g2"><div class="met"><b>7.500–8.100 ha</b><span>Diện tích theo QĐ</span></div><div class="met"><b>65–70 nghìn</b><span>Dân số dự kiến</span></div></div><p>Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử, nghỉ dưỡng chất lượng cao, bảo tồn thiên nhiên; gắn quốc phòng, an ninh; đảo xanh phát thải thấp.</p><div class="fut"><h4>2050</h4>Cảng hàng không Côn Đảo cấp 4E, công suất thiết kế 5 triệu khách/năm.</div><div class="src">Nguồn: QĐ 7308, tr.14, 18, 55</div>`);
   if(fl&&f)fitTo(bbox(f.geometry),{padding:pad(),duration:1600})}
 
-function overview(){const Y=YEARS[yi];card('Tổng quan','Mục tiêu quy hoạch 100 năm',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
+function overview(){const Y=YEARS[yi];card('Tổng quan','TP.HCM – siêu đô thị đa cực',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
   <p><b>Màu trên bản đồ:</b> 10 vùng quản trị. <b>Vòng tròn số 1–5:</b> 5 cực động lực. Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
   ${yi===0?'':`<div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>`}
   <button class="btn-dwg" data-trust="1">Nguồn & độ tin cậy của từng lớp dữ liệu ›</button>
