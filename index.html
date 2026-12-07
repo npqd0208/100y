@@ -4194,7 +4194,7 @@ function slCollect(){SL.hd=SL.hd||new Set();SLH.forEach(id=>{if(!SL.hd.has(id)&&
     if(L==='pts'){if(p.k==='mst'&&z<10.8)continue;it={key:'p:'+p.id,ll,ic:p.i,rot:+p.rot||0,t:p.t,k:p.k,act:{pt:p.id}};if(p.k==='poles')it.big=1;if(p.k==='gates'&&p.i==='road')it.k='gates'}
     else if(L==='urb'){it={key:'u:'+p.n,ll,ic:p.i,t:String(p.n).replace(/^Đô thị /,'').replace(/^./,c=>c.toUpperCase()),k:'urb',act:{urb:p.n}}}
     else if(L.startsWith('x-')){const k=p.k==='port'?(p.t==='1'?'port1':'port2'):p.k;const ic=p.k==='rsta'?(p.st==='now'?'XI_G0':'XI_G'):p.k==='depot'?'XI_DEP':p.k==='port'?(p.t==='1'?'XI_P1':p.t==='3'?'XI_P3':'XI_P2'):p.t==='lc'?'XI_LC':'XI_ICD';
-      if(k==='port2'&&z<10.6)continue;if(k==='depot'&&z<10.2)continue;it={key:'x:'+p.n+'|'+ll[0].toFixed(3),ll,ic,t:p.n,k,act:{xn:p.n,xll:ll},small:k==='port2'||k==='depot'}}
+      if(k==='port2'&&z<10.6)continue;if(k==='depot'&&z<10.2)continue;it={key:'x:'+p.n+'|'+ll[0].toFixed(3),ll,ic,t:(k==='port1'?pSym(p.n):'')+p.n,k,act:{xn:p.n,xll:ll},small:k==='port2'||k==='depot'}}
     else if(L==='isel-lblp'||L==='isel-lbll'){if(!p.t)continue;it={key:'s:'+p.t+'|'+ll[0].toFixed(3),ll,t:p.t,k:'sel',col:p.c,line:L==='isel-lbll'}}
     else if(L==='lgz-n'){const zz=LGZ.find(z=>z.id===p.id)||{};it={key:'g:'+p.id,ll,num:p.i,t:zz.sn||zz.n,k:'lgz',act:{lgz:p.id},big:1}}
     if(!it||seen.has(it.key))continue;seen.add(it.key);it.pr=(SL.PRI[it.k]||20)+(SL.lgf&&SL.lgf(it)?500:0);out.push(it)}
