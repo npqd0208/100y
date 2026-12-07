@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c11">
-<script>document.documentElement.classList.add("ldop");try{if(localStorage.getItem("emap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#e9eef3"}}catch(e){}</script>
+<script>document.documentElement.classList.add("ldop");/* luôn mở bằng chế độ tối; nút sáng/tối chỉ đổi trong lượt xem hiện tại */</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=13">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2020,7 +2020,7 @@ body.cmp-on #chnav,body.cmp-on .cn-reopen,body.cmp-on #layPop{display:none!impor
 }
 @media (max-width:980px) and (min-width:761px){.info{width:min(340px,46vw)}.left-dock{width:min(280px,46vw)}}
 @media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait){
-  .chnav{left:calc(10px + var(--sl));right:calc(10px + var(--sr));width:auto;top:calc(var(--pnT) + 44px);bottom:auto;max-height:calc(100dvh - var(--pnT) - 110px)}
+  .chnav{left:calc(10px + var(--sl));right:calc(78px + var(--sr));width:auto;top:calc(var(--pnT) + 44px);bottom:auto;max-height:calc(100vh - var(--pnT) - 44px - 190px);max-height:calc(100dvh - var(--pnT) - 44px - 190px)}
   .cn-reopen{left:calc(10px + var(--sl));top:var(--pnT)}
   .info{left:calc(10px + var(--sl));right:calc(10px + var(--sr));width:auto}
   .info-reopen{left:calc(10px + var(--sl));right:auto}
@@ -2159,7 +2159,14 @@ html[data-theme=light] .npill{background:#fff;border-color:rgba(20,40,64,.1);box
 html[data-theme=light] .npill .np-i{background:linear-gradient(135deg,#0f1650,#1e2a8a);box-shadow:0 6px 16px rgba(20,30,100,.3)}
 html[data-theme=light] .bar .npill .tg-btn,html[data-theme=light] .bar .npill #layBtn,html[data-theme=light] .npill .np-b{color:#0f1b3d}
 html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=light] .bar .npill #layBtn[aria-expanded=true],html[data-theme=light] .npill .np-b.on{color:#fff}
-@media (max-width:400px){.bar>.srch{flex:1 1 44px;min-width:40px;overflow:hidden}.bar>.srch input{padding-left:36px;min-width:0}}
+@media (max-width:760px){
+  .bar>.srch{flex:0 0 44px;width:44px;min-width:44px;max-width:44px;overflow:hidden}
+  .bar>.srch input{padding-left:36px;padding-right:0;min-width:0;color:transparent;caret-color:transparent}
+  .bar>.srch:focus-within{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));width:auto;max-width:none;overflow:visible;z-index:60}
+  .bar>.srch:focus-within input{color:var(--ink);caret-color:auto;padding-right:12px;background:#0f141b}
+  .bar>.srch input::placeholder{color:transparent}.bar>.srch:focus-within input::placeholder{color:var(--mute)}
+  .npill .np-led,.npill.gold .np-i{animation:none!important}
+}
 @media (max-width:760px){
   .np-ov{display:flex;margin:0 2px 0 0;padding:3px;flex:none}
   .np-ov .np-b{width:40px;height:36px;padding:0;gap:0;justify-content:center}.np-ov .np-home .np-led,.np-ov .np-b[data-k=home] .np-led{position:absolute;top:6px;right:6px}.np-ov .np-b span{display:none}
@@ -3099,7 +3106,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   gisP.then(()=>ldProg(48,'Đã tải 168 phường, xã, đặc khu')).catch(()=>{});
   const st=await pickStyle();ldProg(28,'Đã tải bản đồ nền');
   REMOTE=st.remote;
-  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:3.4,maxZoom:18,attributionControl:false,pixelRatio:Math.min(devicePixelRatio||1,LOWEND?1.5:2),fadeDuration:200,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
+  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:3.4,maxZoom:18,attributionControl:false,pixelRatio:Math.min(devicePixelRatio||1,(LOWEND||narrow())?1.5:2),fadeDuration:200,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   attInit();glGuard();
   map.once('load',()=>ldProg(66,'Đang dựng không gian 3D…'));
