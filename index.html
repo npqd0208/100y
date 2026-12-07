@@ -2094,26 +2094,42 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
 .bar .tmenu .ib,.bar .tmenu .ib.story-btn,.bar .tmenu .ib.show-btn{color:var(--ink)!important;background:none!important;border:0!important;text-shadow:none}
 .bar .tmenu .ib svg{color:var(--gold);flex:none}
 @media (hover:hover){.bar .tmenu .ib:hover{background:var(--goldBg)!important}}
-.sat-mk{position:relative;width:46px;height:46px;border-radius:50%;border:3px solid #ffd1f2;background:radial-gradient(circle at 35% 30%,#f472d0,#c026a3);box-shadow:0 0 0 7px rgba(217,70,184,.28),0 5px 16px rgba(0,0,0,.5);color:#fff;cursor:pointer;padding:0;display:grid;place-items:center;font-family:inherit}
+.sat-mk{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #ffd1f2;background:radial-gradient(circle at 35% 30%,#f472d0,#c026a3);box-shadow:0 0 0 7px rgba(217,70,184,.28),0 5px 16px rgba(0,0,0,.5);color:#fff;cursor:pointer;padding:0;display:grid;place-items:center;font-family:inherit}
 .sat-mk b{font-size:24px;font-weight:800;line-height:1}
 .sat-mk span{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:8px;background:rgba(10,12,18,.93);border:1px solid rgba(255,255,255,.4);font-size:12px;font-weight:700;color:#fff}
 @media (hover:hover){.sat-mk:hover{box-shadow:0 0 0 9px rgba(217,70,184,.4),0 5px 16px rgba(0,0,0,.5)}}
+
+/* thanh công cụ bản đồ: chia nhóm có nhãn */
+.mapdock{align-items:stretch;gap:6px;padding:6px 8px}
+.mapdock .dg{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
+.mapdock .dgr{display:flex;align-items:center;gap:4px;flex:1}
+.mapdock .dgc{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold,#e9c48c);opacity:.85;line-height:1;white-space:nowrap}
+.mapdock .dsep{align-self:stretch;height:auto;margin:2px 3px}
+.mapdock .dt span{display:inline!important}
+.mapdock.dk-v .dg,.mapdock.dk-v .dgr{display:contents}
+.mapdock.dk-v .dgc{display:none}
+.mapdock.dk-c .dt span,.mapdock.dk-v .dt span{display:none!important}
+@media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){.mapdock .dg,.mapdock .dgr{display:contents}.mapdock .dgc{display:none}.mapdock .dt span{display:none!important}}
+@media (max-width:980px){.mapdock .dg,.mapdock .dgr{display:contents}.mapdock .dgc{display:none}.mapdock .dt span{display:none!important}}
 </style>
 </head>
 <body>
 
 <div id="map" aria-label="Bản đồ quy hoạch tổng thể TP.HCM"></div>
 <div class="mapdock glass" id="mapDock" role="toolbar" aria-label="Kiểu bản đồ">
-  <div class="bm" role="group" aria-label="Nền bản đồ">
+  <div class="dg"><span class="dgc">Nền bản đồ</span><div class="dgr"><div class="bm" role="group" aria-label="Nền bản đồ">
     <button data-bm="plan" aria-pressed="true" title="Nền tối để đọc quy hoạch"><i class="th th-plan"></i><span>Quy hoạch</span></button>
     <button data-bm="real" aria-pressed="false" title="Bản đồ đường phố hiện tại"><i class="th th-real"></i><span>Thực tế</span></button>
     <button data-bm="sat" aria-pressed="false" title="Ảnh vệ tinh hiện tại"><i class="th th-sat"></i><span>Vệ tinh</span></button>
-  </div>
+  </div></div></div>
   <span class="dsep"></span>
+  <div class="dg"><span class="dgc">Hiển thị</span><div class="dgr">
   <button class="dt" id="bldBtn" aria-pressed="true" title="Nhà cao tầng dựng khối 3D (phóng to để thấy)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l6 3v14M16 21v-9l3 1.5V21"/></svg><span>Nhà 3D</span></button>
-  <button class="dt cmp" id="cmpBtn" aria-pressed="false" title="Hiện tại ↔ Tương lai ngay trên bản đồ: kéo thanh giữa để so bản vẽ hiện trạng và định hướng" aria-label="So sánh hiện tại và tương lai trên bản đồ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M9 6H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/><path d="M15 6h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4"/></svg></button>
-  <button class="dt me" id="meBtn" aria-pressed="false" title="Xem bạn đang ở đâu trong quy hoạch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Tôi ở đây</span></button>
+  <button class="dt cmp" id="cmpBtn" aria-pressed="false" title="Hiện tại ↔ Tương lai ngay trên bản đồ: kéo thanh giữa để so bản vẽ hiện trạng và định hướng" aria-label="So sánh hiện tại và tương lai trên bản đồ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M9 6H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/><path d="M15 6h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4"/></svg><span>So sánh</span></button></div></div>
   <span class="dsep"></span>
+  <div class="dg"><span class="dgc">Vị trí</span><div class="dgr"><button class="dt me" id="meBtn" aria-pressed="false" title="Xem bạn đang ở đâu trong quy hoạch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Tôi ở đây</span></button></div></div>
+  <span class="dsep"></span>
+  <div class="dg"><span class="dgc">La bàn</span><div class="dgr">
   <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Xoay bản đồ 360 độ" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" title="Nắm và kéo vòng tròn để xoay bản đồ 360° · bấm để về hướng Bắc">
     <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
       <circle class="d-ring" cx="22" cy="22" r="20"/>
@@ -2122,12 +2138,12 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
       <g id="dialKnobG"><circle class="d-knob" cx="22" cy="2.6" r="3.4"/></g>
     </svg>
     <span class="d-val" id="dialVal">0° · Bắc</span>
-  </div>
+  </div></div></div>
   <span class="dsep"></span>
-  <button class="dt theme-btn" id="themeBtn" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
+  <div class="dg"><span class="dgc">Giao diện</span><div class="dgr"><button class="dt theme-btn" id="themeBtn" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
     <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-  </button>
+  </button></div></div>
 </div>
 
 <!-- TOP HUD -->
@@ -3028,6 +3044,9 @@ async function build(){
   map.addLayer({id:'ward-sel',type:'line',source:'wards',paint:{'line-color':'#38bdf8','line-width':3,'line-opacity':['case',['boolean',['feature-state','sel'],false],1,0]}},SYM);
   map.addLayer({id:'zhl-fill',type:'fill',source:'zones',filter:['==',['get','zone'],-1],paint:{'fill-color':zc,'fill-opacity':.3}},SYM);
   map.addLayer({id:'zhl-line',type:'line',source:'zones',filter:['==',['get','zone'],-1],paint:{'line-color':zc,'line-width':['interpolate',['linear'],['zoom'],7,2.2,12,3.6],'line-opacity':.95}},SYM);
+  {const SW=['match',['get','code'],'25822','#34d399','25906','#fb7185','#ffffff'];
+   map.addLayer({id:'satw-fill',type:'fill',source:'wards',filter:['==',['get','code'],''],paint:{'fill-color':SW,'fill-opacity':.5}},SYM);
+   map.addLayer({id:'satw-line',type:'line',source:'wards',filter:['==',['get','code'],''],paint:{'line-color':SW,'line-width':['interpolate',['linear'],['zoom'],7,2.4,12,4],'line-opacity':1}},SYM)}
   map.addLayer({id:'zone-line',type:'line',source:'zones',paint:{'line-color':zc,'line-width':['interpolate',['linear'],['zoom'],7,1,12,2.5],'line-opacity':.85}},SYM);
   map.addLayer({id:'city-glow',type:'line',source:'city',paint:{'line-color':'#38bdf8','line-width':10,'line-blur':8,'line-opacity':.3}},SYM);
   map.addLayer({id:'city-line',type:'line',source:'city',paint:{'line-color':'#a5d8ff','line-width':1.6}},SYM);
@@ -3168,6 +3187,7 @@ function apply(){wake();
   setV('prov-lbl',VIS.prov);
   {const ids=new Set();if(!VIS.zones&&(VIS.poles||VIS.sats))MK.forEach(m=>{if((m.t==='pole'&&VIS.poles)||(m.t==='sat'&&VIS.sats)){const z=zoneOf(m.ll);if(z)ids.add(z)}});
     const f=['in',['get','zone'],['literal',ids.size?[...ids]:[-1]]];['zhl-fill','zhl-line'].forEach(id=>{if(map.getLayer(id))map.setFilter(id,f)})}
+  {const sf=VIS.sats?['in',['get','code'],['literal',['25822','25906']]]:['==',['get','code'],''];['satw-fill','satw-line'].forEach(id=>{if(map.getLayer(id))map.setFilter(id,sf)})}
   setV('rings',0);setV('metro',VIS.metro);setV('metro-case',VIS.metro);['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].forEach(k=>INFRA_L[k].forEach(x=>setV(x,VIS[k])));if(!['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].some(k=>VIS[k]))clearInfraSel();
   {const xk=['rsta','depot','port','logi'].filter(k=>VIS[k]);['x-lbl1','x-lbl2'].forEach((id,j)=>{if(map.getLayer&&map.getLayer(id)){map.setFilter(id,['all',['==',['get','big'],j?0:1],['in',['get','k'],['literal',xk]]])}})}
   setV('links',VIS.links);setV('links-glow',VIS.links);setV('links-pt',VIS.links);setV('sat-links',VIS.sats&&VIS.poles);
@@ -3219,7 +3239,7 @@ function legend(){const L=$('#legend');let h='';lgfSet(null,1);const lgIcons=()=
   else if(VIS.urb)h=`<h2>Hệ thống đô thị</h2><p class="ex">Số trong vòng là loại đô thị. Vòng đỏ đặc: lên loại 2 sau 2030. Chọn mốc 2035 để xem thay đổi.</p><button class="lg" data-lgu="u2up">${ic('u2up')}<span>Lên loại 2 sau 2030</span><em></em></button><button class="lg" data-lgu="u2">${ic('u2')}<span>Đô thị loại 2</span><em></em></button><button class="lg" data-lgu="u2s">${ic('u2s')}<span>Loại 2, chỉ tiêu theo loại 1/đặc biệt</span><em></em></button><button class="lg" data-lgu="u3">${ic('u3')}<span>Đô thị loại 3</span><em></em></button>`;
   else if(VIS.gates||VIS.proj)h=`<h2>Biểu tượng hạ tầng & dự án</h2><p class="ex">Bấm tên một loại để làm nổi mọi biểu tượng loại đó, bấm lại để bỏ. Bấm biểu tượng trên bản đồ để xem ảnh phối cảnh và thuyết minh.</p>`+lgIcons();
   else if(VIS.zones||VIS.zlab)h=`<h2>10 vùng quản trị phát triển</h2><p class="ex">Mỗi màu gom các phường, xã cùng vai trò phát triển. Số bên phải là dân số dự kiến.</p>`+[1,2,3,4,5,6,7,8,9,10].map(z=>`<button class="lg" data-z="${z}"><i style="background:${PAL[z]}"></i><span>${SN[z]}<br><small style="color:var(--mute)">${ZROLE[z]}</small></span><em>${fmt(ZONES[z].pm)} tr</em></button>`).join('');
-  else if(VIS.poles)h=`<h2>5 cực động lực</h2><p class="ex">Mỗi cực kéo tăng trưởng một lĩnh vực: tài chính quốc tế; đổi mới sáng tạo; công nghiệp – logistics; cảng biển – năng lượng; đô thị – giáo dục – y tế. Vùng chứa mỗi cực được khoanh màu trên bản đồ. Bấm một cực để xem chi tiết.</p>`+MK.filter(m=>m.t==='pole').map(m=>{const z=zoneOf(m.ll);return `<button class="lg" data-p="${m.id}">${ic(ICONOF(m))}<span>${esc(LBL[m.id]||m.n)}${z?`<br><small style="color:var(--mute)">Thuộc vùng ${z} · ${SN[z]}</small>`:''}</span></button>`}).join('');
+  else if(VIS.poles)h=`<h2>5 cực động lực</h2><p class="ex">Mỗi cực kéo tăng trưởng một lĩnh vực: tài chính quốc tế; đổi mới sáng tạo; công nghiệp – logistics; cảng biển – năng lượng; đô thị – giáo dục – y tế. Vùng chứa mỗi cực được khoanh màu trên bản đồ. Bấm một cực để xem chi tiết.</p>`+MK.filter(m=>m.t==='pole').map(m=>{const z=zoneOf(m.ll);return `<button class="lg" data-p="${m.id}">${ic(ICONOF(m))}<span>${esc(LBL[m.id]||m.n)}${z?`<br><small style="color:var(--mute)">Thuộc vùng ${z} · ${SN[z]}</small>`:''}${{sat4:'<br><small style="color:#34d399">● Vùng tô xanh lục trên bản đồ</small>',sat5:'<br><small style="color:#fb7185">● Vùng tô hồng san hô trên bản đồ</small>'}[m.id]||''}</span></button>`}).join('');
   else if(VIS.sats)h=`<h2>5 trung tâm vệ tinh</h2><p class="ex">Đô thị đỡ việc cho các cực để dân cư không dồn về trung tâm. Vùng chứa mỗi trung tâm được khoanh màu trên bản đồ. Bấm một nơi để xem chi tiết.</p>`+MK.filter(m=>m.t==='sat').sort((a,b)=>a.id.localeCompare(b.id)).map(m=>{const z=zoneOf(m.ll);return `<button class="lg" data-p="${m.id}"><i style="width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f472d0,#c026a3);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:20px;text-align:center;box-shadow:none">${m.id.slice(3)}</i><span>${esc(LBL[m.id]||m.n)}${z?`<br><small style="color:var(--mute)">Thuộc vùng ${z} · ${SN[z]}</small>`:''}</span></button>`}).join('');
   else if(VIS.sea)h=`<h2>9 điểm trên chuỗi liên kết biển</h2><p class="ex">Số trong vòng tròn là thứ tự từ Cần Giờ ra Côn Đảo (vị trí gần đúng). Bấm một điểm để bay tới.</p>`+SEA.map((x,i)=>`<button class="lg" data-sl="${i}"><i style="background:#0ea5e9;color:#fff;text-align:center;font-size:9px;font-weight:800;line-height:12px;box-shadow:none">${i+1}</i><span>${esc(x.n)}<br><small style="color:var(--mute)">${esc(x.f)}</small></span></button>`).join('');
   else h=`<h2>168 phường, xã, đặc khu</h2><p class="ex">Rê chuột hoặc chạm vào bất kỳ ranh giới nào để tra cứu thông tin sáp nhập và vùng quy hoạch.</p>`;
