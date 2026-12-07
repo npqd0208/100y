@@ -1141,6 +1141,7 @@ body.showing .card[aria-pressed=true]{box-shadow:0 0 0 1px rgba(56,189,248,.55),
 /* thanh bản đồ: JS đặt giữa khoảng trống; hẹp thì gọn (chỉ biểu tượng), hẹp nữa thì dựng dọc */
 .mapdock{bottom:calc(var(--pnB) + 10px);transition:left .35s var(--ease),opacity .25s}
 .mapdock.dk-c button span{display:none!important}
+.mapdock.dk-c .cmp span{display:inline!important}
 .mapdock.dk-c button{padding:0 6px}.mapdock.dk-c .dt{padding:0 9px}
 .mapdock.dk-v{flex-direction:column;transform:none;bottom:auto;padding:4px;border-radius:14px;animation:none}
 .mapdock.dk-v .bm{flex-direction:column}.mapdock.dk-v button span{display:none!important}.mapdock.dk-v button{padding:0 6px;height:40px;justify-content:center}.mapdock.dk-v .dsep{width:24px;height:1px;margin:2px 0}
@@ -2134,6 +2135,40 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
 .dr-p figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#64748b;background:rgba(255,255,255,.85);padding:1px 7px;border-radius:99px}
 @media (max-width:760px){.dr-hd{gap:8px;padding:8px 10px}.dr-z{display:none}.dr-p{width:calc(100vw - 16px)}.dr-bd{padding:10px 8px 50px}}
 body.dr-on{overflow:hidden}
+
+/* ===== Thanh chức năng dạng viên thuốc: ô sáng trượt tới mục đang mở ===== */
+.npill{position:relative;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);pointer-events:auto;flex:none}
+.npill .np-i{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.38);opacity:0;pointer-events:none;transition:transform .38s var(--ease),width .38s var(--ease),opacity .2s}
+.npill.has .np-i{opacity:1}
+.npill.np-still .np-i{transition:none}
+.bar .npill .tg-btn,.bar .npill #layBtn,.npill .np-b{position:relative;z-index:1;height:38px;min-height:0;padding:0 16px;border-radius:999px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:13.5px;font-weight:650;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:color .25s;white-space:nowrap}
+.bar .npill .tg-btn svg,.bar .npill #layBtn svg,.npill .np-b svg{color:inherit;flex:none}
+.bar .npill .tg-chev{display:none}
+.bar .npill .tg-btn[aria-expanded=true],.bar .npill #layBtn[aria-expanded=true],.npill .np-b.on{color:#fff}
+@media (hover:hover){.bar .npill .tg-btn:hover:not([aria-expanded=true]),.bar .npill #layBtn:hover:not([aria-expanded=true]),.npill .np-b:hover:not(.on){background:rgba(255,255,255,.07)!important}}
+.npill .tgrp{position:relative}
+.npill .tmenu{top:calc(100% + 14px)}
+.bar.f2 .npill .tg-btn,.bar.f3 .npill .tg-btn{padding:0 13px}
+.bar.f4 .npill #layBtn{width:auto;padding:0 13px}
+.np-ov{margin-right:6px}
+html[data-theme=light] .npill{background:#fff;border-color:rgba(20,40,64,.1);box-shadow:0 6px 20px rgba(20,40,80,.1)}
+html[data-theme=light] .npill .np-i{background:linear-gradient(135deg,#0f1650,#1e2a8a);box-shadow:0 6px 16px rgba(20,30,100,.3)}
+html[data-theme=light] .bar .npill .tg-btn,html[data-theme=light] .bar .npill #layBtn,html[data-theme=light] .npill .np-b{color:#0f1b3d}
+html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=light] .bar .npill #layBtn[aria-expanded=true],html[data-theme=light] .npill .np-b.on{color:#fff}
+@media (max-width:760px){.np-ov{display:none}}
+/* ===== Ô tìm kiếm ở góc dưới bên phải (máy tính); điện thoại giữ ở thanh trên ===== */
+@media (min-width:981px){
+  .bar>.srch{position:fixed;right:calc(var(--g) + var(--sr));bottom:var(--pnB);width:min(350px,32vw);min-width:0;flex:none;z-index:7}
+  .bar>.srch #res{top:auto;bottom:52px}
+  .left-dock{max-height:calc(100vh - var(--pnT) - var(--pnB) - 56px);max-height:calc(100dvh - var(--pnT) - var(--pnB) - 56px)}
+}
+@media (max-width:760px){
+  .npill{padding:3px;gap:0;-webkit-backdrop-filter:none;backdrop-filter:none;background:#10151c}
+  html[data-theme=light] .npill{background:#fff}
+  .bar .npill .tg-btn span,.bar .npill #layBtn span{display:none}
+  .bar .npill .tg-btn,.bar .npill #layBtn{padding:0;width:38px;justify-content:center}
+  .npill .tmenu{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--barB,52px) + 8px)}
+}
 </style>
 </head>
 <body>
@@ -2189,7 +2224,7 @@ body.dr-on{overflow:hidden}
   <div class="sp"></div>
 
   <div class="srch" id="srchWrap">
-    <input id="q" type="search" placeholder="Tìm phường, xã, cảng, ga, vùng…" autocomplete="off" aria-label="Tìm kiếm">
+    <input id="q" type="search" placeholder="Tìm phường, xã, cảng, ga…" autocomplete="off" aria-label="Tìm kiếm">
     <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <kbd>/</kbd>
     <button class="q-clr" id="qClear" type="button" aria-label="Xóa tìm kiếm">×</button>
@@ -2197,6 +2232,7 @@ body.dr-on{overflow:hidden}
   </div>
 
 
+  <div class="npill" id="npMain" role="tablist" aria-label="Chức năng chính"><i class="np-i" aria-hidden="true"></i>
   <div class="tgrp" id="grpSector">
     <button class="ib glass tg-btn" id="tgSector" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuSector" title="Xem nhanh quy hoạch: trình chiếu và 9 chủ đề lớn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
@@ -2247,13 +2283,14 @@ body.dr-on{overflow:hidden}
       <div class="tm-list" id="docList"></div>
     </div>
   </div>
-
-
-  <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="ib glass" id="layBtn" aria-expanded="false">
+  <button class="ib glass np-lay" id="layBtn" aria-expanded="false">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
     <span>Lớp</span>
   </button>
+  </div>
+
+  <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+
 </div>
 
 <!-- DOCK PHẢI: CHÚ GIẢI -->
@@ -2353,7 +2390,7 @@ body.dr-on{overflow:hidden}
     <button class="st-x mm-xs" id="mmX" aria-label="Về bản đồ">×</button>
     <div class="mm-tools" id="mmTools">
       <div class="mm-srch"><input id="mmQ" type="search" placeholder="Tìm trong sơ đồ…" autocomplete="off"><div id="mmRes" class="mm-res" hidden></div></div>
-      <div class="seg2" id="mmMode"><button data-m="all" aria-pressed="true">Toàn cảnh</button><button data-m="cards" aria-pressed="false">Thẻ</button><button data-m="map" aria-pressed="false">Sơ đồ</button><button data-m="list" aria-pressed="false">Danh sách</button></div>
+      <div class="seg2" id="mmMode"><button data-m="all" aria-pressed="true">Toàn cảnh</button><button data-m="map" aria-pressed="false">Sơ đồ</button></div>
       <button class="dv-b play" id="mmPlay">▶ Kể chuyện</button>
       <button class="dv-b" id="mmOpenAll">Mở hết</button>
       <button class="dv-b" id="mmCollapse">Thu gọn</button>
@@ -3021,7 +3058,7 @@ let map,REMOTE=false,WARDS,ZONEF,CITY,PROVF,hoverP=null,WIDX=new Map(),hoverW=nu
   gisP.then(()=>ldProg(48,'Đã tải 168 phường, xã, đặc khu')).catch(()=>{});
   const st=await pickStyle();ldProg(28,'Đã tải bản đồ nền');
   REMOTE=st.remote;
-  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:6,maxZoom:18,attributionControl:false,pixelRatio:Math.min(devicePixelRatio||1,LOWEND?1.5:2),fadeDuration:200,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
+  map=new maplibregl.Map({container:'map',style:st.style,center:HOME.center,zoom:narrow()?7.6:HOME.zoom,pitch:HOME.pitch,bearing:HOME.bearing,maxPitch:70,minZoom:3.4,maxZoom:18,attributionControl:false,pixelRatio:Math.min(devicePixelRatio||1,LOWEND?1.5:2),fadeDuration:200,transformRequest:u=>({url:withKey(u)}),maxBounds:[[104.8,7.6],[109.2,12.6]]});
   map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Ranh giới: sapnhap.bando.com.vn'}),'bottom-right');
   attInit();glGuard();
   map.once('load',()=>ldProg(66,'Đang dựng không gian 3D…'));
@@ -4778,7 +4815,7 @@ const HBC=['#e9c48c','#7dd3fc','#fda4af'];
 var HB={ro:null,t:0,act:-1,cyc:0,hov:-1,geo:null};
 function mmAll(){const A=$('#mmAll'),R=MMR,L=Array.isArray(R.c)?R.c:[],tot=moCount(R);
   let h=`<div class="mo hbm" id="moRoot"><header class="hb-top"><div class="hb-ttl"><div class="mo-k">QĐ 7308/QĐ-UBND · 31/10/2026</div><h3>${esc(R.t)}</h3><p>${esc(R.s||'')}</p></div>
-   <div class="hb-act"><button class="hb-btn" id="moMir" type="button"><i>⇆</i>Hiện tại ↔ Tương lai</button><button class="hb-btn" id="moRootD" type="button"><i>☰</i>Tóm tắt toàn bộ</button></div></header>
+   </header>
    <div class="hb-stage" id="hbStage"><svg class="hb-g" id="hbG" aria-hidden="true"></svg><i class="hb-ring" aria-hidden="true"></i><i class="hb-comet" aria-hidden="true"><i></i></i>
    <button class="hb-core" id="hbCore" type="button" aria-label="Tóm tắt toàn bộ quy hoạch"><span class="hb-cg" aria-hidden="true"></span><img class="hb-lg d" src="img/brand/logo.webp" alt=""><img class="hb-lg l" src="img/brand/logo-light.webp" alt="" loading="lazy"><b>TP.HCM</b><small>2025 – 2050</small><em>Tầm nhìn 100 năm</em></button>`;
   L.forEach((b,i)=>{const x=MOX[i]||{},k=Array.isArray(b.c)?b.c.length:0;
@@ -4786,7 +4823,7 @@ function mmAll(){const A=$('#mmAll'),R=MMR,L=Array.isArray(R.c)?R.c:[],tot=moCou
     h+=`<div class="hbl" data-b="${i}" style="--c:${b.col}" aria-hidden="true"><b>${esc(moT(b.t))}</b><span class="hbl-v">${x.n?`<span class="n">${esc(x.n)}</span>`:''}<span class="m">${k} mục</span></span></div>`});
   h+=`</div><div class="hb-bub" id="hbBub" aria-live="polite"></div>
    <div class="hb-bot"><div class="mo-fx">${MMF.map((f,i)=>`<button type="button" data-k="${f[3]}" style="--d:${140+i*60}ms" title="${esc(f[2])}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></button>`).join('')}</div>
-   <div class="mo-tk"><span><b>6.772,59 km²</b> diện tích</span><span><b>168</b> phường, xã, đặc khu</span><span><b>~27 triệu</b> dân năm 2050</span><span><b>2.000–2.500 tỷ USD</b> GRDP năm 2050</span><span>Toàn bộ <b>${tot} ý</b> có ở cả 4 chế độ</span></div></div></div>
+   <div class="mo-tk"><span><b>6.772,59 km²</b> diện tích</span><span><b>168</b> phường, xã, đặc khu</span><span><b>~27 triệu</b> dân năm 2050</span><span><b>2.000–2.500 tỷ USD</b> GRDP năm 2050</span><span>Toàn bộ <b>${tot} ý</b> có ở cả 2 chế độ xem</span></div></div></div>
    <div class="mo-ov" id="moOv" hidden><div class="mo-bk"></div><section class="mo-sht" id="moSht" role="dialog" aria-modal="true" aria-labelledby="moShT"></section></div>`;
   A.innerHTML=h;
   const st=$('#hbStage');
@@ -4795,7 +4832,6 @@ function mmAll(){const A=$('#mmAll'),R=MMR,L=Array.isArray(R.c)?R.c:[],tot=moCou
   st.querySelectorAll('.hbp').forEach(el=>{el.addEventListener('focus',()=>hbFocus(+el.dataset.b));el.addEventListener('blur',()=>hbFocus(-1))});
   $('#hbCore').onclick=()=>{mmSetMode('cards');mmCards(R,1)};
   A.querySelectorAll('.mo-fx button').forEach(b=>b.onclick=()=>{const t=mmByKey(b.dataset.k);if(!t)return;const i=L.indexOf(t);if(i>=0)moOpen(i,st.querySelector(`.hbp[data-b="${i}"]`));else{mmSetMode('cards');mmCards(t,1)}});
-  $('#moRootD').onclick=()=>{mmSetMode('cards');mmCards(R,1)};$('#moMir').onclick=()=>openMir();
   A.querySelector('.mo-bk').onclick=()=>moClose();
   HB.act=-1;HB.hov=-1;hbLayout(true);hbBub(-1);
   if(HB.ro)HB.ro.disconnect();if(window.ResizeObserver){HB.ro=new ResizeObserver(()=>{cancelAnimationFrame(HB.t);HB.t=requestAnimationFrame(()=>{const g=HB.geo;if(g&&Math.abs(st.clientWidth-g.W)<4&&Math.abs(st.clientHeight-g.H)<4)return;hbLayout(false)})});HB.ro.observe(st)}
@@ -4960,6 +4996,31 @@ document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)retu
   $('#docList').innerHTML=DOCS.map((d,i)=>row(i+1,d.n,d.d+' · '+d.r.split(' (')[0],'data-doc',i)).join('');
   $('#docList').querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>openDoc(+b.dataset.doc));
   const L=$('#dwgLbl');if(L)L.textContent='Thư viện bản đồ gốc ('+Object.keys(DW).length+' bản)';
+})();
+/* ============ Thanh viên thuốc: sáng mục đang mở, nhảy qua lại giữa các mục ============ */
+(function navPill(){
+  const KEYS=[['story','tgSector'],['mm','tgMind'],['docs','tgDocs'],['lay','layBtn']];
+  const place=(P,btn)=>{const i=P.querySelector('.np-i');if(!btn||!btn.offsetWidth){P.classList.remove('has');return}
+    const pr=P.getBoundingClientRect(),br=btn.getBoundingClientRect();i.style.width=br.width+'px';i.style.transform='translateX('+(br.left-pr.left-P.clientLeft)+'px)';P.classList.add('has')};
+  const main=$('#npMain');
+  const syncMain=()=>{const on=KEYS.map(k=>$('#'+k[1])).find(b=>b&&b.getAttribute('aria-expanded')==='true');place(main,on)};
+  KEYS.forEach(k=>new MutationObserver(syncMain).observe($('#'+k[1]),{attributes:true,attributeFilter:['aria-expanded']}));
+  addEventListener('resize',()=>{main.classList.add('np-still');syncMain();requestAnimationFrame(()=>main.classList.remove('np-still'))});
+  /* bản sao trong từng màn hình phủ: tên + biểu tượng giống thanh ngoài, mục hiện tại sáng sẵn */
+  const closeAll=()=>{['#stX','#mmX','#dvX'].forEach(q=>{const o=$(q).closest('.story,.mm,.dv');if(o&&o.classList.contains('open'))$(q).click()});try{drClose()}catch(e){}};
+  const go=k=>{closeAll();setTimeout(()=>{if(k==='story')openStory();else if(k==='mm')openMM();else if(k==='docs')openDwg();else{const b=$('#layBtn');if(b.getAttribute('aria-expanded')!=='true')b.click()}},60)};
+  const mk=(cur)=>{const P=document.createElement('nav');P.className='npill np-ov';P.setAttribute('aria-label','Chuyển nhanh giữa các phần');
+    P.innerHTML='<i class="np-i" aria-hidden="true"></i>'+KEYS.map(([k,id])=>{const b=$('#'+id);const sv=b.querySelector('svg').outerHTML;const t=b.querySelector('span').textContent;
+      return `<button type="button" class="np-b${k===cur?' on':''}" data-k="${k}">${sv}<span>${t}</span></button>`}).join('');
+    P.querySelectorAll('.np-b').forEach(b=>b.onclick=()=>{if(b.dataset.k!==cur)go(b.dataset.k)});return P};
+  [['#story .st-hd','story'],['#mm .mm-hd','mm'],['#dv .dv-hd','docs']].forEach(([q,k])=>{const h=$(q);if(!h)return;const P=mk(k);h.insertBefore(P,h.firstChild);P._cur=k});
+  const syncOv=()=>document.querySelectorAll('.np-ov').forEach(P=>{const b=P.querySelector('.np-b.on');P.classList.add('np-still');place(P,b);requestAnimationFrame(()=>P.classList.remove('np-still'))});
+  [['story','#story'],['mm','#mm'],['dv','#dv']].forEach(([k,q])=>new MutationObserver(syncOv).observe($(q),{attributes:true,attributeFilter:['class']}));
+  const fitSrch=()=>{const q=$('#srchWrap'),f=$('#leftDock');if(!q)return;if(innerWidth<=980){q.style.width='';return}
+    const w=f&&!f.classList.contains('closed')&&f.offsetWidth?f.offsetWidth:300;q.style.width=Math.min(w,380)+'px'};
+  fitSrch();setTimeout(fitSrch,700);addEventListener('resize',fitSrch);
+  const inf=$('#leftDock');if(inf)new MutationObserver(fitSrch).observe(inf,{attributes:true,attributeFilter:['class','style']});
+  syncMain();setTimeout(syncMain,600);
 })();
 $('#mmBtn').onclick=openMM;$('#mmX').onclick=closeMM;$('#mmFitB').onclick=()=>mmFit();$('#mmOpenAll').onclick=()=>mmSetAll(true);$('#mmCollapse').onclick=()=>mmSetAll(false);$('#mmPlay').onclick=mmPlay;
 $('#mmPanelX').onclick=()=>$('#mmPanel').classList.add('closed');document.querySelectorAll('#mmMode button').forEach(b=>b.onclick=()=>mmSetMode(b.dataset.m));
