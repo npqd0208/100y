@@ -3477,6 +3477,11 @@ function buildCards(){
   L.innerHTML=CHAP.map((c,ci)=>{const p0=chStart(ci),ids=ORDER.slice(p0,p0+CHN[ci]);
     return `<div class="cn-grp" data-c="${ci}"><button class="cn-ch" type="button" data-c="${ci}" aria-expanded="false" aria-current="false"><i class="cn-no">${ci+1}</i><span class="cn-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span><i class="cn-chev" aria-hidden="true"></i></button><div class="cn-sc" role="group" aria-label="Các cảnh của chương ${ci+1}">${ids.map((k,j)=>`<button class="cn-it" type="button" data-i="${k}" data-c="${ci}" aria-pressed="false" aria-label="Cảnh ${ci+1}.${j+1}: ${esc(SC[k].t)}" title="${esc(SC[k].s)}"><span class="ci-top"><i class="ci-idx">${ci+1}.${j+1}</i>${ic(SC[k].ic)}</span><span class="ci-n">${SC[k].n}${SC[k].u?`<small>${SC[k].u}</small>`:''}</span><b class="ci-t">${esc(SC[k].t)}</b><span class="ci-s">${esc(SC[k].s)}</span></button>`).join('')}</div></div>`}).join('');
   document.querySelectorAll('.cn-ch').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;
+    if(innerWidth<=980){/* điện thoại: bấm chương chỉ bung/thu các cảnh của chương, không tự bay và không đóng danh sách; bấm một cảnh mới chuyển cảnh */
+      const g=b.closest('.cn-grp'),on=!g.classList.contains('open');
+      document.querySelectorAll('.cn-grp.open').forEach(x=>{if(x!==g){x.classList.remove('open');const h=x.querySelector('.cn-ch');h&&h.setAttribute('aria-expanded','false')}});
+      g.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');
+      if(on)setTimeout(()=>g.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}),60);return}
     if(RAIL.open===c){const g=b.closest('.cn-grp');const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');return}
     stopPlay();setScene(ORDER[chStart(c)])});
   document.querySelectorAll('.cn-it').forEach(b=>b.onclick=()=>{stopPlay();setScene(+b.dataset.i)});
