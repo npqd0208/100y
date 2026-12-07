@@ -2300,9 +2300,9 @@ body.dr-on{overflow:hidden}
   <div class="bd" id="iBody"></div>
 </section>
 
-<!-- TAB DỌC BÊN TRÁI: 5 chương, bấm để sổ ra các cảnh -->
+<!-- TAB DỌC BÊN TRÁI: 6 chương, bấm để sổ ra các cảnh -->
 <nav class="pnl chnav glass" id="chnav" aria-label="Các chương quy hoạch">
-  <div class="cn-hd"><div><b>Quy hoạch</b><small>5 chương</small></div><button class="cn-x" id="cnHide" type="button" title="Thu gọn" aria-label="Thu gọn danh sách chương">‹</button></div>
+  <div class="cn-hd"><div><b>Quy hoạch</b><small>6 chương</small></div><button class="cn-x" id="cnHide" type="button" title="Thu gọn" aria-label="Thu gọn danh sách chương">‹</button></div>
   <div class="cn-list" id="cnList"></div>
   <div class="cn-ft"><button class="cn-pn" id="cnPrev" type="button" aria-label="Cảnh trước">‹ Trước</button><button class="cn-pn" id="cnNext" type="button" aria-label="Cảnh sau">Sau ›</button></div>
 </nav>
@@ -3302,15 +3302,16 @@ const SC=[
  {n:'4.000–6.000',u:'ha',t:'Logistics đa phương thức',s:'9 khu vực: cảng, sân bay, cao tốc, đường sắt, cảng cạn',ic:'port',v:{road:1,rail:1,chan:1,acc:1},cam:{center:[106.85,10.82],zoom:8.6,pitch:30,bearing:0},go:()=>logiCard()},
   {n:'≥ 40%',u:'nước mưa giữ lại',t:'Thích ứng với nước',s:'Đô thị bọt biển, 7 tiểu vùng chống ngập, Net Zero 2045',ic:'drop',v:{water:1},cam:{center:[106.72,10.74],zoom:9.6,pitch:20,bearing:0},go:()=>waterCard()},
   {n:'7',u:'khu xử lý chất thải',t:'Cấp nước, nước thải, chất thải',s:'3 vùng cấp nước, xử lý 80% nước thải, tái chế trên 90% rác',ic:'gear',v:{},cam:{center:[106.8,10.84],zoom:8.9,pitch:0,bearing:0},go:()=>utilCard()},
-  {n:'10',u:'vùng phụ tải điện',t:'Năng lượng và hạ tầng số',s:'LNG Hiệp Phước, Long Sơn; ngầm hóa lưới điện; trung tâm dữ liệu quốc gia',ic:'bolt',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>energyCard()},
+  {n:'10',u:'vùng phụ tải điện',t:'Năng lượng',s:'LNG Hiệp Phước, Long Sơn; lưới 500, 220, 110 kV; ngầm hóa lưới điện',ic:'bolt',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>energyCard()},
   {n:'3',u:'tầng ngầm',t:'Không gian ngầm và tầm thấp',s:'Ga ngầm bán kính 400 m, 6 trung tâm ngầm, UAV dưới 3.000 m',ic:'layers',v:{metro:1,ugt:1},cam:{center:[106.7,10.776],zoom:12.3,pitch:55,bearing:-20},go:()=>underCard()},
   {n:'19–20',u:'nghìn ha cây xanh',t:'Không gian xanh, mặt nước',s:'Rừng Cần Giờ, Bình Châu – Phước Bửu, sông Sài Gòn – Đồng Nai',ic:'leaf',v:{water:1,links:1},cam:{center:[106.9,10.72],zoom:8.6,pitch:20,bearing:0},go:()=>greenCard()},
   {n:'8',u:'phân vùng cảnh quan',t:'Kiến trúc cảnh quan',s:'Di sản, địa hình, cảnh quan; 5 vành đai, 4 hành lang đặc trưng',ic:'city',v:{zones:1,road:1},cam:{center:[106.78,10.86],zoom:8.7,pitch:35,bearing:-10},go:()=>landCard()},
-  {n:'9',u:'điểm trên chuỗi biển',t:'Không gian biển',s:'Cần Giờ – Gành Rái – Cái Mép – Long Sơn – Vũng Tàu – Hồ Tràm – Côn Đảo',ic:'wave',v:{sea:1},cam:{center:[107.18,10.47],zoom:10.05,pitch:38,bearing:8},go:()=>seaCard()}];
+  {n:'9',u:'điểm trên chuỗi biển',t:'Không gian biển',s:'Cần Giờ – Gành Rái – Cái Mép – Long Sơn – Vũng Tàu – Hồ Tràm – Côn Đảo',ic:'wave',v:{sea:1},cam:{center:[107.18,10.47],zoom:10.05,pitch:38,bearing:8},go:()=>seaCard()},
+  {n:'~100%',u:'dân số phủ sóng di động',t:'Hạ tầng số',s:'5G, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3',ic:'chip',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>digitalCard()}];
 /* ===== 5 CHƯƠNG: chỉ đổi thứ tự hiển thị, chỉ số cảnh giữ nguyên nên các liên kết cũ vẫn đúng ===== */
-let ORDER=[0,13,10,11, 1,2,3,4,21,12, 7,8,20,9, 6,5,14,18, 15,16,17,19];
-const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, cảnh quan, dự án'},{t:'Giao thông và logistics',d:'Đường sắt, cửa ngõ, hàng hóa, ngầm'},{t:'Hạ tầng và môi trường',d:'Nước, năng lượng, chất thải, cây xanh'}];
-let CHN=[4,6,4,4,4];
+let ORDER=[0,13,10,11, 1,2,3,4,21,12, 7,8,20,9, 6,5,14,18, 15,16,19, 17,22];
+const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, cảnh quan, dự án'},{t:'Giao thông và logistics',d:'Đường sắt, cửa ngõ, hàng hóa, ngầm'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'}];
+let CHN=[4,6,4,4,3,2];
 if(ORDER.length!==SC.length||new Set(ORDER).size!==SC.length||ORDER.some(i=>!SC[i])){ORDER=SC.map((_,i)=>i);CHN=[SC.length]}
 const POS={};ORDER.forEach((i,p)=>POS[i]=p);
 const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=CHN[c]}return CHN.length-1};
@@ -3334,11 +3335,12 @@ const SUM=['TP.HCM sau sắp xếp (gộp Bình Dương, Bà Rịa – Vũng Tà
  'Logistics là mạng lưới cảng, sân bay, kho bãi, đường bộ, đường sắt để vận chuyển hàng hóa. Thành phố có 9 khu vực logistics, mỗi khu một vai trò riêng.',
  'Thay vì chỉ chống ngập, Thành phố học cách sống chung với nước: giữ, thấm nước mưa tại chỗ, xây cống kiểm soát triều, giữ lại vùng trũng tự nhiên.',
  'Hạ tầng môi trường bảo đảm nước sạch cho mọi người, xử lý nước thải và rác theo hướng tái chế, hạn chế chôn lấp.',
- 'Điện ngày càng xanh hơn (điện khí LNG, năng lượng tái tạo), lưới điện được ngầm hóa dần; 5G, cáp quang, trung tâm dữ liệu làm nền cho kinh tế số.',
+ 'Điện ngày càng xanh hơn: điện khí LNG, năng lượng tái tạo, hydrogen, lưới điện thông minh; lưới 220 kV, 110 kV trong đô thị được ngầm hóa dần.',
  'Thành phố dùng cả không gian dưới lòng đất (ga ngầm, đường ngầm, trữ nước) và bầu trời tầm thấp (drone giao hàng, quản lý đô thị) để có thêm chỗ phát triển.',
  'Khung xanh – xanh dương gồm rừng Cần Giờ, các khu bảo tồn, sông Sài Gòn – Đồng Nai và hệ công viên giúp Thành phố mát hơn, đẹp hơn, ít ngập hơn.',
  'Mỗi khu vực có hình ảnh kiến trúc riêng: khu lịch sử được bảo tồn, khu ven sông được chỉnh trang, khu mới phát triển dựa trên địa hình và cảnh quan.',
- 'Biển là động lực tăng trưởng lâu dài: một chuỗi liên kết từ Cần Giờ, vịnh Gành Rái, Cái Mép – Thị Vải, Long Sơn, Vũng Tàu, Long Hải – Hồ Tràm ra tới Côn Đảo. Mỗi nơi một vai trò: cảng, năng lượng, du lịch, bảo tồn.'];
+ 'Biển là động lực tăng trưởng lâu dài: một chuỗi liên kết từ Cần Giờ, vịnh Gành Rái, Cái Mép – Thị Vải, Long Sơn, Vũng Tàu, Long Hải – Hồ Tràm ra tới Côn Đảo. Mỗi nơi một vai trò: cảng, năng lượng, du lịch, bảo tồn.',
+ 'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.'];
 let LEAD='';
 function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div><p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
 /* giải nghĩa thuật ngữ: rê chuột hoặc chạm vào chữ có gạch chân chấm */
@@ -3816,14 +3818,19 @@ function utilCard(){htShow(['d13','d14']);
   <li>Mạng lưới phòng cháy, chữa cháy bố trí theo phân bố dân cư, nguy cơ cháy nổ và thời gian tiếp cận.</li></ul>
   <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['13','14'])}${DWB('13')}${DWB('14')}
   <div class="src">Nguồn: ${SRC_QD}, tr.62–65 (cấp nước, phòng cháy chữa cháy, thoát nước thải, chất thải rắn, nghĩa trang).</div>`);bindAll()}
-function energyCard(){htShow(['d10','d11']);
-  card('Năng lượng và hạ tầng số','Điện xanh, lưới thông minh, trung tâm dữ liệu',MET([['10','Vùng phụ tải điện'],['LNG','Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4'],['~100%','Dân số được phủ sóng băng rộng di động'],['40 ha','Trung tâm dữ liệu quốc gia 3 (Long Sơn)']])+`${htLegend()}`+
+function energyCard(){htShow(['d10']);
+  card('Năng lượng','Điện xanh, lưới điện thông minh, LNG',MET([['10','Vùng phụ tải điện'],['LNG','Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4'],['500 kV','Lưới truyền tải: cải tạo, xây mới'],['Ngầm hóa','Đường dây 220 kV, 110 kV trong đô thị']])+`${htLegend()}`+
   `<ul class="pts"><li>Chuyển dịch sang năng lượng xanh, phát thải thấp: năng lượng tái tạo, LNG, hydrogen, hệ thống lưu trữ năng lượng (BESS), lưới điện thông minh.</li>
   <li>Cải tạo, xây mới lưới truyền tải 500 kV, 220 kV, 110 kV; từng bước ngầm hóa đường dây 220 kV, 110 kV trong khu đô thị tập trung.</li>
-  <li>Cấp xăng dầu, khí đốt hiện đại, an toàn, có dự phòng; chiếu sáng đô thị hiệu suất cao, điều khiển thông minh.</li>
-  <li>Phổ cập 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; thu hút trung tâm dữ liệu tối thiểu chuẩn Tier 3.</li></ul>
-  <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['10','11'])}${DWB('10')}${DWB('11')}
-  <div class="src">Nguồn: ${SRC_QD}, tr.65–67 (cấp điện, năng lượng, chiếu sáng, bưu chính, viễn thông, hạ tầng số).</div>`,'dc3');bindAll()}
+  <li>Cấp xăng dầu, khí đốt hiện đại, an toàn, có dự phòng; chiếu sáng đô thị hiệu suất cao, điều khiển thông minh.</li></ul>
+  <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['10'])}${DWB('10')}
+  <div class="src">Nguồn: ${SRC_QD}, tr.65–67 (cấp điện, năng lượng, chiếu sáng).</div>`);bindAll()}
+function digitalCard(){htShow(['d11']);
+  card('Hạ tầng số','5G, cáp quang, trung tâm dữ liệu',MET([['~100%','Dân số được phủ sóng băng rộng di động'],['40 ha','Trung tâm dữ liệu quốc gia 3 (Long Sơn)'],['Tier 3','Chuẩn tối thiểu của trung tâm dữ liệu'],['5G+','Phổ cập 5G và thế hệ tiếp theo']])+`${htLegend()}`+
+  `<ul class="pts"><li>Phổ cập 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; thu hút trung tâm dữ liệu tối thiểu chuẩn Tier 3.</li>
+  <li>Phát triển bưu chính, viễn thông và hạ tầng số đồng bộ với hạ tầng kỹ thuật đô thị.</li></ul>
+  <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['11'])}${DWB('11')}
+  <div class="src">Nguồn: ${SRC_QD}, tr.65–67 (bưu chính, viễn thông, hạ tầng số).</div>`,'dc3');bindAll()}
 function underCard(){
   card('Không gian ngầm và tầm thấp','Ba tầng ngầm, ga ngầm và bầu trời cho UAV',MET([['3','Tầng ngầm: nông, sâu, rất sâu'],['400 m','Bán kính quy hoạch quanh ga ngầm'],['6','Trung tâm không gian ngầm chính'],['< 3.000 m','Không gian tầm thấp cho UAV']])+
   `<ul class="pts"><li>Tầng nông gắn với sử dụng đất trên mặt; tầng sâu cho công trình, hạ tầng đô thị; tầng rất sâu cho hạ tầng cần cách ly như điện cao thế, tuyến thoát nước lớn.</li>
