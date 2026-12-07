@@ -29,7 +29,7 @@ E-map Quy hoạch tổng thể TP.HCM 2025–2050 (QĐ 7308/QĐ-UBND), https://1
 - Bảng "Hiện tại ↔ Tương lai": `openMir`, `mirSet(hz,dur)`, `mirCount`, `mirObs` (hàng hiện dần khi cuộn, KHÔNG chạy số); số chỉ chạy khi bấm tab năm. Mặc định mở ở 2050.
 - Sơ đồ tổng quan (hub): `hbIntro` vòng quét, các nhánh hiện lần lượt; bong bóng cao cố định 80px để rê chuột không làm nhảy bố cục.
 - Phông: Inter (nội dung, số) + Playfair Display (tiêu đề lớn: `.info .hd>h3`, `.mir-tt h2`, `.hb-ttl h3`…), tải từ Google Fonts.
-- `sw.js`: tăng `const V` (hiện `v20`) mỗi lần deploy để trình duyệt lấy bản mới; danh sách precache gồm `gis/d5/d10–d14.geojson`.
+- `sw.js`: tăng `const V` (hiện `v22`) mỗi lần deploy để trình duyệt lấy bản mới; danh sách precache gồm `gis/d5/d10–d14.geojson`.
 
 ## Dữ liệu
 - `gis/d5/`: hạ tầng số hóa. `d10` năng lượng, `d11` hạ tầng số, `d12` thoát nước mưa, `d13` nước thải (49/50 trạm; Phú Giáo 02 không rõ vị trí),
@@ -48,7 +48,18 @@ E-map Quy hoạch tổng thể TP.HCM 2025–2050 (QĐ 7308/QĐ-UBND), https://1
 - `1af5c47`: mỗi loại hạ tầng một hình, một màu, có chú giải.
 - `448e2aa`: chú giải chuyển sang khung trái (làm nổi, bật hết / tắt hết); bảng so sánh chỉ chạy số khi bấm năm; phông Inter + Playfair Display.
 - `3ef029b`: cập nhật README.
-- Bản lưu hiện tại: bản lưu 1 = `1af5c47`, bản lưu 2 = `c0cf7d0`.
+- Đợt sửa lỗi 06/12/2026 (trước hạn nộp): `htSync` nhân độ dày nét bằng `['*',1.6,interpolate(zoom)]` làm MapLibre báo lỗi
+  khi làm nổi một loại tuyến ở chú giải; nay nhân thẳng các mức trong `interpolate`. Thêm chốt `if(!MMR)return` cho `mmSetMode`, `mmSearch`.
+  Đã kiểm tra tự động bằng Playwright + MapLibre thật (WebGL phần mềm): 22 cảnh, chú giải, khung thông tin, 209 bảng (168 phường xã,
+  5 tỉnh, 36 điểm), so sánh, sơ đồ tư duy 4 chế độ, bản vẽ, câu chuyện, tìm kiếm, máy tính và điện thoại, `classic.html`: không còn lỗi JS.
+  Lưu ý khi tự kiểm thử: khối script chính nằm trong `{…}` nên `const` như `SC`, `map` không truy cập được từ ngoài; đặt `window.__EMAP_DEV=1` để qua lớp chống sao chép.
+- Sửa tiếp: bảng Hiện tại ↔ Tương lai mở từ Sơ đồ tư duy, bấm "Trên bản đồ" / "Xem ngay trên bản đồ" bị sơ đồ che; nay `mirMap()` đóng sơ đồ rồi mới `cmpOn`.
+- Làm nổi theo chú giải (mọi cảnh): `LGI` (loại biểu tượng điểm), `lgfSet(spec)`, `lgfBind(L)`, `lgfCount()`. Mục chú giải có `data-lgi` (biểu tượng `pts` theo thuộc tính `i`),
+  `data-lgu` (loại đô thị, lớp `urb`), `data-lgk` (`poles`/`sats`), `data-lgl` (lớp GL: `nd-n`, `nd-b`, `cr`, `lc0`, `lc1`). Biểu tượng điểm vẽ trên canvas nhãn thông minh,
+  nên làm nổi qua `SL.lgf` trong `slDraw` (vòng sáng, to lên, loại khác mờ .3) và `SL.lgfv` trong chữ ký vẽ lại. `lgfCount` chạy sau `moveend`: ẩn loại không có trong khung nhìn
+  (bỏ phần bị khung trái, khung thông tin, thanh thẻ cảnh che), ghi số lượng. `legend()` gọi `lgfSet(null,1)` để bỏ làm nổi mỗi lần dựng lại.
+- Cảnh 3.3 Kiến trúc cảnh quan: hồ sơ không có bản đồ ranh giới cho "8 phân vùng" (chỉ là lời văn QĐ; bản vẽ 17 vẽ 10 vùng). Cảnh hiện `zones` + `road`, thẻ có ghi chú nói rõ. Không tự vẽ ranh giới 8 phân vùng.
+- Bản lưu hiện tại: bản lưu 1 = `1aafb97`, bản lưu 2 = `448e2aa`.
 
 ## Việc còn mở / cần để ý
 - Độ mượt trên máy thật: đã bỏ blur và tạm dừng hiệu ứng khi kéo bản đồ; nếu chủ repo còn thấy giật thì đo bằng DevTools Performance trên máy họ.
