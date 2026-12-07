@@ -3418,12 +3418,12 @@ const SC=[
   {n:'~100%',u:'dân số phủ sóng di động',t:'Hạ tầng số',s:'5G, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3',ic:'chip',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>digitalCard()}];
 /* ===== 5 CHƯƠNG: chỉ đổi thứ tự hiển thị, chỉ số cảnh giữ nguyên nên các liên kết cũ vẫn đúng ===== */
 SC.push({...SC[0]});/* cảnh 23: thẻ 5-5-5-10 ở mục 1.2 (cùng nội dung với 2.1) */
-let ORDER=[11,23,13,10, 0,21, 7,8,20,9, 6,5,14,18, 15,16,19, 17,22];
+let ORDER=[11,23,13,10, 0,21, 7,8,9, 6,5,14,18, 15,16,19, 17,22];
 /* cảnh không có thẻ riêng trong danh sách: 1–4 là thẻ con của 5-5-5-10, 12 (Côn Đảo) mở từ bản đồ */
-const HOST={12:21};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
+const HOST={12:21,20:8};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
 const hostOf=i=>SUBS.has(i)?(SUB_HOST===23?23:0):(HOST[i]??i);
-const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, cảnh quan, dự án'},{t:'Giao thông và logistics',d:'Đường sắt, cửa ngõ, hàng hóa, ngầm'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'}];
-let CHN=[4,2,4,4,3,2];
+const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, dự án'},{t:'Giao thông và logistics',d:'Đường sắt, cửa ngõ, hàng hóa, ngầm'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'}];
+let CHN=[4,2,3,4,3,2];
 if(new Set(ORDER).size!==ORDER.length||ORDER.some(i=>!SC[i])||CHN.reduce((a,b)=>a+b,0)!==ORDER.length){ORDER=SC.map((_,i)=>i);CHN=[SC.length]}
 const POS={};ORDER.forEach((i,p)=>POS[i]=p);
 const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=CHN[c]}return CHN.length-1};
@@ -4654,8 +4654,7 @@ const MM={t:'TP.HCM 2025–2050',s:'Tầm nhìn 100 năm · từ đô thị đ�
    {t:'Tổ chức không gian đô thị',s:'TOD, chiều cao, ngầm, tầm thấp',dw:'17',c:[
      {t:'Mô hình tăng trưởng',s:'4 giai đoạn đến sau 2045',d:['2026–2030: bốn trụ cột (công nghệ đột phá, đổi mới sáng tạo, hạ tầng chiến lược, dịch vụ đô thị)','2031–2035: khai thác hạ tầng khung','2036–2045: kinh tế tri thức','Sau 2045: đô thị toàn cầu'],src:SRC_QD},
      {t:'TOD',s:'Đô thị 15 phút, đa tâm 30 phút',d:['Đô thị 15 phút, thành phố đa tâm 30 phút','Nén, hỗn hợp trong bán kính 400–800 m quanh ga'],go:'scene:6',src:SRC_QD},
-     {t:'Kiến trúc cảnh quan',s:'8 phân vùng · 5 vành đai · 4 hành lang',go:'scene:20',d:['8 phân vùng kiến trúc cảnh quan','5 vành đai: VĐ2, 3, 4, 4,5 (trên CT02 – QL56B), VĐ5','4 hành lang: sông Sài Gòn; sinh thái sông Đồng Nai; sinh thái Soài Rạp; kinh tế ven biển Gò Công Đông – Cần Giờ – BR-VT – Đồng Nai'],dw:'17',src:SRC_QD},
-     {t:'Chiều cao',s:'Cao tầng chọn lọc',go:'scene:20',d:['Cao tầng chọn lọc ở Thủ Thiêm, trung tâm mới, khu TOD','Mật độ thấp ở vùng sụt lún phía Tây, phía Nam'],src:SRC_QD},
+     {t:'Chiều cao',s:'Cao tầng chọn lọc',go:'scene:8',d:['Cao tầng chọn lọc ở Thủ Thiêm, trung tâm mới, khu TOD','Mật độ thấp ở vùng sụt lún phía Tây, phía Nam'],src:SRC_QD},
      {t:'Không gian ngầm',s:'Tầng nông – sâu – rất sâu',go:'scene:18',d:['Trung tâm ngầm: lõi hiện hữu, Thủ Thiêm, Chợ Lớn – Phú Thọ, Hòa Hưng – Cộng Hòa, TP mới Bình Dương, BR-VT','2 trục ngầm Bắc – Nam, tuyến dọc sông Sài Gòn'],src:SRC_QD},
      {t:'Tầm thấp · tầm cao',s:'Dưới và trên 3.000 m',d:['Tầm thấp dưới 3.000 m (UAV trong 1.000 m); tầm cao trên 3.000 m','Lập quy hoạch riêng sau quy hoạch tổng thể'],dw:'25',go:'scene:18',src:SRC_QD},
      {t:'Xanh – nước',s:'An ninh nguồn nước',d:['Bảo vệ hồ Dầu Tiếng, Đá Đen, Sông Ray','Vành đai xanh, nêm xanh, vùng đệm sinh thái'],dw:'18',go:'scene:19',src:SRC_QD},
