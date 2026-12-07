@@ -1182,7 +1182,7 @@ body.showing .card[aria-pressed=true]{box-shadow:0 0 0 1px rgba(56,189,248,.55),
   /* thanh trên gọn: logo, ô tìm, menu, lớp */
   .mob-only{display:inline-flex!important}
   .bar{gap:6px}
-  .bar #storyBtn,.bar #showBtn,.bar #themeBtn,.bar #mmBtn,.bar #mirBtn,.bar #dwgBtn,.bar #camReset,.bar #viewSeg,.bar .sp{display:none!important}
+  .bar #themeBtn,.bar #dwgBtn,.bar #camReset,.bar #viewSeg,.bar .sp{display:none!important}
   .brand{padding:5px}.brand>div:last-child{display:none}.logo{width:30px;height:30px}
   .bar>.srch{flex:1 1 auto;width:auto;min-width:0;max-width:none}
   .srch input{height:40px;font-size:16px}
@@ -2182,10 +2182,19 @@ html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=l
 html[data-theme=light] .npill.gold .np-i{background:linear-gradient(135deg,#fde68a,#f59e0b)}
 html[data-theme=light] .bar .npill .np-home,html[data-theme=light] .npill .np-b[data-k=home]{color:#b45309}
 html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill .np-b[data-k=home].on{color:#3b2300}
-@media (max-width:760px){.bar .npill .np-b span{display:none}.bar .npill .np-b{padding:0;width:38px;justify-content:center}.bar .npill .np-b .np-led{position:absolute;top:7px;right:7px}}
+@media (max-width:760px){.bar .npill .np-b span{display:none}.bar .npill .np-b{padding:0;width:38px;justify-content:center}.bar .npill .np-home .np-led{position:absolute;top:7px;right:7px}}
 @media (prefers-reduced-motion:reduce){.npill .np-led,.npill.gold .np-i{animation:none}}
 
 .lead .lead-goal{margin:2px 0 8px;font-size:15.5px;font-weight:750;letter-spacing:-.01em;color:var(--gold,#f5c06a)}
+
+/* Lớp: ô chữ nhật nhỏ ở rìa phải thanh trên, tách khỏi viên thuốc */
+.bar>#layBtn.lay-tab{height:38px;min-height:0;padding:0 13px;border-radius:10px;margin-left:2px;gap:7px;font-size:13px;font-weight:650;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);display:inline-flex;align-items:center;flex-direction:row;writing-mode:horizontal-tb;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.bar>#layBtn.lay-tab svg{color:inherit}
+.bar>#layBtn.lay-tab[aria-expanded=true]{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.38)}
+@media (hover:hover){.bar>#layBtn.lay-tab:hover:not([aria-expanded=true]){background:rgba(255,255,255,.08)}}
+html[data-theme=light] .bar>#layBtn.lay-tab{background:#fff;color:#0f1b3d;border-color:rgba(20,40,64,.1)}
+html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linear-gradient(135deg,#0f1650,#1e2a8a);color:#fff}
+@media (max-width:760px){.bar>#layBtn.lay-tab{width:38px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -2250,42 +2259,31 @@ html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill 
 
 
   <div class="npill" id="npMain" role="tablist" aria-label="Chức năng chính"><i class="np-i" aria-hidden="true"></i>
-  <button class="ib glass np-b np-home" id="npHome" type="button" title="Về bản đồ tổng thể E-map như lúc mới vào"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><i class="np-led" aria-hidden="true"></i><span>E-map</span></button>
-  <div class="tgrp" id="grpSector">
-    <button class="ib glass tg-btn" id="tgSector" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuSector" title="Xem nhanh quy hoạch: trình chiếu và 9 chủ đề lớn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
-      <span>Quy hoạch 100 năm</span><i class="tg-chev" aria-hidden="true"></i>
-    </button>
-    <div class="tmenu glass" id="menuSector" hidden>
+  <div class="tgrp" id="grpHome">
+    <button class="ib glass tg-btn np-home" id="npHome" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuHome" title="Bản đồ tổng thể E-map và trình chiếu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><i class="np-led" aria-hidden="true"></i><span>E-map</span><i class="tg-chev" aria-hidden="true"></i></button>
+    <div class="tmenu glass" id="menuHome" hidden>
+      <button class="ib tm-row" id="homeGo" type="button" title="Về bản đồ tổng thể như lúc mới vào"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Bản đồ tổng thể</span></button>
       <button class="ib glass show-btn" id="showBtn" aria-pressed="false" title="Trình chiếu: tự chạy lần lượt qua các cảnh (phím Space để dừng/chạy, Esc để thoát)">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-stop" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
     <span>Trình chiếu</span>
   </button>
-      <button class="ib story-btn" id="storyBtn" title="Hiểu quy hoạch 100 năm qua 9 chương ngắn">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
-    <span>Mở cả 9 chương “Hiểu nhanh”</span>
-  </button>
-      <div class="tm-h">9 chủ đề lớn (bấm để mở đúng chủ đề)</div>
-      <div class="tm-list" id="sectorList"></div>
     </div>
   </div>
-
   <div class="tgrp" id="grpMind">
-    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Sơ đồ tư duy và so sánh hiện tại, tương lai">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M9.6 10.2L5.6 6.4M14.4 10.2l4-3.8M9.6 13.8l-4 3.8M14.4 13.8l4 3.8"/></svg>
-      <span>Mindmap</span><i class="tg-chev" aria-hidden="true"></i>
-    </button>
+    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Key Takeaways và Mindmaps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg><span>Mindmap</span><i class="tg-chev" aria-hidden="true"></i></button>
     <div class="tmenu glass" id="menuMind" hidden>
-      <button class="ib glass mm-btn" id="mmBtn" title="Sơ đồ tư duy: bấm để bung từng nhánh của quy hoạch">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M9.6 10.2L5.6 6.4M14.4 10.2l4-3.8M9.6 13.8l-4 3.8M14.4 13.8l4 3.8"/></svg>
-    <span>Sơ đồ tư duy (toàn bộ)</span>
+      <button class="ib story-btn" id="storyBtn" title="Key Takeaways: những điểm chính của quy hoạch 100 năm">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+    <span>Key Takeaways</span>
   </button>
-      <button class="ib glass mir-btn" id="mirBtn" title="Hiện tại ↔ Tương lai: so sánh TP.HCM hôm nay với mục tiêu quy hoạch 2030, 2050 và tầm nhìn 100 năm">
+      <button class="ib glass mm-btn" id="mmBtn" title="Mindmaps: sơ đồ tư duy, bấm để bung từng nhánh">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M9.6 10.2L5.6 6.4M14.4 10.2l4-3.8M9.6 13.8l-4 3.8M14.4 13.8l4 3.8"/></svg>
+    <span>Mindmaps</span>
+  </button>
+      <button style="display:none" class="ib glass mir-btn" id="mirBtn" title="Hiện tại ↔ Tương lai: so sánh TP.HCM hôm nay với mục tiêu quy hoạch 2030, 2050 và tầm nhìn 100 năm">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M9 7H5.5A2.5 2.5 0 0 0 3 9.5v5A2.5 2.5 0 0 0 5.5 17H9"/><path d="M15 7h3.5A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5H15"/><path d="M6.5 12h1.5M16 12h1.5"/></svg>
     <span>So sánh hiện tại ↔ tương lai</span>
   </button>
-      <div class="tm-h">Nhánh lớn của sơ đồ (bấm để mở đúng nhánh)</div>
-      <div class="tm-list" id="mindList"></div>
     </div>
   </div>
 
@@ -2301,11 +2299,12 @@ html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill 
       <div class="tm-list" id="docList"></div>
     </div>
   </div>
-  <button class="ib glass np-lay" id="layBtn" aria-expanded="false">
+
+  </div>
+  <button class="ib glass lay-tab" id="layBtn" aria-expanded="false">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
     <span>Lớp</span>
   </button>
-  </div>
 
   <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 
@@ -2388,9 +2387,9 @@ html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill 
 <div class="mobmenu glass" id="mobMenu" hidden>
   <button data-mm="themeBtn"><b>◐</b><span>Giao diện sáng / tối</span></button>
   <button data-mm="showBtn"><b>▶</b><span>Trình chiếu</span></button>
-  <button data-mm="storyBtn"><b>📖</b><span>Hiểu nhanh 3 phút</span></button>
+  <button data-mm="storyBtn"><b>📖</b><span>Key Takeaways</span></button>
   <button data-mm="mirBtn"><b>⇆</b><span>Hiện tại ↔ Tương lai</span></button>
-  <button data-mm="mmBtn"><b>🧠</b><span>Sơ đồ tư duy</span></button>
+  <button data-mm="mmBtn"><b>🧠</b><span>Mindmaps</span></button>
   <button data-mm="dwgBtn"><b>🗺️</b><span>Bản đồ gốc</span></button>
   <button data-mm="v3d" id="mm3d"><b>🧊</b><span>Chế độ 3D</span><i></i></button>
   <button data-mm="trustBtn"><b>ℹ️</b><span>Nguồn & độ tin cậy</span></button>
@@ -2408,7 +2407,7 @@ html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill 
     <button class="st-x mm-xs" id="mmX" aria-label="Về bản đồ">×</button>
     <div class="mm-tools" id="mmTools">
       <div class="mm-srch"><input id="mmQ" type="search" placeholder="Tìm trong sơ đồ…" autocomplete="off"><div id="mmRes" class="mm-res" hidden></div></div>
-      <div class="seg2" id="mmMode"><button data-m="all" aria-pressed="true">Toàn cảnh</button><button data-m="map" aria-pressed="false">Sơ đồ</button></div>
+      
       <button class="dv-b play" id="mmPlay">▶ Kể chuyện</button>
       <button class="dv-b" id="mmOpenAll">Mở hết</button>
       <button class="dv-b" id="mmCollapse">Thu gọn</button>
@@ -2451,7 +2450,7 @@ html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill 
 <!-- HIỂU NHANH: 9 CHƯƠNG -->
 <section class="story" id="story" role="dialog" aria-modal="true" aria-label="Hiểu quy hoạch 100 năm">
   <div class="st-hd">
-    <div><h2>Hiểu quy hoạch 100 năm trong 3 phút</h2><p>Lăn chuột hoặc vuốt ngang để đọc. Mỗi chương có nút mở đúng lớp trên bản đồ.</p></div>
+    <div><h2>Key Takeaways</h2><p>Lăn chuột hoặc vuốt ngang để đọc. Mỗi chương có nút mở đúng lớp trên bản đồ.</p></div>
     <div class="sp"></div>
     <button class="st-x" id="stX" aria-label="Đóng">×</button>
   </div>
@@ -3373,7 +3372,7 @@ const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=C
 const chStart=c=>CHN.slice(0,c).reduce((a,b)=>a+b,0);
 const nextSc=(i,d)=>ORDER[Math.max(0,Math.min(ORDER.length-1,(POS[i]??0)+d))];
 /* tóm tắt bằng lời thường cho từng cảnh (theo chỉ số cảnh) */
-const SUM=['Tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Phát triển nhiều trung tâm thay vì dồn hết vào lõi cũ: 10 vùng, 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết. Quay mặt ra biển, với cảng trung chuyển Cần Giờ, cảng Cái Mép, sân bay Tân Sơn Nhất và Long Thành. Đường sắt đô thị làm xương sống, phát triển đô thị nén quanh nhà ga (TOD), hướng tới đô thị 15 phút và đa tâm 30 phút.',
+const SUM=['Hướng tới tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Quan điểm lập quy hoạch: lấy con người làm trung tâm, xây dựng hệ sinh thái đổi mới sáng tạo, thể chế linh hoạt và cạnh tranh, không gian tích hợp ưu tiên hạ tầng số và dữ liệu. Định vị Thành phố là đô thị đặc biệt, siêu đô thị quốc tế, cực tăng trưởng quốc gia và hạt nhân của vùng phía Nam, giữ vị trí chiến lược về quốc phòng, an ninh. Tổ chức không gian đa cực, đa trung tâm thay vì dồn vào lõi cũ, quay mặt ra biển, lấy đường sắt đô thị làm xương sống.',
  'Thành phố được chia thành 10 vùng quản trị phát triển. Mỗi vùng có vai trò riêng (trung tâm, công nghiệp, cảng biển, sinh thái…) để quản lý và đầu tư đúng chỗ.',
  '5 cực động lực là 5 khu vực kéo tăng trưởng cho cả Thành phố: tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế.',
  '5 trung tâm vệ tinh là các đô thị đỡ việc cho các cực để người dân không phải dồn về trung tâm: Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên.',
@@ -3397,7 +3396,7 @@ const SUM=['Tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông 
  'Biển là động lực tăng trưởng lâu dài: một chuỗi liên kết từ Cần Giờ, vịnh Gành Rái, Cái Mép – Thị Vải, Long Sơn, Vũng Tàu, Long Hải – Hồ Tràm ra tới Côn Đảo. Mỗi nơi một vai trò: cảng, năng lượng, du lịch, bảo tồn.',
  'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.'];
 let LEAD='';
-function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===0?'<h4 class="lead-goal">Mục tiêu quy hoạch 100 năm</h4>':''}<p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
+function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===0?'<h4 class="lead-goal">Mục tiêu và định hướng lập quy hoạch 100 năm</h4>':''}<p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
 /* giải nghĩa thuật ngữ: rê chuột hoặc chạm vào chữ có gạch chân chấm */
 const GL={'TOD':'Phát triển đô thị quanh nhà ga giao thông công cộng: nhà ở, văn phòng, dịch vụ gom trong bán kính đi bộ.',
  'MRT':'Tàu điện ngầm hoặc trên cao sức chở lớn (metro).','LRT':'Tàu điện nhẹ, sức chở vừa, chạy trên ray riêng hoặc chung đường.',
@@ -4909,7 +4908,7 @@ function moOpen(i,orig){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv')
   let h=`<div class="sh-row"><span class="sh-stg"><i>${st+1}</i>${MOS[st]?MOS[st].t:''} · nhánh ${i+1}/${L.length}</span><span class="sp"></span><button class="sh-nv" data-d="-1" aria-label="Nhánh trước"${i?'':' disabled'}>‹</button><button class="sh-nv" data-d="1" aria-label="Nhánh sau"${i<L.length-1?'':' disabled'}>›</button><button class="sh-x" aria-label="Đóng">×</button></div>
     <header class="sh-hd"><div class="sh-ttl"><span class="mo-ic">${moIcon(x.ic)}</span><div><h3 id="moShT">${esc(moT(b.t))}</h3>${b.s?`<p>${esc(b.s)}</p>`:''}</div></div>
     ${x.n?`<div class="sh-big"><b>${esc(x.n)}</b><span>${esc(x.l)}</span></div>`:''}${x.g?`<p class="sh-g">${esc(x.g)}</p>`:''}
-    <div class="sh-act">${x.sc!=null?`<button class="sh-b pri" data-sc="${x.sc}">Xem trên bản đồ ›</button>`:''}<button class="sh-b" data-cards="1">Mở dạng thẻ</button><button class="sh-b" data-tree="1">Xem nhánh trong sơ đồ</button></div></header><div class="sh-bd">`;
+    <div class="sh-act">${x.sc!=null?`<button class="sh-b pri" data-sc="${x.sc}">Xem trên bản đồ ›</button>`:''}<button class="sh-b" data-tree="1">Xem nhánh trong sơ đồ</button></div></header><div class="sh-bd">`;
   if(b.d||b.tb||b.k)h+=`<div class="sh-sum">${moKg(b.k)}${mmDetail(b)}</div>`;
   h+=`<h4 class="sh-h">${kids.length} mục bên trong · bấm để mở</h4><div class="sh-its">${kids.map((c,j)=>{const kk=Array.isArray(c.c)?c.c.length:0,k0=c.k&&c.k[0];return `<div class="sh-it" data-j="${j}" style="--d:${60+Math.min(j,14)*35}ms"><button class="sh-ih" aria-expanded="false"><span class="sh-in">${j+1}</span><span class="sh-tx"><b>${esc(moT(c.t))}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</span>${k0?`<em>${esc(k0[0])}</em>`:kk?`<em class="c">${kk} ý</em>`:''}<i class="sh-cv" aria-hidden="true"></i></button><div class="sh-ib"><div class="sh-ibi"></div></div></div>`}).join('')}</div></div>`;
   S.innerHTML=h;S.style.setProperty('--c',b.col);S.scrollTop=0;
@@ -4921,7 +4920,6 @@ function moOpen(i,orig){const R=MMR,L=R.c,b=L[i];if(!b)return;const O=$('#moOv')
     void S.offsetWidth;S.style.transition='';void S.offsetWidth;O.classList.add('in')}else{S.classList.remove('swap');void S.offsetWidth;S.classList.add('swap')}
   S.querySelector('.sh-x').onclick=moClose;S.querySelectorAll('.sh-nv').forEach(n=>n.onclick=()=>moOpen(i+(+n.dataset.d)));
   const sc=S.querySelector('[data-sc]');if(sc)sc.onclick=()=>{closeMM();setScene(+sc.dataset.sc)};
-  S.querySelector('[data-cards]').onclick=()=>{moClose(1);mmSetMode('cards');mmCards(b,1)};
   S.querySelector('[data-tree]').onclick=()=>{moClose(1);mmSetMode('map');mmPath(b).forEach(m=>m.open=true);b.open=true;mmUpdate();mmSelect(b);setTimeout(()=>mmFit(b),120)};
   const sum=S.querySelector('.sh-sum');if(sum){moBind(sum,b);try{glossify(sum)}catch(e){}}
   S.querySelectorAll('.sh-it').forEach(it=>{const c=kids[+it.dataset.j],btn=it.querySelector('.sh-ih');btn.onclick=()=>{const on=!it.classList.contains('open');
@@ -4953,7 +4951,7 @@ function mmFx(F){F=F||$('#mmFx');F.innerHTML='<b class="fxh">Công thức nhớ<
   F.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=mmByKey(b.dataset.k);if(!n)return;if(mmMode==='list'){mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmList();mmSelect(n);return}mmPath(n).forEach(m=>{if(m.c&&Array.isArray(m.c))m.open=true});mmUpdate();setTimeout(()=>{mmSelect(n);mmFit(n.open?n:(n.parent||n),1.05)},90);document.querySelectorAll('.mm-fx button').forEach(x=>x.classList.toggle('on',x.dataset.k===b.dataset.k))})}
 function openMM(){stopPlay&&stopPlay();if(!MMR){MM.c.forEach((b,i)=>{b.no=i+1;if(!/^\d+ · /.test(b.t))b.t=(i+1)+' · '+b.t});mmIdx=0;MMR=MM;mmHydrate(MMR,0,null,'#38bdf8');MMR.open=false;(function st(n){if(n.t)n.t=String(n.t).replace(/^\s*[\u2460-\u2473]+\s*/,'');(Array.isArray(n.c)?n.c:[]).forEach(st)})(MMR)}
   $('#mm').classList.add('open');document.body.classList.add('mm-on');try{history.replaceState(null,'','#view=mm')}catch(e){}
-  if(mmMode==='all'||mmMode==='cards'){mmFx();mmSetMode(mmMode);return}
+  if(mmMode==='all'||mmMode==='cards'){mmFx();mmSetMode(innerWidth<=760?'list':'map');return}
   if(!MMR.el){mmFx();if(innerWidth<=760){MMR.open=true;mmSetMode('list');mmSelect(MMR);$('#mmPanel').classList.add('closed');return}mmVS={s:1,x:0,y:0};const {W,H}=mmStage();mmVS.x=W/2;mmVS.y=H/2;mmApply();mmUpdate();mmSelect(MMR);setTimeout(()=>{MMR.open=true;mmUpdate();setTimeout(()=>mmFit(null,1),620)},350)}
   if(innerWidth<=760&&mmMode==='map'&&!openMM._asked){openMM._asked=1}}
 function closeMM(){mmStop();$('#mm').classList.remove('open');document.body.classList.remove('mm-on');try{history.replaceState(null,'','#')}catch(e){}}
@@ -4999,7 +4997,7 @@ function drZoom(d){DR.z=Math.max(.6,Math.min(2,(DR.z||1)+d));const bd=$('#drBd')
 function drClose(){const R=$('#docRd');if(R)R.hidden=true;document.body.classList.remove('dr-on')}
 document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)return;if(e.key==='Escape'){drClose();e.stopPropagation()}else if(e.key==='PageDown'||e.key==='ArrowRight'){if(e.target.id!=='drGo'&&e.key==='ArrowRight')DR.go&&DR.go((+$('#drGo').value||1)+1)}else if(e.key==='ArrowLeft'&&e.target.id!=='drGo')DR.go&&DR.go((+$('#drGo').value||1)-1)},true);
 (function topMenus(){
-  const G=[['grpSector','tgSector','menuSector'],['grpMind','tgMind','menuMind'],['grpDocs','tgDocs','menuDocs']];
+  const G=[['grpHome','npHome','menuHome'],['grpMind','tgMind','menuMind'],['grpDocs','tgDocs','menuDocs']];
   const closeAll=ex=>G.forEach(([g,b,m])=>{if(m===ex)return;$('#'+m).hidden=true;$('#'+b).setAttribute('aria-expanded','false')});
   G.forEach(([g,b,m])=>{const B=$('#'+b),M=$('#'+m);
     B.onclick=e=>{e.stopPropagation();const open=M.hidden;closeAll(m);M.hidden=!open;B.setAttribute('aria-expanded',open?'true':'false');if(open)layPopShow&&layPopShow(false)};
@@ -5007,38 +5005,36 @@ document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)retu
   document.addEventListener('click',e=>{if(!e.target.closest('.tgrp'))closeAll(null)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll(null)});
   const row=(i,t,sm,at,k)=>`<button class="tm-it" type="button" ${at}="${k}"><i>${i}</i><span><b>${esc(t)}</b><small>${esc(sm)}</small></span></button>`;
-  $('#sectorList').innerHTML=CH.map((c,i)=>row(i+1,c.t,(c.n||'')+(c.u?' '+c.u:''),'data-ch',i)).join('');
-  $('#sectorList').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>openStoryAt(+b.dataset.ch));
-  $('#mindList').innerHTML=MM.c.map((b,i)=>row(i+1,String(b.t).replace(/^\d+ · /,''),b.s||'','data-mm',i)).join('');
-  $('#mindList').querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>openMMat(+b.dataset.mm));
   $('#docList').innerHTML=DOCS.map((d,i)=>row(i+1,d.n,d.d+' · '+d.r.split(' (')[0],'data-doc',i)).join('');
   $('#docList').querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>openDoc(+b.dataset.doc));
   const L=$('#dwgLbl');if(L)L.textContent='Thư viện bản đồ gốc ('+Object.keys(DW).length+' bản)';
 })();
 /* ============ Thanh viên thuốc: sáng mục đang mở, nhảy qua lại giữa các mục ============ */
 (function navPill(){
-  const KEYS=[['home','npHome'],['story','tgSector'],['mm','tgMind'],['docs','tgDocs'],['lay','layBtn']];
+  const KEYS=[['home','npHome'],['mm','tgMind'],['docs','tgDocs']];
   const place=(P,btn)=>{const i=P.querySelector('.np-i');if(!btn||!btn.offsetWidth){P.classList.remove('has');return}
     const pr=P.getBoundingClientRect(),br=btn.getBoundingClientRect();i.style.width=br.width+'px';i.style.transform='translateX('+(br.left-pr.left-P.clientLeft)+'px)';P.classList.add('has')};
   const main=$('#npMain');
-  const syncMain=()=>{const bs=KEYS.map(k=>$('#'+k[1]));const on=bs.find(b=>b&&b.getAttribute('aria-expanded')==='true')||$('#npHome');bs.forEach(b=>b.classList.toggle('np-on',b===on));main.classList.toggle('gold',on===$('#npHome'));place(main,on)};
-  KEYS.forEach(k=>k[0]!=='home'&&new MutationObserver(syncMain).observe($('#'+k[1]),{attributes:true,attributeFilter:['aria-expanded']}));
+  const syncMain=()=>{const bs=KEYS.map(k=>$('#'+k[1]));const lay=$('#layBtn').getAttribute('aria-expanded')==='true';const on=bs.find(b=>b&&b.getAttribute('aria-expanded')==='true')||(lay?null:$('#npHome'));bs.forEach(b=>b.classList.toggle('np-on',b===on));main.classList.toggle('gold',on===$('#npHome'));place(main,on)};
+  KEYS.forEach(k=>new MutationObserver(syncMain).observe($('#'+k[1]),{attributes:true,attributeFilter:['aria-expanded']}));
+  new MutationObserver(syncMain).observe($('#layBtn'),{attributes:true,attributeFilter:['aria-expanded']});
   addEventListener('resize',()=>{main.classList.add('np-still');syncMain();requestAnimationFrame(()=>main.classList.remove('np-still'))});
   /* bản sao trong từng màn hình phủ: tên + biểu tượng giống thanh ngoài, mục hiện tại sáng sẵn */
   const closeAll=()=>{['#stX','#mmX','#dvX'].forEach(q=>{const o=$(q).closest('.story,.mm,.dv');if(o&&o.classList.contains('open'))$(q).click()});try{drClose()}catch(e){}};
-  const go=k=>{closeAll();setTimeout(()=>{if(k==='story')openStory();else if(k==='mm')openMM();else if(k==='docs')openDwg();else if(k==='home'){$('#brandHome').click()}else{const b=$('#layBtn');if(b.getAttribute('aria-expanded')!=='true')b.click()}},60)};
-  const mk=(cur)=>{const P=document.createElement('nav');P.className='npill np-ov';P.setAttribute('aria-label','Chuyển nhanh giữa các phần');
+  const go=k=>{closeAll();setTimeout(()=>{if(k==='mm')openMM();else if(k==='docs')openDwg();else if(k==='home'){$('#brandHome').click()}else{const b=$('#layBtn');if(b.getAttribute('aria-expanded')!=='true')b.click()}},60)};
+  const OVK={story:'mm',mm:'mm',dv:'docs'};
+  const mk=(ov)=>{const cur=OVK[ov];const P=document.createElement('nav');P.className='npill np-ov';P.setAttribute('aria-label','Chuyển nhanh giữa các phần');
     P.innerHTML='<i class="np-i" aria-hidden="true"></i>'+KEYS.map(([k,id])=>{const b=$('#'+id);const sv=b.querySelector('svg').outerHTML;const t=b.querySelector('span').textContent;
       return `<button type="button" class="np-b${k===cur?' on':''}" data-k="${k}">${sv}${k==='home'?'<i class="np-led"></i>':''}<span>${t}</span></button>`}).join('');
-    P.classList.toggle('gold',cur==='home');P.querySelectorAll('.np-b').forEach(b=>b.onclick=()=>{if(b.dataset.k!==cur)go(b.dataset.k)});return P};
-  [['#story .st-hd','story'],['#mm .mm-hd','mm'],['#dv .dv-hd','docs']].forEach(([q,k])=>{const h=$(q);if(!h)return;const P=mk(k);h.insertBefore(P,h.firstChild);P._cur=k});
+    P.querySelectorAll('.np-b').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===cur&&(k!=='mm'||ov==='mm'))return;go(k)});return P};
+  [['#story .st-hd','story'],['#mm .mm-hd','mm'],['#dv .dv-hd','dv']].forEach(([q,k])=>{const h=$(q);if(!h)return;const P=mk(k);h.insertBefore(P,h.firstChild)});
   const syncOv=()=>document.querySelectorAll('.np-ov').forEach(P=>{const b=P.querySelector('.np-b.on');P.classList.add('np-still');place(P,b);requestAnimationFrame(()=>P.classList.remove('np-still'))});
   [['story','#story'],['mm','#mm'],['dv','#dv']].forEach(([k,q])=>new MutationObserver(syncOv).observe($(q),{attributes:true,attributeFilter:['class']}));
   const fitSrch=()=>{const q=$('#srchWrap'),f=$('#leftDock');if(!q)return;if(innerWidth<=980){q.style.width='';return}
     const w=f&&!f.classList.contains('closed')&&f.offsetWidth?f.offsetWidth:300;q.style.width=Math.min(w,380)+'px'};
   fitSrch();setTimeout(fitSrch,700);addEventListener('resize',fitSrch);
   const inf=$('#leftDock');if(inf)new MutationObserver(fitSrch).observe(inf,{attributes:true,attributeFilter:['class','style']});
-  $('#npHome').onclick=()=>{try{layPopShow(false)}catch(e){}$('#brandHome').click();syncMain()};
+  $('#homeGo').onclick=()=>{try{layPopShow(false)}catch(e){}$('#brandHome').click();syncMain()};
   syncMain();setTimeout(syncMain,600);
 })();
 $('#mmBtn').onclick=openMM;$('#mmX').onclick=closeMM;$('#mmFitB').onclick=()=>mmFit();$('#mmOpenAll').onclick=()=>mmSetAll(true);$('#mmCollapse').onclick=()=>mmSetAll(false);$('#mmPlay').onclick=mmPlay;

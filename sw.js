@@ -5,7 +5,7 @@
    - Ô bản đồ nền (CARTO): lưu theo đường dẫn, bỏ qua tên máy chủ con a/b/c/d
    - Gói "Dùng khi không có mạng" (off-v1) và ô bản đồ (tiles-v1) giữ qua các lần cập nhật;
      mỗi lần có mạng, bản trong gói được làm mới ngầm. Người dùng xóa được ngay trên trang. */
-const V = 'v38';
+const V = 'v39';
 const SHELL = 'shell-' + V, RT = 'rt-' + V, TILES = 'tiles-v1', OFF = 'off-v1';
 const CORE = ['./', 'index.html', 'gis/wards.geojson', 'gis/zones.geojson', 'gis/city.geojson', 'gis/provinces.geojson',
   'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js'];
