@@ -1,11 +1,11 @@
 # Bản lưu để khôi phục
 
-Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (giao diện mới: thanh viên thuốc E-map / Mindmap / Tài liệu gốc, thẻ Lớp ở rìa phải, Key Takeaways, 26 bản vẽ gốc, đọc văn bản gốc ngay trong trang):
+Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (tối ưu điện thoại cho thanh viên thuốc, màn hình phủ, Mindmap và thẻ Lớp):
 
 | Tệp | Phiên bản | Commit trên `main` |
 |---|---|---|
-| `index-ban-luu-1.html` | Bản ngay trước (giao diện tab dọc trước khi đổi thanh viên thuốc) | `b65ddbc` |
-| `index-ban-luu-2.html` | Bản trước đó nữa (sửa lỗi làm nổi tuyến hạ tầng ở chú giải; chốt chặn sơ đồ tư duy) | `1aafb97` |
+| `index-ban-luu-1.html` | Bản ngay trước (giao diện thanh viên thuốc, chưa tối ưu điện thoại) | `a2601fa` |
+| `index-ban-luu-2.html` | Bản trước đó nữa (giao diện tab dọc trước khi đổi thanh viên thuốc) | `b65ddbc` |
 
 Lần cập nhật này thêm ảnh trong `vb/`, `dwg/` và cập nhật `gis/provinces.geojson`.
 
@@ -19,7 +19,7 @@ Lần cập nhật này thêm ảnh trong `vb/`, `dwg/` và cập nhật `gis/pr
 
 ```bash
 git checkout main
-git checkout b65ddbc -- index.html sw.js
+git checkout a2601fa -- index.html sw.js
 git commit -m "Khôi phục bản lưu 1"
 git push origin main
 ```
