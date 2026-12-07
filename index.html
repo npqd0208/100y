@@ -3443,7 +3443,7 @@ const SC=[
 SC.push({...SC[0]});/* cảnh 23: thẻ 5-5-5-10 ở mục 1.2 (cùng nội dung với 2.1) */
 SC.push({n:'6',u:'sân bay',t:'Hàng không',s:'Tân Sơn Nhất, Long Thành, Côn Đảo và các sân bay chuyên dụng',ic:'plane',v:{gates:1},pt:m=>m.ic==='i-plane',cam:{center:[106.85,10.85],zoom:8.6,pitch:35,bearing:0},go:()=>airCard()});/* 24 */
 SC.push({n:'18',u:'tuyến metro',t:'Đường bộ, đường sắt',s:'Vành đai, cao tốc, quốc lộ, đường tỉnh, metro, đường sắt quốc gia',ic:'road',v:{road:1,ql:1,local:1,hroad:1,acc:1,metro:1,rail:1,gates:1},pt:m=>m.t==='road',cam:{center:[106.78,10.82],zoom:9.0,pitch:40,bearing:-10},go:()=>roadCard()});/* 25 */
-let ORDER=[11,23,13,10, 0,21, 7,8,9, 24,25,5,18, 17,22, 15,16,19];
+let ORDER=[11,23,13,10, 0,21, 7,9,8, 24,25,5,18, 17,22, 15,16,19];
 /* cảnh không có thẻ riêng trong danh sách: 1–4 là thẻ con của 5-5-5-10, 12 (Côn Đảo) mở từ bản đồ */
 const HOST={12:21,20:8,14:25,6:25};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
 const hostOf=i=>SUBS.has(i)?(SUB_HOST===23?23:0):(HOST[i]??i);
