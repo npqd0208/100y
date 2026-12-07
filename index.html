@@ -3454,7 +3454,7 @@ const SC=[
 /* ===== 5 CHƯƠNG: chỉ đổi thứ tự hiển thị, chỉ số cảnh giữ nguyên nên các liên kết cũ vẫn đúng ===== */
 SC.push({...SC[0]});/* cảnh 23: thẻ 5-5-5-10 ở mục 1.2 (cùng nội dung với 2.1) */
 SC.push({n:'6',u:'sân bay',t:'Hàng không',s:'Tân Sơn Nhất, Long Thành, Côn Đảo và các sân bay chuyên dụng',ic:'plane',v:{gates:1},pt:m=>m.ic==='i-plane',cam:{center:[106.85,10.85],zoom:8.6,pitch:35,bearing:0},go:()=>airCard()});/* 24 */
-SC.push({n:'18',u:'tuyến metro',t:'Đường bộ, đường sắt',s:'Vành đai, cao tốc, quốc lộ, đường tỉnh, metro, đường sắt quốc gia',ic:'road',v:{road:1,ql:1,local:1,hroad:1,acc:1,metro:1,rail:1,gates:1},pt:m=>m.t==='road',cam:{center:[106.78,10.82],zoom:9.0,pitch:40,bearing:-10},go:()=>roadCard()});/* 25 */
+SC.push({n:'18',u:'tuyến metro',t:'Đường bộ, đường sắt',s:'Vành đai, cao tốc và đường dẫn, quốc lộ, metro, đường sắt quốc gia',ic:'road',v:{road:1,ql:1,hroad:1,acc:1,metro:1,rail:1,gates:1},pt:m=>m.t==='road',cam:{center:[106.78,10.82],zoom:9.0,pitch:40,bearing:-10},go:()=>roadCard()});/* 25 */
 let ORDER=[11,23,13,10, 0,21, 7,9,8, 24,25,5,18, 17,22, 15,16,19];
 /* cảnh không có thẻ riêng trong danh sách: 1–4 là thẻ con của 5-5-5-10, 12 (Côn Đảo) mở từ bản đồ */
 const HOST={12:21,20:8,14:25,6:25};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
@@ -3786,11 +3786,11 @@ function linksCard(){card('5 hệ liên kết','Mạch kết nối siêu đô th
 function ptList(G){return G.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(stTxt(p))}</b><small>${esc(p.s)}${p.st?' · '+STS[p.st][1]:''}</small></span><span class="chev">›</span></button>`).join('')}
 function gatesCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-anchor');card('Đường biển, sông','Cảng biển và luồng hàng hải',`<div class="g2"><div class="met"><b>24.000 TEU</b><span>Cảng trung chuyển Cần Giờ</span></div><div class="met"><b>250.000 DWT</b><span>Tàu vào Cái Mép</span></div></div><p>Cát Lái giữ quy mô hiện hữu; các bến trên sông Sài Gòn di dời.</p>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.55–56</div>`,'cgport');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#bae6fd',p:1})))}
 function airCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-plane');card('Hàng không','Sân bay và các cảng hàng không liên quan',`<div class="g2"><div class="met"><b>~50 triệu khách</b><span>Tân Sơn Nhất 2030</span></div><div class="met"><b>~100 triệu khách</b><span>Long Thành 2035</span></div><div class="met"><b>5 triệu khách</b><span>Côn Đảo 2050</span></div><div class="met"><b>${G.length}</b><span>Sân bay trên bản đồ</span></div></div><div class="stkey">${Object.values(STS).map(v=>`<span><b>${v[0]}</b> ${v[2]}</span>`).join('')}</div>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.24, 55–56. Tình trạng khai thác cập nhật theo tin báo chí tháng 11–12/2026.</div>`,'tsn');bindAll();selLbl(G.map(m=>({n:stTxt(m),ll:m.ll,c:m.st==='plan'?'#cbd5e1':'#fde68a',p:1})))}
-const RDG=[['ring','Vành đai','5','2, 3, 4, 4,5, 5','#fbbf24'],['hwy','Cao tốc','7','Trục hướng tâm, nối vùng','#22c55e'],['ql','Quốc lộ','9','QL nâng cấp, đường ven biển','#fca5a5'],['loc','Đường tỉnh','','Đường tỉnh, đường đô thị','#e879f9'],['acc','Đường dẫn','','Cao tốc, liên cảng','#f8fafc'],['mrt','Metro MRT','18 tuyến','~960 km','#e11d48'],['lrt','Tàu điện nhẹ','~450 km','LRT, tramway','#a3e635'],['rail','Đường sắt quốc gia','','Hiện trạng và quy hoạch','#ef4444']];
+const RDG=[['ring','Vành đai','5','2, 3, 4, 4,5, 5','#fbbf24'],['hwy','Cao tốc','7','Trục hướng tâm, đường dẫn','#22c55e'],['ql','Quốc lộ','9','QL nâng cấp, đường ven biển','#fca5a5'],['mrt','Metro MRT','18 tuyến','~960 km','#e11d48'],['lrt','Tàu điện nhẹ','~450 km','LRT, tramway','#a3e635'],['rail','Đường sắt quốc gia','','Hiện trạng và quy hoạch','#ef4444']];
 const RING_IDS=['CT40','CT41','VD2','VD2.5','VD3.5','VD4.5','VD5'],RDSEL=new Set();
 function rdgFeats(k){const R=INFRA.road&&INFRA.road.features||[],X=INFRA.extra&&INFRA.extra.features||[];
   switch(k){case 'ring':return R.filter(f=>RING_IDS.includes(f.properties.id));
-    case 'hwy':return R.filter(f=>f.properties.id&&!RING_IDS.includes(f.properties.id));
+    case 'hwy':return [...R.filter(f=>f.properties.id&&!RING_IDS.includes(f.properties.id)),...X.filter(f=>f.properties.k==='acc')];
     case 'ql':return [...R.filter(f=>f.properties.ql),...X.filter(f=>f.properties.k==='hroad')];
     case 'loc':return INFRA.local?INFRA.local.features:[];
     case 'acc':return X.filter(f=>f.properties.k==='acc');
