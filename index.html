@@ -2118,6 +2118,22 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
 .mapdock .seg button[aria-pressed=true]{color:#1b1307}
 .mapdock.dk-n{flex-wrap:wrap;justify-content:center;row-gap:4px}
 .mapdock.dk-n .dsep{display:none}
+
+.docrd{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:rgba(6,9,14,.96);color:#e8eef5}
+.docrd[hidden]{display:none}
+.dr-hd{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--goldLn,rgba(233,196,140,.3));background:rgba(14,18,26,.98);flex-wrap:wrap}
+.dr-t{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.dr-t b{font-size:16px;color:var(--gold,#e9c48c)}.dr-t small{font-size:12px;color:#9fb2c4}
+.dr-pg{display:flex;align-items:center;gap:8px;font-size:13px}.dr-pg label{display:flex;align-items:center;gap:5px}
+.dr-pg input{width:56px;height:32px;border-radius:8px;border:1px solid rgba(148,197,238,.3);background:rgba(255,255,255,.06);color:#fff;text-align:center;font:inherit}
+.docrd button{min-width:34px;height:34px;border-radius:9px;border:1px solid rgba(233,196,140,.4);background:rgba(233,196,140,.1);color:#f3dcb4;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit}
+@media (hover:hover){.docrd button:hover{background:rgba(233,196,140,.22)}}
+.dr-z{display:flex;gap:6px}.dr-x{font-size:24px!important}
+.dr-bd{flex:1;overflow:auto;padding:18px 12px 60px;display:flex;flex-direction:column;align-items:center;gap:16px;--drz:1;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dr-p{margin:0;width:min(calc(920px*var(--drz)),calc(100vw - 24px)*var(--drz));max-width:none;background:#fff;border-radius:4px;box-shadow:0 6px 30px rgba(0,0,0,.55);position:relative;aspect-ratio:1/1.414}
+.dr-p img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dr-p figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#64748b;background:rgba(255,255,255,.85);padding:1px 7px;border-radius:99px}
+@media (max-width:760px){.dr-hd{gap:8px;padding:8px 10px}.dr-z{display:none}.dr-p{width:calc(100vw - 16px)}.dr-bd{padding:10px 8px 50px}}
+body.dr-on{overflow:hidden}
 </style>
 </head>
 <body>
@@ -3493,7 +3509,7 @@ const dwgOf=c=>{const m=String(c).match(/bản vẽ (\d{2})/i);return m?m[1]:nul
 const cap1=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
 function hero(key){const m=IMG[key];if(!m)return'';const t=imgType(m[2]),d=dwgOf(m[2]);return `<figure class="hero"><img src="img/${m[0]}.jpg" alt="${esc(m[1])}" loading="lazy" onerror="this.parentNode.remove()"><span class="tag ${t[0]}">${t[1]}</span><figcaption>${d?`<button class="dwl" data-dwg="${d}">Mở bản vẽ ${d} ›</button>`:''}<b>${esc(m[1])}</b> · ${esc(cap1(m[2]))}</figcaption></figure>`}
 /* Đoạn nhiều ý → gạch đầu dòng cho dễ đọc */
-function clauses(h){return h.replace(/\.\s+(?=[\p{Lu}\d<])/gu,'.\u0001').replace(/;\s+/g,';\u0001').split('\u0001').map(x=>x.trim().replace(/[.;]$/,'')).filter(Boolean).map(x=>x.replace(/^(<b>[^<]*<\/b>\s*)?(\p{Ll})/u,(m,b,c)=>(b||'')+c.toUpperCase()))}
+function clauses(h){return h.replace(/\.\s+(?=[\p{Lu}\d<])/gu,'.\u0001').replace(/;\s+/g,';\u0001').split('\u0001').map(x=>x.trim().replace(/[.;]$/,'')).filter(Boolean).map(x=>x.replace(/^(<[a-z][^>]*>)?(\p{Ll})/u,(m,b,c)=>(b||'')+c.toUpperCase()))}
 function bulletize(root){root.querySelectorAll('p').forEach(p=>{if(p.closest('.ins,.src,.hero,.cmpb,.you')||p.dataset.keep!=null)return;
   let h=p.innerHTML.trim(),lab='';const m=h.match(/^<b>([^<]+?):?<\/b>:?\s*/);if(m&&!/[.;]\s/.test(m[1])){lab=m[1].replace(/:$/,'');h=h.slice(m[0].length)}
   const c=clauses(h);if(c.length<2&&!lab)return;
@@ -3580,7 +3596,7 @@ function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);if(fl
   if(fl&&f)fitTo(bbox(f.geometry),{padding:pad(),duration:1600})}
 
 function overview(){const Y=YEARS[yi];card('Tổng quan · mốc '+Y.y,'TP.HCM – siêu đô thị đa cực',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
-  <p><b>Màu trên bản đồ</b> là 10 vùng quản trị; <b>vòng tròn số 1–5</b> là 5 cực động lực. Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
+  <p><b>Màu trên bản đồ:</b> 10 vùng quản trị. <b>Vòng tròn số 1–5:</b> 5 cực động lực. Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
   <div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>
   <button class="btn-dwg" data-trust="1">Nguồn & độ tin cậy của từng lớp dữ liệu ›</button>
   <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');$('#iBody [data-trust]').onclick=trustCard}
@@ -4900,7 +4916,26 @@ const DOCS=[
  {n:'Nghị quyết 123/NQ-HĐND',d:'30/10/2026',r:'Hội đồng nhân dân Thành phố thông qua quy hoạch',use:'Căn cứ chỉ tiêu dân số, GRDP, đất, 10 vùng, 5 cực.'},
  {n:'Quyết định 7308/QĐ-UBND',d:'31/10/2026',r:'UBND Thành phố phê duyệt quy hoạch (tư vấn: VIUP – BCG – Nikken Sekkei)',use:'Văn bản chính của quy hoạch; trang web dẫn số trang (tr.) từ văn bản này.'},
  {n:'Kế hoạch 643/KH-UBND',d:'16/11/2026',r:'UBND Thành phố công bố, triển khai quy hoạch',use:'Công bố quy hoạch và kế hoạch thực hiện.'}];
-function openDoc(k){const D=DOCS[k];card('Văn bản gốc',D.n,`<div class="g2"><div class="met"><b>${esc(D.d)}</b><span>Ngày ban hành</span></div><div class="met"><b>${esc(D.n.split(' ')[0])} ${esc(D.n.split(' ')[1].split('/')[0])}</b><span>Số hiệu</span></div></div><p>${esc(D.r)}.</p><p>${esc(D.use)}</p><div class="warn">Bản đầy đủ của văn bản chưa được đưa vào kho của trang. Các số liệu trên trang đều ghi nguồn theo số trang của Quyết định 7308.</div><div class="src">Nguồn: ${SRC_NQ}; ${SRC_QD}; ${SRC_KH}.</div>`)}
+const DOCP={nq:11,qd:83,kh:14},DOCK=['nq','qd','kh'];
+function openDoc(k,pg){const D=DOCS[k],id=DOCK[k],N=DOCP[id];let R=$('#docRd');
+  if(!R){R=document.createElement('div');R.id='docRd';R.className='docrd';R.setAttribute('role','dialog');R.setAttribute('aria-modal','true');
+    R.innerHTML='<div class="dr-hd"><div class="dr-t"><b id="drT"></b><small id="drS"></small></div><div class="dr-pg"><button type="button" id="drPrev" aria-label="Trang trước">‹</button><label>Trang <input id="drGo" type="number" min="1" inputmode="numeric"> / <span id="drN"></span></label><button type="button" id="drNext" aria-label="Trang sau">›</button></div><div class="dr-z"><button type="button" id="drZm" aria-label="Thu nhỏ">−</button><button type="button" id="drZp" aria-label="Phóng to">+</button></div><button type="button" class="dr-x" id="drX" aria-label="Đóng văn bản">×</button></div><div class="dr-bd" id="drBd" tabindex="0"></div>';
+    document.body.appendChild(R);
+    R.addEventListener('contextmenu',e=>e.preventDefault());R.addEventListener('dragstart',e=>e.preventDefault())}
+  const bd=$('#drBd');DR.k=k;DR.n=N;DR.z=DR.z||1;
+  $('#drT').textContent=D.n;$('#drS').textContent='Ban hành '+D.d+' · '+N+' trang · chỉ để xem';$('#drN').textContent=N;$('#drGo').max=N;
+  let h='';for(let p=1;p<=N;p++)h+=`<figure class="dr-p" data-p="${p}"><img loading="lazy" decoding="async" draggable="false" alt="${esc(D.n)}, trang ${p}" src="vb/${id}-${String(p).padStart(2,'0')}.webp"><figcaption>Trang ${p}/${N}</figcaption></figure>`;
+  bd.innerHTML=h;bd.scrollTop=0;drZoom(0);R.hidden=false;document.body.classList.add('dr-on');
+  const go=p=>{p=Math.max(1,Math.min(N,+p||1));const f=bd.querySelector(`[data-p="${p}"]`);if(f)bd.scrollTop=f.offsetTop-bd.offsetTop-8;$('#drGo').value=p};
+  DR.go=go;$('#drGo').value=1;if(pg)setTimeout(()=>go(pg),60);
+  $('#drX').onclick=drClose;$('#drPrev').onclick=()=>go((+$('#drGo').value||1)-1);$('#drNext').onclick=()=>go((+$('#drGo').value||1)+1);
+  $('#drGo').onchange=e=>go(e.target.value);$('#drZp').onclick=()=>drZoom(.15);$('#drZm').onclick=()=>drZoom(-.15);
+  bd.onscroll=()=>{if(DR.t)return;DR.t=setTimeout(()=>{DR.t=0;const mid=bd.scrollTop+bd.clientHeight*.35;let cur=1;bd.querySelectorAll('.dr-p').forEach(f=>{if(f.offsetTop-bd.offsetTop<=mid)cur=+f.dataset.p});$('#drGo').value=cur},90)};
+  bd.focus({preventScroll:true})}
+const DR={};
+function drZoom(d){DR.z=Math.max(.6,Math.min(2,(DR.z||1)+d));const bd=$('#drBd');if(bd)bd.style.setProperty('--drz',DR.z)}
+function drClose(){const R=$('#docRd');if(R)R.hidden=true;document.body.classList.remove('dr-on')}
+document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)return;if(e.key==='Escape'){drClose();e.stopPropagation()}else if(e.key==='PageDown'||e.key==='ArrowRight'){if(e.target.id!=='drGo'&&e.key==='ArrowRight')DR.go&&DR.go((+$('#drGo').value||1)+1)}else if(e.key==='ArrowLeft'&&e.target.id!=='drGo')DR.go&&DR.go((+$('#drGo').value||1)-1)},true);
 (function topMenus(){
   const G=[['grpSector','tgSector','menuSector'],['grpMind','tgMind','menuMind'],['grpDocs','tgDocs','menuDocs']];
   const closeAll=ex=>G.forEach(([g,b,m])=>{if(m===ex)return;$('#'+m).hidden=true;$('#'+b).setAttribute('aria-expanded','false')});
