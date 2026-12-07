@@ -811,6 +811,7 @@ button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-col
 /* nhãn loại ảnh, độ tin cậy */
 .tag{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(9,12,17,.86);border:1px solid var(--line);letter-spacing:.01em}
 .tag.real{color:#86efac;border-color:rgba(134,239,172,.4)}.tag.ill{color:#fcd38d;border-color:rgba(252,211,141,.4)}.tag.dwg{color:#7dd3fc;border-color:rgba(125,211,252,.4)}
+.cn-it .ci-n:empty{display:none}
 .tile .tag{left:auto;right:6px;top:6px;font-size:9.5px;padding:1px 6px}
 .acc{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;margin:0 0 10px;border:1px solid}
 .acc i{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -3416,7 +3417,7 @@ function legend(){const L=$('#legend');let h='';lgfSet(null,1);const lgIcons=()=
 
 /* ============ DẢI THẺ CẢNH KỂ CHUYỆN ============ */
 const SC=[
- {n:'5·5·5·10',t:'5-5-5-10',s:'5 cực · 5 vệ tinh · 5 liên kết · 10 vùng',ic:'star',v:{zones:1,poles:1},cam:HOME,go:()=>fiveCard()},
+ {n:'',t:'Cấu trúc 5-5-5-10',s:'5 cực · 5 vệ tinh · 5 liên kết · 10 vùng',ic:'star',v:{zones:1,poles:1},cam:HOME,go:()=>fiveCard()},
  {n:'10',u:'vùng',t:'Vùng quản trị phát triển',s:'Màu là vùng; ghép từ 168 phường, xã',ic:'bank',v:{zones:1,zlab:1},cam:{...HOME,pitch:35},go:()=>zonesCard()},
  {n:'5',u:'cực',t:'Cực động lực',s:'Tài chính, đổi mới, công nghiệp, cảng, y tế – giáo dục',ic:'pole1',v:{poles:1},cam:{center:[106.82,10.85],zoom:8.9,pitch:45,bearing:-12},go:()=>polesCard()},
  {n:'5',u:'vệ tinh',t:'Trung tâm vệ tinh',s:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',ic:'sat',v:{sats:1},cam:{...HOME,zoom:8.4},go:()=>satsCard()},
