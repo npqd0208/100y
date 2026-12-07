@@ -2169,6 +2169,21 @@ html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=l
   .bar .npill .tg-btn,.bar .npill #layBtn{padding:0;width:38px;justify-content:center}
   .npill .tmenu{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--barB,52px) + 8px)}
 }
+
+/* E-map: mục mặc định, màu vàng có đèn LED nhấp nháy nhẹ */
+.npill .np-led{width:7px;height:7px;border-radius:50%;background:#fde68a;box-shadow:0 0 8px 2px rgba(251,191,36,.85);animation:npLedDot 1.8s ease-in-out infinite;flex:none}
+@keyframes npLedDot{50%{opacity:.45;box-shadow:0 0 3px 1px rgba(251,191,36,.5)}}
+.bar .npill .np-home,.npill .np-b[data-k=home]{color:#fcd34d}
+.npill.gold .np-i{background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 0 0 1px rgba(253,224,138,.55),0 0 20px rgba(245,158,11,.55);animation:npGlow 2.2s ease-in-out infinite}
+@keyframes npGlow{50%{box-shadow:0 0 0 1px rgba(253,224,138,.7),0 0 32px rgba(251,191,36,.85)}}
+.bar .npill .np-home.np-on,.npill .np-b[data-k=home].on{color:#3b2300}
+.npill .np-home.np-on .np-led,.npill .np-b[data-k=home].on .np-led{background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
+.bar .npill .np-on:not(.np-home){color:#fff}
+html[data-theme=light] .npill.gold .np-i{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+html[data-theme=light] .bar .npill .np-home,html[data-theme=light] .npill .np-b[data-k=home]{color:#b45309}
+html[data-theme=light] .bar .npill .np-home.np-on,html[data-theme=light] .npill .np-b[data-k=home].on{color:#3b2300}
+@media (max-width:760px){.bar .npill .np-b span{display:none}.bar .npill .np-b{padding:0;width:38px;justify-content:center}.bar .npill .np-b .np-led{position:absolute;top:7px;right:7px}}
+@media (prefers-reduced-motion:reduce){.npill .np-led,.npill.gold .np-i{animation:none}}
 </style>
 </head>
 <body>
@@ -2233,10 +2248,11 @@ html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=l
 
 
   <div class="npill" id="npMain" role="tablist" aria-label="Chức năng chính"><i class="np-i" aria-hidden="true"></i>
+  <button class="ib glass np-b np-home" id="npHome" type="button" title="Về bản đồ tổng thể E-map như lúc mới vào"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><i class="np-led" aria-hidden="true"></i><span>E-map</span></button>
   <div class="tgrp" id="grpSector">
     <button class="ib glass tg-btn" id="tgSector" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuSector" title="Xem nhanh quy hoạch: trình chiếu và 9 chủ đề lớn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
-      <span>Nhìn nhanh</span><i class="tg-chev" aria-hidden="true"></i>
+      <span>Quy hoạch 100 năm</span><i class="tg-chev" aria-hidden="true"></i>
     </button>
     <div class="tmenu glass" id="menuSector" hidden>
       <button class="ib glass show-btn" id="showBtn" aria-pressed="false" title="Trình chiếu: tự chạy lần lượt qua các cảnh (phím Space để dừng/chạy, Esc để thoát)">
@@ -3355,7 +3371,7 @@ const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=C
 const chStart=c=>CHN.slice(0,c).reduce((a,b)=>a+b,0);
 const nextSc=(i,d)=>ORDER[Math.max(0,Math.min(ORDER.length-1,(POS[i]??0)+d))];
 /* tóm tắt bằng lời thường cho từng cảnh (theo chỉ số cảnh) */
-const SUM=['TP.HCM sau sắp xếp (gộp Bình Dương, Bà Rịa – Vũng Tàu) rộng 6.772,59 km² với 168 phường, xã, đặc khu. Quy hoạch đưa Thành phố thành siêu đô thị nhiều trung tâm, không dồn hết vào lõi cũ.',
+const SUM=['Tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Mục tiêu 2030: đô thị nổi trội Đông Nam Á, nằm trong top 100 thành phố toàn cầu đáng sống, dân số 18 triệu, GRDP 200–225 tỷ USD. Mục tiêu 2050: dân số 27 triệu, GRDP 2.000–2.500 tỷ USD, vận tải công cộng đạt 65%. Cách làm: siêu đô thị nhiều trung tâm trên 6.772,59 km² sau khi gộp Bình Dương, Bà Rịa – Vũng Tàu, không dồn hết vào lõi cũ.',
  'Thành phố được chia thành 10 vùng quản trị phát triển. Mỗi vùng có vai trò riêng (trung tâm, công nghiệp, cảng biển, sinh thái…) để quản lý và đầu tư đúng chỗ.',
  '5 cực động lực là 5 khu vực kéo tăng trưởng cho cả Thành phố: tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế.',
  '5 trung tâm vệ tinh là các đô thị đỡ việc cho các cực để người dân không phải dồn về trung tâm: Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên.',
@@ -3634,9 +3650,9 @@ function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);if(fl
   card('Vùng 10 · Trung tâm vệ tinh','Đặc khu Côn Đảo',hero('Z10')+`<div class="g2"><div class="met"><b>7.500–8.100 ha</b><span>Diện tích theo QĐ</span></div><div class="met"><b>65–70 nghìn</b><span>Dân số dự kiến</span></div></div><p>Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử, nghỉ dưỡng chất lượng cao, bảo tồn thiên nhiên; gắn quốc phòng, an ninh; đảo xanh phát thải thấp.</p><div class="fut"><h4>2050</h4>Cảng hàng không Côn Đảo cấp 4E, công suất thiết kế 5 triệu khách/năm.</div><div class="src">Nguồn: QĐ 7308, tr.14, 18, 55</div>`);
   if(fl&&f)fitTo(bbox(f.geometry),{padding:pad(),duration:1600})}
 
-function overview(){const Y=YEARS[yi];card('Tổng quan · mốc '+Y.y,'TP.HCM – siêu đô thị đa cực',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
+function overview(){const Y=YEARS[yi];card('Tổng quan','Mục tiêu quy hoạch 100 năm',`<div class="g2"><div class="met"><b>6.772,59 km²</b><span>Diện tích tự nhiên</span></div><div class="met"><b>113 · 54 · 1</b><span>Phường · xã · đặc khu</span></div><div class="met"><b>5 · 5 · 5 · 10</b><span>Cực · vệ tinh · liên kết · vùng</span></div><div class="met"><b>${Y.pop==='—'?'—':Y.pop+' triệu'}</b><span>Dân số quy hoạch ${Y.y}</span></div></div>
   <p><b>Màu trên bản đồ:</b> 10 vùng quản trị. <b>Vòng tròn số 1–5:</b> 5 cực động lực. Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
-  <div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>
+  ${yi===0?'':`<div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>`}
   <button class="btn-dwg" data-trust="1">Nguồn & độ tin cậy của từng lớp dữ liệu ›</button>
   <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');$('#iBody [data-trust]').onclick=trustCard}
 function zonesCard(){card('10 vùng quản trị','Cấu trúc 10 vùng phát triển',`<p>Vùng là đơn vị quản trị phát triển, không phải đơn vị hành chính. Ghép 168 phường, xã theo bản vẽ 17 thì diện tích từng vùng khớp với số trong Quyết định.</p>${rank(null,'pm','Dân số dự kiến (triệu người)',v=>fmt(v))}<button class="btn-dwg" data-dwg="06">Xem bản vẽ 06 gốc: định hướng phát triển không gian ›</button><div class="src">Nguồn: QĐ 7308, tr.16–18</div>`);bindAll()}
@@ -4999,20 +5015,20 @@ document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)retu
 })();
 /* ============ Thanh viên thuốc: sáng mục đang mở, nhảy qua lại giữa các mục ============ */
 (function navPill(){
-  const KEYS=[['story','tgSector'],['mm','tgMind'],['docs','tgDocs'],['lay','layBtn']];
+  const KEYS=[['home','npHome'],['story','tgSector'],['mm','tgMind'],['docs','tgDocs'],['lay','layBtn']];
   const place=(P,btn)=>{const i=P.querySelector('.np-i');if(!btn||!btn.offsetWidth){P.classList.remove('has');return}
     const pr=P.getBoundingClientRect(),br=btn.getBoundingClientRect();i.style.width=br.width+'px';i.style.transform='translateX('+(br.left-pr.left-P.clientLeft)+'px)';P.classList.add('has')};
   const main=$('#npMain');
-  const syncMain=()=>{const on=KEYS.map(k=>$('#'+k[1])).find(b=>b&&b.getAttribute('aria-expanded')==='true');place(main,on)};
-  KEYS.forEach(k=>new MutationObserver(syncMain).observe($('#'+k[1]),{attributes:true,attributeFilter:['aria-expanded']}));
+  const syncMain=()=>{const bs=KEYS.map(k=>$('#'+k[1]));const on=bs.find(b=>b&&b.getAttribute('aria-expanded')==='true')||$('#npHome');bs.forEach(b=>b.classList.toggle('np-on',b===on));main.classList.toggle('gold',on===$('#npHome'));place(main,on)};
+  KEYS.forEach(k=>k[0]!=='home'&&new MutationObserver(syncMain).observe($('#'+k[1]),{attributes:true,attributeFilter:['aria-expanded']}));
   addEventListener('resize',()=>{main.classList.add('np-still');syncMain();requestAnimationFrame(()=>main.classList.remove('np-still'))});
   /* bản sao trong từng màn hình phủ: tên + biểu tượng giống thanh ngoài, mục hiện tại sáng sẵn */
   const closeAll=()=>{['#stX','#mmX','#dvX'].forEach(q=>{const o=$(q).closest('.story,.mm,.dv');if(o&&o.classList.contains('open'))$(q).click()});try{drClose()}catch(e){}};
-  const go=k=>{closeAll();setTimeout(()=>{if(k==='story')openStory();else if(k==='mm')openMM();else if(k==='docs')openDwg();else{const b=$('#layBtn');if(b.getAttribute('aria-expanded')!=='true')b.click()}},60)};
+  const go=k=>{closeAll();setTimeout(()=>{if(k==='story')openStory();else if(k==='mm')openMM();else if(k==='docs')openDwg();else if(k==='home'){$('#brandHome').click()}else{const b=$('#layBtn');if(b.getAttribute('aria-expanded')!=='true')b.click()}},60)};
   const mk=(cur)=>{const P=document.createElement('nav');P.className='npill np-ov';P.setAttribute('aria-label','Chuyển nhanh giữa các phần');
     P.innerHTML='<i class="np-i" aria-hidden="true"></i>'+KEYS.map(([k,id])=>{const b=$('#'+id);const sv=b.querySelector('svg').outerHTML;const t=b.querySelector('span').textContent;
-      return `<button type="button" class="np-b${k===cur?' on':''}" data-k="${k}">${sv}<span>${t}</span></button>`}).join('');
-    P.querySelectorAll('.np-b').forEach(b=>b.onclick=()=>{if(b.dataset.k!==cur)go(b.dataset.k)});return P};
+      return `<button type="button" class="np-b${k===cur?' on':''}" data-k="${k}">${sv}${k==='home'?'<i class="np-led"></i>':''}<span>${t}</span></button>`}).join('');
+    P.classList.toggle('gold',cur==='home');P.querySelectorAll('.np-b').forEach(b=>b.onclick=()=>{if(b.dataset.k!==cur)go(b.dataset.k)});return P};
   [['#story .st-hd','story'],['#mm .mm-hd','mm'],['#dv .dv-hd','docs']].forEach(([q,k])=>{const h=$(q);if(!h)return;const P=mk(k);h.insertBefore(P,h.firstChild);P._cur=k});
   const syncOv=()=>document.querySelectorAll('.np-ov').forEach(P=>{const b=P.querySelector('.np-b.on');P.classList.add('np-still');place(P,b);requestAnimationFrame(()=>P.classList.remove('np-still'))});
   [['story','#story'],['mm','#mm'],['dv','#dv']].forEach(([k,q])=>new MutationObserver(syncOv).observe($(q),{attributes:true,attributeFilter:['class']}));
@@ -5020,6 +5036,7 @@ document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)retu
     const w=f&&!f.classList.contains('closed')&&f.offsetWidth?f.offsetWidth:300;q.style.width=Math.min(w,380)+'px'};
   fitSrch();setTimeout(fitSrch,700);addEventListener('resize',fitSrch);
   const inf=$('#leftDock');if(inf)new MutationObserver(fitSrch).observe(inf,{attributes:true,attributeFilter:['class','style']});
+  $('#npHome').onclick=()=>{try{layPopShow(false)}catch(e){}$('#brandHome').click();syncMain()};
   syncMain();setTimeout(syncMain,600);
 })();
 $('#mmBtn').onclick=openMM;$('#mmX').onclick=closeMM;$('#mmFitB').onclick=()=>mmFit();$('#mmOpenAll').onclick=()=>mmSetAll(true);$('#mmCollapse').onclick=()=>mmSetAll(false);$('#mmPlay').onclick=mmPlay;
