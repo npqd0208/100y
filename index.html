@@ -3019,7 +3019,10 @@ function infraLegend(){let h='<p class="ex">Bấm một tuyến để làm nổi
   if(VIS.local)h+=`<h2>Đường tỉnh, đường đô thị</h2><button class="lg" data-lgl="lc0"><span class="ln" style="border-color:#e879f9"></span><span>Nét liền: đang có / cải tạo</span></button><button class="lg" data-lgl="lc1"><span class="ln" style="border-color:#e879f9;border-top-style:dashed"></span><span>Mở mới</span></button>`;
   if(INFRA.extra){const X=INFRA.extra.features;const vk={chan:'chan',wbus:'wbus',axis:'uaxis',iaxis:'iaxis',hroad:'hroad',acc:'acc',ugt:'ugt',brt:'brt'};
     for(const k in vk){if(!VIS[vk[k]])continue;const ns=[...new Set(X.filter(f=>f.properties.k===k).map(f=>f.properties.n))].filter(n=>scene!==5||k!=='chan'||SEA_CHAN.includes(n));
-      h+=`<h2>${XK[k]}</h2><div class="lgg">`+ns.map(n=>{const f=X.find(x=>x.properties.k===k&&x.properties.n===n),pl=f.properties;const dash=(k==='chan'||k==='iaxis'||k==='brt'||(k==='wbus'&&pl.plan)||k==='ugt')?';border-top-style:dashed':'';return `<button class="lg" data-xk="${k}" data-xn="${esc(n)}"><span class="ln" style="border-color:${XC[k]}${dash}"></span><span>${esc(n)}${k==='wbus'?(pl.plan?'':' · đang có'):''}</span></button>`}).join('')+`</div>`}
+      const btn=n=>{const f=X.find(x=>x.properties.k===k&&x.properties.n===n),pl=f.properties;const dash=(k==='chan'||k==='iaxis'||k==='brt'||(k==='wbus'&&pl.plan)||k==='ugt')?';border-top-style:dashed':'';return `<button class="lg" data-xk="${k}" data-xn="${esc(n)}"><span class="ln" style="border-color:${XC[k]}${dash}"></span><span>${esc(n)}</span></button>`};
+      if(k==='wbus'){const isP=n=>!!X.find(x=>x.properties.k===k&&x.properties.n===n).properties.plan,ex=ns.filter(n=>!isP(n)),pn=ns.filter(isP);
+        h+=`<h2>${XK[k]}</h2><p class="ex" style="margin:2px 0 4px">Hiện hữu, đang khai thác · nét liền · ${ex.length} tuyến</p><div class="lgg">${ex.map(btn).join('')}</div><p class="ex" style="margin:8px 0 4px">Quy hoạch, chưa có · nét đứt · ${pn.length} tuyến</p><div class="lgg">${pn.map(btn).join('')}</div>`;continue}
+      h+=`<h2>${XK[k]}</h2><div class="lgg">`+ns.map(btn).join('')+`</div>`}
     const pk={rsta:'rsta',depot:'depot',port:'port',logi:'logi'};
     for(const k in pk){if(!VIS[k])continue;let fs=X.filter(f=>f.properties.k===k);if(k==='port')fs=fs.filter(f=>f.properties.named&&f.properties.t==='1'&&(scene!==5||SEA_PORTS.includes(f.properties.n)));if(k==='depot')fs=fs.filter(f=>f.properties.named);
       const icon={rsta:'🚉',depot:'🛠',port:'⚓',logi:'📦'}[k];
@@ -3433,7 +3436,7 @@ const SC=[
  {n:'5',u:'cực',t:'Cực động lực',s:'Tài chính, đổi mới, công nghiệp, cảng, y tế – giáo dục',ic:'pole1',v:{poles:1},cam:{center:[106.82,10.85],zoom:8.9,pitch:45,bearing:-12},go:()=>polesCard()},
  {n:'5',u:'vệ tinh',t:'Trung tâm vệ tinh',s:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',ic:'sat',v:{sats:1},cam:{...HOME,zoom:8.4},go:()=>satsCard()},
  {n:'5',u:'liên kết',t:'Hệ liên kết chiến lược',s:'Bắc – Nam, Đông – Tây, logistics, đa tầng, xanh',ic:'road',v:{links:1},cam:{...HOME,pitch:40},go:()=>linksCard()},
- {n:'24.000',u:'TEU',t:'Đường biển, sông',s:'Cảng Cần Giờ, Cái Mép – Thị Vải, Hiệp Phước, Cát Lái, luồng hàng hải',ic:'port',v:{chan:1,port:1},cam:{center:[106.95,10.55],zoom:9.4,pitch:45,bearing:10},go:()=>gatesCard()},
+ {n:'24.000',u:'TEU',t:'Đường biển, sông',s:'Cảng Cần Giờ, Cái Mép – Thị Vải, Hiệp Phước, Cát Lái, luồng hàng hải',ic:'port',v:{chan:1,wbus:1,port:1},cam:{center:[106.95,10.55],zoom:9.4,pitch:45,bearing:10},go:()=>gatesCard()},
  {n:'960',u:'km',t:'Đường sắt đô thị 2050',s:'18 tuyến MRT, ~450 km LRT và đường sắt quốc gia',ic:'metro',v:{metro:1,rail:1},cam:{center:[106.70,10.82],zoom:9.9,pitch:50,bearing:-20},go:()=>metroCard()},
  {n:'7',u:'đô thị lên loại 2',t:'7 đô thị lên loại 2',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
  {n:'≈35',u:'nghìn/km²',t:'Mật độ dân số 3D (ước tính)',s:'Tính từ dân số, diện tích các vùng trong QĐ',ic:'gear',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
