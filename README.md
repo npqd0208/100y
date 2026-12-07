@@ -78,7 +78,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **Hạ tầng kỹ thuật** | Năng lượng, hạ tầng số, thoát nước mưa, nước thải, chất thải rắn và nghĩa trang được vẽ lại từ bản vẽ 10–14 thành lớp bản đồ: mỗi loại công trình một hình, một màu; bấm vào để xem tên, công suất, tình trạng |
 | **Chú giải hạ tầng** | Nằm ở tab Chú giải của khung trái. Bấm tên một loại để làm nổi loại đó, các loại khác mờ đi; công tắc bật / tắt từng loại; nút Bật hết, Tắt hết |
 | **Chú giải biểu tượng** | Mọi cảnh: chú giải chỉ liệt kê loại biểu tượng đang có trong khung nhìn, kèm số lượng (sân bay, cảng, cửa ngõ, ga, dự án, loại đô thị…). Bấm một loại để mọi biểu tượng loại đó sáng và to lên, loại khác mờ nhẹ; bấm lại để bỏ |
-| **25 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
+| **26 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
 
 ### Trải nghiệm bản đồ
 
