@@ -3386,7 +3386,7 @@ const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=C
 const chStart=c=>CHN.slice(0,c).reduce((a,b)=>a+b,0);
 const nextSc=(i,d)=>ORDER[Math.max(0,Math.min(ORDER.length-1,(POS[i]??0)+d))];
 /* tóm tắt bằng lời thường cho từng cảnh (theo chỉ số cảnh) */
-const SUM=['Hướng tới tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Quan điểm lập quy hoạch: lấy con người làm trung tâm, xây dựng hệ sinh thái đổi mới sáng tạo, thể chế linh hoạt và cạnh tranh, không gian tích hợp ưu tiên hạ tầng số và dữ liệu. Định vị Thành phố là đô thị đặc biệt, siêu đô thị quốc tế, cực tăng trưởng quốc gia và hạt nhân của vùng phía Nam, giữ vị trí chiến lược về quốc phòng, an ninh. Tổ chức không gian đa cực, đa trung tâm thay vì dồn vào lõi cũ, quay mặt ra biển, lấy đường sắt đô thị làm xương sống.',
+const SUM=['Hướng tới tầm nhìn 100 năm: đô thị toàn cầu, đáng sống, thông minh, hiện đại, phát triển toàn diện, ngang tầm các đô thị hàng đầu thế giới. Lấy con người làm trung tâm, xây dựng hệ sinh thái đổi mới sáng tạo, thể chế linh hoạt và cạnh tranh, không gian tích hợp ưu tiên hạ tầng số và dữ liệu. Định vị Thành phố là đô thị đặc biệt, siêu đô thị quốc tế, cực tăng trưởng quốc gia và hạt nhân của vùng phía Nam, giữ vị trí chiến lược về quốc phòng, an ninh. Tổ chức không gian đa cực, đa trung tâm thay vì dồn vào lõi cũ, quay mặt ra biển, lấy đường sắt đô thị làm xương sống.',
  'Thành phố được chia thành 10 vùng quản trị phát triển. Mỗi vùng có vai trò riêng (trung tâm, công nghiệp, cảng biển, sinh thái…) để quản lý và đầu tư đúng chỗ.',
  '5 cực động lực là 5 khu vực kéo tăng trưởng cho cả Thành phố: tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế.',
  '5 trung tâm vệ tinh là các đô thị đỡ việc cho các cực để người dân không phải dồn về trung tâm: Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên.',
@@ -3410,7 +3410,7 @@ const SUM=['Hướng tới tầm nhìn 100 năm: đô thị toàn cầu, đáng 
  'Biển là động lực tăng trưởng lâu dài: một chuỗi liên kết từ Cần Giờ, vịnh Gành Rái, Cái Mép – Thị Vải, Long Sơn, Vũng Tàu, Long Hải – Hồ Tràm ra tới Côn Đảo. Mỗi nơi một vai trò: cảng, năng lượng, du lịch, bảo tồn.',
  'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.'];
 let LEAD='';
-function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===0?'<h4 class="lead-goal">Mục tiêu và định hướng lập quy hoạch 100 năm</h4>':''}<p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
+function leadHTML(i){const p=POS[i]??i,c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===0?'<h4 class="lead-goal">Mục tiêu</h4>':''}<p>${esc(SUM[i]||'')}</p></div><!--/lead-->`}
 /* giải nghĩa thuật ngữ: rê chuột hoặc chạm vào chữ có gạch chân chấm */
 const GL={'TOD':'Phát triển đô thị quanh nhà ga giao thông công cộng: nhà ở, văn phòng, dịch vụ gom trong bán kính đi bộ.',
  'MRT':'Tàu điện ngầm hoặc trên cao sức chở lớn (metro).','LRT':'Tàu điện nhẹ, sức chở vừa, chạy trên ray riêng hoặc chung đường.',
