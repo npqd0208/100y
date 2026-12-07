@@ -3376,13 +3376,13 @@ document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a){e.stopPropagation();glTip._a===a&&glTip.classList.contains('on')?glHide():glShow(a)}else if(glTip.classList.contains('on'))glHide()},true);
 addEventListener('scroll',glHide,{passive:true,capture:true});
 
-var RAIL={open:0};
+var RAIL={open:-1,first:1};
 function cnOpen(c){RAIL.open=c;document.querySelectorAll('.cn-grp').forEach(g=>{const on=+g.dataset.c===c;g.classList.toggle('open',on);g.querySelector('.cn-ch').setAttribute('aria-expanded',on?'true':'false')})}
 /* thẻ tên cụm thông tin của chương, luôn nằm đầu trang thông tin */
 function chTag(i){const t=$('#chTag');if(!t)return;const p=POS[i]??0,c=chOf(p);
   t.innerHTML=`<span class="ct-a">Chương ${c+1}</span><b>${esc(CHAP[c]?CHAP[c].t:'')}</b>`;
   const r=$('#cnReopenT');if(r)r.textContent=`${c+1}.${p-chStart(c)+1} · ${SC[i].t}`}
-function chMark(i){const c=chOf(POS[i]??0);cnOpen(c);
+function chMark(i){const c=chOf(POS[i]??0);if(RAIL.first){RAIL.first=0;cnOpen(-1)}else cnOpen(c);
   document.querySelectorAll('.cn-ch').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===c?'true':'false'));
   const b=document.querySelector(`.cn-it[data-i="${i}"]`);if(b&&b.offsetParent)b.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});chTag(i)}
 function buildCards(){
