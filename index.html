@@ -2211,9 +2211,12 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
 }
 
 /* Key Takeaways: thẻ vừa nội dung, đặt giữa màn hình, nút Xem trên bản đồ sát phần chữ */
-.st-rail{align-items:flex-start;padding-top:clamp(10px,4vh,40px)}
+.st-rail{flex:0 0 auto;align-items:stretch;margin-top:auto;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}
+.story .st-ft{margin-bottom:auto}
 .ch .im{height:clamp(150px,26vh,230px);min-height:0;max-height:none}
-.ch .go{margin-top:12px}
+.ch .go{margin-top:auto}
+.ch .tx>.go{margin-top:auto}
+.ch .tx{min-height:0}
 </style>
 </head>
 <body>
