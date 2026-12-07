@@ -2198,7 +2198,7 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
 
 /* Lớp (máy tính): thẻ nhỏ dựng đứng dính vào rìa phải màn hình, bấm là bảng lớp trồi ra */
 @media (min-width:981px){
-  .bar>#layBtn.lay-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9;width:30px;height:auto;padding:12px 0;margin:0;gap:8px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;border-right:0}
+  .bar>#layBtn.lay-tab{position:fixed;right:0;top:68%;transform:translateY(-50%);z-index:9;width:30px;height:auto;padding:12px 0;margin:0;gap:8px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;border-right:0}
   .bar>#layBtn.lay-tab span{display:inline!important;writing-mode:vertical-rl;letter-spacing:.06em;font-size:12.5px}
 }
 @media (min-width:981px){
@@ -2209,6 +2209,11 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
   .bar>.srch{right:calc(var(--g) + var(--sr) + var(--tabW))}
   .info-reopen{right:calc(var(--g) + var(--sr) + var(--tabW))}
 }
+
+/* Key Takeaways: thẻ vừa nội dung, đặt giữa màn hình, nút Xem trên bản đồ sát phần chữ */
+.st-rail{align-items:flex-start;padding-top:clamp(10px,4vh,40px)}
+.ch .im{height:clamp(150px,26vh,230px);min-height:0;max-height:none}
+.ch .go{margin-top:12px}
 </style>
 </head>
 <body>
@@ -2284,15 +2289,15 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
     </div>
   </div>
   <div class="tgrp" id="grpMind">
-    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Key Takeaways và Mindmaps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg><span>Mindmap</span><i class="tg-chev" aria-hidden="true"></i></button>
+    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Key Takeaways và Mindmap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg><span>Mindmap</span><i class="tg-chev" aria-hidden="true"></i></button>
     <div class="tmenu glass" id="menuMind" hidden>
       <button class="ib story-btn" id="storyBtn" title="Key Takeaways: những điểm chính của quy hoạch 100 năm">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
     <span>Key Takeaways</span>
   </button>
-      <button class="ib glass mm-btn" id="mmBtn" title="Mindmaps: sơ đồ tư duy, bấm để bung từng nhánh">
+      <button class="ib glass mm-btn" id="mmBtn" title="Mindmap: sơ đồ tư duy, bấm để bung từng nhánh">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M9.6 10.2L5.6 6.4M14.4 10.2l4-3.8M9.6 13.8l-4 3.8M14.4 13.8l4 3.8"/></svg>
-    <span>Mindmaps</span>
+    <span>Mindmap</span>
   </button>
       <button style="display:none" class="ib glass mir-btn" id="mirBtn" title="Hiện tại ↔ Tương lai: so sánh TP.HCM hôm nay với mục tiêu quy hoạch 2030, 2050 và tầm nhìn 100 năm">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M9 7H5.5A2.5 2.5 0 0 0 3 9.5v5A2.5 2.5 0 0 0 5.5 17H9"/><path d="M15 7h3.5A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5H15"/><path d="M6.5 12h1.5M16 12h1.5"/></svg>
@@ -2403,7 +2408,7 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
   <button data-mm="showBtn"><b>▶</b><span>Trình chiếu</span></button>
   <button data-mm="storyBtn"><b>📖</b><span>Key Takeaways</span></button>
   <button data-mm="mirBtn"><b>⇆</b><span>Hiện tại ↔ Tương lai</span></button>
-  <button data-mm="mmBtn"><b>🧠</b><span>Mindmaps</span></button>
+  <button data-mm="mmBtn"><b>🧠</b><span>Mindmap</span></button>
   <button data-mm="dwgBtn"><b>🗺️</b><span>Bản đồ gốc</span></button>
   <button data-mm="v3d" id="mm3d"><b>🧊</b><span>Chế độ 3D</span><i></i></button>
   <button data-mm="trustBtn"><b>ℹ️</b><span>Nguồn & độ tin cậy</span></button>
