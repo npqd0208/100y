@@ -3281,7 +3281,7 @@ function wake(){ANI.last=performance.now();if(!ANI.raf)ANI.raf=requestAnimationF
 wake();
 
 /* ============ QUẢN LÝ LỚP & TAB TRÁI ============ */
-const VIS={chan:0,wbus:0,uaxis:0,iaxis:0,hroad:0,acc:0,ugt:0,brt:0,rsta:0,depot:0,port:0,logi:0,prov:0,zones:0,zlab:0,poles:0,sats:0,gates:0,hubs:0,mst:0,proj:0,links:0,metro:0,road:0,rail:0,ql:0,water:0,nodes:0,local:0,cross:0,gaps:0,urb:0,d3:0,wards:1};
+let PTID=null;const VIS={chan:0,wbus:0,uaxis:0,iaxis:0,hroad:0,acc:0,ugt:0,brt:0,rsta:0,depot:0,port:0,logi:0,prov:0,zones:0,zlab:0,poles:0,sats:0,gates:0,hubs:0,mst:0,proj:0,links:0,metro:0,road:0,rail:0,ql:0,water:0,nodes:0,local:0,cross:0,gaps:0,urb:0,d3:0,wards:1};
 const LPRE=[['Bức tranh lớn',['zones','zlab','poles','sats','links'],'#38bdf8','10 vùng · 5 cực · 5 liên kết'],['Đi lại',['road','uaxis','metro','rail','rsta','ql','nodes','mst'],'#fb923c','Vành đai, trục đô thị, metro'],['Metro',['metro','mst'],'#e11d48','18 tuyến MRT + LRT'],['Sông nước',['water','chan','wbus','port','cross'],'#38bdf8','Luồng tàu, buýt sông, cảng'],['Kinh tế',['poles','sats','proj','gates','logi'],'#a78bfa','Cực, dự án, logistics'],['Toàn bộ hạ tầng',['road','uaxis','iaxis','hroad','acc','ugt','brt','metro','rail','rsta','depot','ql','water','chan','wbus','port','logi','nodes','cross','local','mst','hubs','gates'],'#22c55e','Mọi lớp giao thông'],['Tắt hết',[],'#64748b','Chỉ còn nền']];
 const LGRP=[['Không gian quy hoạch',['zones','zlab','poles','sats','links','proj','urb','d3','prov','wards']],['Giao thông đường bộ',['road','uaxis','iaxis','ql','hroad','acc','local','nodes','cross','ugt','brt']],['Đường sắt',['metro','mst','rail','rsta','hubs','depot']],['Đường thủy, hàng không, logistics',['water','chan','wbus','port','gates','logi']]];
 const LAYDEF=[['zones','Tô màu 10 vùng',PAL[1]],['zlab','Tên vùng',PAL[2]],['poles','5 cực động lực','#e6eef5'],['sats','5 trung tâm vệ tinh','#a5f3fc'],['links','5 hệ liên kết (dòng chảy)','#5b8cff'],
@@ -3345,7 +3345,7 @@ function apply(){wake();
   flowOn=!!VIS.links;metroOn=!!VIS.metro;setV('flow',flowOn||metroOn);setV('flow-glow',flowOn||metroOn);
   if(!flowOn&&!metroOn)map.getSource('flow').setData(FC([]));
   pulseOn=!!VIS.poles;
-  const pf=['in',['get','k'],['literal',['poles','gates','hubs','mst','proj'].filter(k=>VIS[k])]];map.setFilter('pts',pf);map.setFilter('pts-lbl',pf);
+  const pf=['in',['get','k'],['literal',['poles','gates','hubs','mst','proj'].filter(k=>VIS[k])]];{const pf2=PTID?['all',pf,['in',['get','id'],['literal',PTID.length?PTID:['-']]]]:pf;map.setFilter('pts',pf2);map.setFilter('pts-lbl',pf2)}
   setV('urb',VIS.urb);setV('urb-fill',VIS.urb);setV('urb-fill-ln',VIS.urb);
   if(VIS.sea)seaOn();else seaOff();setV('seaz-fill',VIS.sea);setV('seaz-line',VIS.sea);
   if(VIS.sats)satOn();else satOff();
@@ -3413,7 +3413,7 @@ const SC=[
  {n:'5',u:'cực',t:'Cực động lực',s:'Tài chính, đổi mới, công nghiệp, cảng, y tế – giáo dục',ic:'pole1',v:{poles:1},cam:{center:[106.82,10.85],zoom:8.9,pitch:45,bearing:-12},go:()=>polesCard()},
  {n:'5',u:'vệ tinh',t:'Trung tâm vệ tinh',s:'Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên',ic:'sat',v:{sats:1},cam:{...HOME,zoom:8.4},go:()=>satsCard()},
  {n:'5',u:'liên kết',t:'Hệ liên kết chiến lược',s:'Bắc – Nam, Đông – Tây, logistics, đa tầng, xanh',ic:'road',v:{links:1},cam:{...HOME,pitch:40},go:()=>linksCard()},
- {n:'24.000',u:'TEU',t:'Cửa ngõ & hướng biển',s:'Cảng Cần Giờ, Cái Mép, sân bay Long Thành',ic:'port',v:{gates:1},cam:{center:[106.88,10.70],zoom:9.25,pitch:45,bearing:10},go:()=>gatesCard()},
+ {n:'24.000',u:'TEU',t:'Đường biển',s:'Cảng Cần Giờ, Cái Mép – Thị Vải, Hiệp Phước, Cát Lái, luồng hàng hải',ic:'port',v:{gates:1,chan:1,port:1},pt:m=>m.ic==='i-anchor',cam:{center:[106.88,10.62],zoom:9.3,pitch:45,bearing:10},go:()=>gatesCard()},
  {n:'960',u:'km',t:'Đường sắt đô thị 2050',s:'18 tuyến MRT, ~450 km LRT và đường sắt quốc gia',ic:'metro',v:{metro:1,rail:1},cam:{center:[106.70,10.82],zoom:9.9,pitch:50,bearing:-20},go:()=>metroCard()},
  {n:'7',u:'đô thị',t:'Đô thị loại 2 (sau 2030)',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
  {n:'≈35',u:'nghìn/km²',t:'Mật độ dân số 3D (ước tính)',s:'Tính từ dân số, diện tích các vùng trong QĐ',ic:'gear',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
@@ -3426,19 +3426,21 @@ const SC=[
   {n:'≥ 40%',u:'nước mưa giữ lại',t:'Thích ứng với nước',s:'Đô thị bọt biển, 7 tiểu vùng chống ngập, Net Zero 2045',ic:'drop',v:{water:1},cam:{center:[106.72,10.74],zoom:9.6,pitch:20,bearing:0},go:()=>waterCard()},
   {n:'7',u:'khu xử lý chất thải',t:'Cấp nước, nước thải, chất thải',s:'3 vùng cấp nước, xử lý 80% nước thải, tái chế trên 90% rác',ic:'gear',v:{},cam:{center:[106.8,10.84],zoom:8.9,pitch:0,bearing:0},go:()=>utilCard()},
   {n:'18',u:'trạm biến áp 500 kV',t:'Năng lượng',s:'LNG Hiệp Phước, Long Sơn; lưới 500, 220, 110 kV; ngầm hóa lưới điện',ic:'bolt',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>energyCard()},
-  {n:'3',u:'tầng ngầm',t:'Không gian ngầm và tầm thấp',s:'Ga ngầm bán kính 400 m, 6 trung tâm ngầm, UAV dưới 3.000 m',ic:'layers',v:{metro:1,ugt:1},cam:{center:[106.7,10.776],zoom:12.3,pitch:55,bearing:-20},go:()=>underCard()},
+  {n:'3',u:'tầng ngầm',t:'Không gian ngầm',s:'Ga ngầm bán kính 400 m, 6 trung tâm ngầm, 2 trục giao thông ngầm',ic:'layers',v:{ugt:1},cam:{center:[106.7,10.776],zoom:12.3,pitch:55,bearing:-20},go:()=>underCard()},
   {n:'19–20',u:'nghìn ha cây xanh',t:'Không gian xanh, mặt nước',s:'Rừng Cần Giờ, Bình Châu – Phước Bửu, sông Sài Gòn – Đồng Nai',ic:'leaf',v:{water:1,links:1},cam:{center:[106.9,10.72],zoom:8.6,pitch:20,bearing:0},go:()=>greenCard()},
   {n:'8',u:'phân vùng cảnh quan',t:'Kiến trúc cảnh quan',s:'Di sản, địa hình, cảnh quan; 5 vành đai, 4 hành lang đặc trưng',ic:'city',v:{zones:1,road:1},cam:{center:[106.78,10.86],zoom:8.7,pitch:35,bearing:-10},go:()=>landCard()},
   {n:'9',u:'điểm trên chuỗi liên kết biển',t:'Định hướng phát triển không gian biển',s:'Cần Giờ – Gành Rái – Cái Mép – Long Sơn – Vũng Tàu – Hồ Tràm – Côn Đảo',ic:'wave',v:{sea:1},cam:{center:[107.18,10.47],zoom:10.05,pitch:38,bearing:8},go:()=>seaCard()},
   {n:'~100%',u:'dân số phủ sóng di động',t:'Hạ tầng số',s:'5G, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3',ic:'chip',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>digitalCard()}];
 /* ===== 5 CHƯƠNG: chỉ đổi thứ tự hiển thị, chỉ số cảnh giữ nguyên nên các liên kết cũ vẫn đúng ===== */
 SC.push({...SC[0]});/* cảnh 23: thẻ 5-5-5-10 ở mục 1.2 (cùng nội dung với 2.1) */
-let ORDER=[11,23,13,10, 0,21, 7,8,9, 6,5,14,18, 15,16,19, 17,22];
+SC.push({n:'6',u:'sân bay',t:'Hàng không',s:'Tân Sơn Nhất, Long Thành, Côn Đảo và các sân bay chuyên dụng',ic:'plane',v:{gates:1},pt:m=>m.ic==='i-plane',cam:{center:[106.85,10.85],zoom:8.6,pitch:35,bearing:0},go:()=>airCard()});/* 24 */
+SC.push({n:'7',u:'trục hướng tâm',t:'Đường bộ',s:'Vành đai, cao tốc, quốc lộ, đường tỉnh, đường dẫn, đường liên cảng',ic:'road',v:{road:1,ql:1,local:1,hroad:1,acc:1,gates:1},pt:m=>m.t==='road',cam:{center:[106.80,10.82],zoom:8.8,pitch:35,bearing:0},go:()=>roadCard()});/* 25 */
+let ORDER=[11,23,13,10, 0,21, 7,8,9, 24,25,6,5,18, 15,16,19, 17,22];
 /* cảnh không có thẻ riêng trong danh sách: 1–4 là thẻ con của 5-5-5-10, 12 (Côn Đảo) mở từ bản đồ */
-const HOST={12:21,20:8};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
+const HOST={12:21,20:8,14:25};const SUBS=new Set([1,2,3,4]);let SUB_HOST=0;
 const hostOf=i=>SUBS.has(i)?(SUB_HOST===23?23:0):(HOST[i]??i);
-const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, dự án'},{t:'Giao thông và logistics',d:'Đường sắt, cửa ngõ, hàng hóa, ngầm'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'}];
-let CHN=[4,2,3,4,3,2];
+const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị và dân cư',d:'Đô thị, mật độ, dự án'},{t:'Giao thông',d:'Hàng không, đường bộ, đường sắt, đường biển, ngầm'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'}];
+let CHN=[4,2,3,5,3,2];
 if(new Set(ORDER).size!==ORDER.length||ORDER.some(i=>!SC[i])||CHN.reduce((a,b)=>a+b,0)!==ORDER.length){ORDER=SC.map((_,i)=>i);CHN=[SC.length]}
 const POS={};ORDER.forEach((i,p)=>POS[i]=p);
 const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=CHN[c]}return CHN.length-1};
@@ -3451,7 +3453,7 @@ const SUM=['5-5-5-10 là cách nhớ cấu trúc của Thành phố: 5 cực đ�
  '5 cực động lực là 5 khu vực kéo tăng trưởng cho cả Thành phố: tài chính quốc tế, đổi mới sáng tạo, công nghiệp – logistics, cảng biển – năng lượng, đô thị – giáo dục – y tế.',
  '5 trung tâm vệ tinh là các đô thị đỡ việc cho các cực để người dân không phải dồn về trung tâm: Côn Đảo, Vũng Tàu – Hồ Tràm, Hóc Môn – Củ Chi, Bàu Bàng, Bắc Tân Uyên.',
  '5 hệ liên kết là 5 “mạch máu” nối các cực và các vùng: trục Bắc – Nam, Đông – Tây, công nghiệp – logistics, đô thị đa tầng và hành lang xanh – xanh dương.',
- 'Thành phố quay mặt ra biển: cảng trung chuyển quốc tế Cần Giờ, cụm cảng Cái Mép – Thị Vải và sân bay Long Thành là các cửa ngõ đón hàng hóa, du khách.',
+ 'Đường biển đưa hàng hóa ra thế giới: cảng trung chuyển quốc tế Cần Giờ, cụm cảng Cái Mép – Thị Vải, khu bến Hiệp Phước và Cát Lái, cùng các luồng hàng hải.',
  'Đường sắt là xương sống giao thông tương lai: 18 tuyến metro cùng tàu điện nhẹ và đường sắt quốc gia, giảm phụ thuộc xe cá nhân.',
  'Nhiều khu vực sẽ phát triển thành đô thị loại 2, loại 3 sau năm 2030, tạo mạng lưới đô thị khắp Thành phố thay vì chỉ một lõi. Số trong vòng tròn là loại đô thị; vòng đỏ đặc là đô thị loại 2 sau 2030. Màu nền: đỏ sẫm là khu vực loại 2 có trung tâm đô thị loại đặc biệt, loại 1; đỏ là loại 2; hồng là loại 3. Bấm tên một đô thị bên dưới để xem vị trí trên bản đồ.',
  'Bản đồ 3D cho thấy dân số dự kiến tập trung ở đâu: khối càng cao, mật độ càng lớn. Số liệu là ước tính từ dân số và diện tích từng vùng. Lõi trung tâm đông gấp khoảng 50 lần vùng sinh thái và dự trữ.',
@@ -3464,11 +3466,13 @@ const SUM=['5-5-5-10 là cách nhớ cấu trúc của Thành phố: 5 cực đ�
  'Thay vì chỉ chống ngập, Thành phố học cách sống chung với nước: giữ, thấm nước mưa tại chỗ, xây cống kiểm soát triều, giữ lại vùng trũng tự nhiên.',
  'Hạ tầng môi trường bảo đảm nước sạch cho mọi người, xử lý nước thải và rác theo hướng tái chế, hạn chế chôn lấp.',
  'Điện ngày càng xanh hơn: điện khí LNG, năng lượng tái tạo, hydrogen, lưới điện thông minh; lưới 220 kV, 110 kV trong đô thị được ngầm hóa dần.',
- 'Thành phố dùng cả không gian dưới lòng đất (ga ngầm, đường ngầm, trữ nước) và bầu trời tầm thấp (drone giao hàng, quản lý đô thị) để có thêm chỗ phát triển.',
+ 'Thành phố tận dụng không gian dưới lòng đất (ga ngầm, đường ngầm, trữ nước) để có thêm chỗ phát triển, chia thành 3 tầng: nông, sâu, rất sâu.',
  'Khung xanh – xanh dương gồm rừng Cần Giờ, các khu bảo tồn, sông Sài Gòn – Đồng Nai và hệ công viên giúp Thành phố mát hơn, đẹp hơn, ít ngập hơn.',
  'Mỗi khu vực có hình ảnh kiến trúc riêng: khu lịch sử được bảo tồn, khu ven sông được chỉnh trang, khu mới phát triển dựa trên địa hình và cảnh quan.',
  '',
- 'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.','5-5-5-10 là cách nhớ cấu trúc của Thành phố: 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết và 10 vùng quản trị. Bấm từng thẻ nhỏ bên dưới để xem riêng từng phần.'];
+ 'Phủ sóng 5G và thế hệ tiếp theo, cáp quang, IoT, điện toán đám mây; trung tâm dữ liệu quốc gia số 3 ở Long Sơn làm nền cho kinh tế số.','5-5-5-10 là cách nhớ cấu trúc của Thành phố: 5 cực động lực, 5 trung tâm vệ tinh, 5 hệ liên kết và 10 vùng quản trị. Bấm từng thẻ nhỏ bên dưới để xem riêng từng phần.',
+  'Sân bay Tân Sơn Nhất, Long Thành, Côn Đảo cùng các sân bay chuyên dụng: Đất Đỏ, Gò Găng, Dầu Tiếng.',
+  'Đường bộ gồm vành đai, cao tốc, quốc lộ, đường tỉnh, đường dẫn và đường liên cảng, nối trung tâm với các cửa ngõ.'];
 let LEAD='';
 function leadHTML(i){const p=posOf(i),c=chOf(p);return `<div class="lead"><div class="lead-ch">Chương ${c+1} · ${esc(CHAP[c]?CHAP[c].t:'')}<span>Cảnh ${c+1}.${p-chStart(c)+1} / ${CHN[c]}</span></div>${i===11?'<h4 class="lead-goal">Mục tiêu</h4>':''}${SUM[i]?`<p>${esc(SUM[i])}</p>`:''}</div><!--/lead-->`}
 /* giải nghĩa thuật ngữ: rê chuột hoặc chạm vào chữ có gạch chân chấm */
@@ -3554,7 +3558,7 @@ function hDrag(el){let x0=0,s0=0,down=false,moved=false;
 function setScene(i,noFly){
   if(CMP&&CMP.on)cmpOff(1);
   scene=i;const s=SC[i];selLink=null;clearWard();CHIS.length=0;chCur=null;if(typeof clearInfraSel==='function'&&map&&map.getSource&&map.getSource('isel'))clearInfraSel();lgzShow(false);ovAutoOff();if(typeof htOff==='function')htOff();wake();
-  Object.keys(VIS).forEach(k=>VIS[k]=0);Object.assign(VIS,s.v);apply();
+  Object.keys(VIS).forEach(k=>VIS[k]=0);Object.assign(VIS,s.v);PTID=s.pt?MK.filter(s.pt).map(m=>m.id):null;apply();
   if(ORDER.includes(i))SUB_HOST=i;else if(!SUBS.has(i)||(SUB_HOST!==0&&SUB_HOST!==23))SUB_HOST=0;
   document.querySelectorAll('.cn-it').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===hostOf(i)));
   $('#cnPrev').disabled=$('#prevS').disabled=posOf(i)===0;
@@ -3750,7 +3754,10 @@ function xpBind(){const tog=(id,fn)=>{document.querySelectorAll('#iBody .xp').fo
 function polesCard(){const P=MK.filter(m=>m.t==='pole');card('5 cực động lực','Năm động lực tăng trưởng',miniTabs(2)+hero('POLES')+`<p>Mỗi cực nằm trong một vùng quản trị; vùng đó được khoanh màu trên bản đồ, chấm là vị trí đại diện của cực.</p><p>Cực động lực là không gian tập trung ngành kinh tế chủ lực, dẫn dắt tăng trưởng toàn vùng. Vòng sáng quanh mỗi cực lan rộng theo mốc năm, tương ứng GRDP tăng từ 200–225 tỷ USD (2030) lên 2.000–2.500 tỷ USD (2050).</p>${P.map(p=>xpItem(p,ic(ICONOF(p)),p.id)).join('')}<div class="src">Nguồn: QĐ 7308, tr.13–14</div>`);bindAll();xpBind()}
 function satsCard(){const S=MK.filter(m=>m.t==='sat');card('5 trung tâm vệ tinh','Bổ trợ cho các cực',miniTabs(3)+hero('SATS')+'<p>Mỗi trung tâm nằm trong một vùng quản trị; vùng đó được khoanh màu trên bản đồ, chấm là vị trí đại diện.</p>'+`<p>Vệ tinh tạo việc làm, dịch vụ và hạ tầng tại chỗ, giảm dồn ép vào lõi. Đường chấm nối mỗi vệ tinh với cực gần nhất. Côn Đảo xem ở thẻ riêng.</p>${S.map(p=>xpItem(p,ic('sat'),p.id)).join('')}<div class="src">Nguồn: QĐ 7308, tr.14</div>`);bindAll();xpBind()}
 function linksCard(){card('5 hệ liên kết','Mạch kết nối siêu đô thị',miniTabs(4)+`<p>Chấm sáng chạy dọc mỗi hệ liên kết thể hiện dòng người, hàng hóa, dữ liệu. Bấm tên một hệ để làm nổi bật trên bản đồ.</p>${LINKS.map(l=>xpItem(l,`<span style="width:26px;height:4px;border-radius:2px;background:${l.c};margin:0 2px"></span>`,l.id).replace('data-pf=','data-lf=')).join('')}<button class="btn-dwg" data-dwg="19">Xem 5 hệ liên kết trên bản vẽ 19 gốc ›</button><div class="src">Nguồn: QĐ 7308, tr.15–16</div>`,'L4');bindAll();xpBind()}
-function gatesCard(){const G=MK.filter(m=>m.t==='gate');card('Cửa ngõ','Thành phố quay mặt ra biển',`<div class="g2"><div class="met"><b>24.000 TEU</b><span>Cảng trung chuyển Cần Giờ</span></div><div class="met"><b>250.000 DWT</b><span>Tàu vào Cái Mép</span></div><div class="met"><b>~50 triệu khách</b><span>Tân Sơn Nhất 2030</span></div><div class="met"><b>~100 triệu khách</b><span>Long Thành 2035</span></div></div><p>Cát Lái giữ quy mô hiện hữu; các bến trên sông Sài Gòn di dời.</p>${G.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(LBL[p.id])}</b><small>${esc(p.s)}</small></span><span class="chev">›</span></button>`).join('')}<button class="btn-dwg" data-dwg="20">Xem các khu vực cửa ngõ trên bản vẽ 20 gốc ›</button><div class="src">Nguồn: QĐ 7308, tr.24, 55–56</div>`,'cgport');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#fde68a',p:1})))}
+function ptList(G){return G.map(p=>`<button class="li" data-p="${p.id}">${ic(ICONOF(p))}<span><b>${esc(LBL[p.id]||p.n)}</b><small>${esc(p.s)}</small></span><span class="chev">›</span></button>`).join('')}
+function gatesCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-anchor');card('Đường biển','Cảng biển và luồng hàng hải',`<div class="g2"><div class="met"><b>24.000 TEU</b><span>Cảng trung chuyển Cần Giờ</span></div><div class="met"><b>250.000 DWT</b><span>Tàu vào Cái Mép</span></div></div><p>Cát Lái giữ quy mô hiện hữu; các bến trên sông Sài Gòn di dời.</p>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.55–56</div>`,'cgport');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#bae6fd',p:1})))}
+function airCard(){const G=MK.filter(m=>m.t==='gate'&&m.ic==='i-plane');card('Hàng không','Sân bay và các cảng hàng không liên quan',`<div class="g2"><div class="met"><b>~50 triệu khách</b><span>Tân Sơn Nhất 2030</span></div><div class="met"><b>~100 triệu khách</b><span>Long Thành 2035</span></div><div class="met"><b>5 triệu khách</b><span>Côn Đảo 2050</span></div><div class="met"><b>${G.length}</b><span>Sân bay trên bản đồ</span></div></div>${ptList(G)}${DWB('08')}<div class="src">Nguồn: QĐ 7308, tr.24, 55–56</div>`,'tsn');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#fde68a',p:1})))}
+function roadCard(){const G=MK.filter(m=>m.t==='road');card('Đường bộ','Vành đai, cao tốc, quốc lộ, đường tỉnh',`<div class="g2"><div class="met"><b>5</b><span>Vành đai: 2, 3, 4, 4,5, 5</span></div><div class="met"><b>${G.length}</b><span>Cửa ngõ đường bộ</span></div></div><ul class="pts"><li>Vành đai 2 gắn chỉnh trang đô thị; Vành đai 3 kiểm soát mở rộng; Vành đai 4 nối công nghiệp, logistics; Vành đai 4,5 dự trữ không gian; Vành đai 5 liên kết Tây Ninh, Đồng Nai, Lâm Đồng.</li><li>Nâng cấp QL1, 13, 13B, 22, 50, 51, 55, 56, 56B và đường ven biển.</li><li>Đường dẫn cao tốc; đường liên cảng Cái Mép – Thị Vải, Cát Lái – Phú Hữu.</li></ul><h4 style="margin:12px 0 6px;font-size:12.5px;color:var(--mute)">Cửa ngõ đường bộ</h4>${ptList(G)}${DWB('07')}<div class="src">Nguồn: QĐ 7308, tr.24, 54–58; bản vẽ 07</div>`,'ROAD');bindAll();selLbl(G.map(m=>({n:LBL[m.id]||m.n,ll:m.ll,c:'#fed7aa',p:1})))}
 function metroCard(){card('Đường sắt','Đường sắt làm xương sống',`<div class="g2"><div class="met"><b>18 tuyến</b><span>MRT đến 2050</span></div><div class="met"><b>~960 km</b><span>Tổng chiều dài MRT</span></div><div class="met"><b>~450 km</b><span>LRT/tramway</span></div><div class="met"><b>15 · 30 phút</b><span>Đô thị 15 phút, đa tâm 30 phút</span></div></div>${hero('TOD')}<div class="src">Nguồn: QĐ 7308, tr.21, 54, 57</div>`,'METRO');}
 function urbCard(){card('Hệ thống đô thị','Đô thị loại 2 (sau 2030)',`${URB.filter(u=>u[3]!==u[4]).map(u=>`<button class="li li2" data-urb="${esc(u[0])}"><span><b>${esc(u[0])}</b></span></button>`).join('')}<div class="src">Nguồn: bản vẽ 05 (QH20)</div>`,'URB');document.querySelectorAll('#iBody [data-urb]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#iBody [data-urb]').forEach(x=>x.classList.toggle('on',x===b));openUrb(b.dataset.urb,1)})}
 function densCard(){card('Mật độ','Dân số dồn về đâu?',`${rank(null,'dens','Người/km²',v=>fmtD(v).replace(' nghìn','k'))}<div class="src">Tính từ QĐ 7308, tr.16–18</div>`);bindAll()}
@@ -3977,13 +3984,12 @@ function digitalCard(){htShow(['d11']);
   <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['11'])}${DWB('11')}
   <div class="src">Nguồn: ${SRC_QD}, tr.65–67 (bưu chính, viễn thông, hạ tầng số).</div>`,'dc3');bindAll()}
 function underCard(){
-  card('Không gian ngầm và tầm thấp','Ba tầng ngầm, ga ngầm và bầu trời cho UAV',MET([['3','Tầng ngầm: nông, sâu, rất sâu'],['400 m','Bán kính quy hoạch quanh ga ngầm'],['6','Trung tâm không gian ngầm chính'],['< 3.000 m','Không gian tầm thấp cho UAV']])+
+  card('Không gian ngầm','Ba tầng ngầm và ga ngầm',MET([['3','Tầng ngầm: nông, sâu, rất sâu'],['400 m','Bán kính quy hoạch quanh ga ngầm'],['6','Trung tâm không gian ngầm chính'],['2','Trục giao thông ngầm nghiên cứu']])+
   `<ul class="pts"><li>Tầng nông gắn với sử dụng đất trên mặt; tầng sâu cho công trình, hạ tầng đô thị; tầng rất sâu cho hạ tầng cần cách ly như điện cao thế, tuyến thoát nước lớn.</li>
   <li>Trung tâm ngầm ưu tiên: trung tâm Thành phố hiện hữu, Thủ Thiêm, Chợ Lớn – Phú Thọ, Hòa Hưng – Cộng Hòa, Thành phố mới Bình Dương, Bà Rịa – Vũng Tàu.</li>
   <li>Quanh ga ngầm nghiên cứu quy hoạch chi tiết bán kính khoảng 400 m (200 m nếu các ga gần nhau); nghiên cứu 2 trục giao thông ngầm Bắc – Nam và tuyến ngầm dọc sông Sài Gòn.</li>
-  <li>Không gian ngầm còn để trữ nước chống ngập, trú ẩn ứng phó thiên tai, y tế khẩn cấp; kiểm soát chặt ở vùng sinh thái, ven sông, di tích, vùng sụt lún.</li>
-  <li>Không gian tầm thấp (dưới 3.000 m, hành lang chính trong 1.000 m) cho UAV, drone phục vụ logistics, quản lý đô thị; có bãi cất hạ cánh, trạm sạc, trung tâm điều hành bay. Trên 3.000 m là không gian tầm cao.</li></ul>
-  ${DWB('07')}<div class="src">Nguồn: ${SRC_QD}, tr.52–53 (không gian ngầm, không gian tầm thấp, tầm cao). Trên bản đồ: tuyến metro và giao thông ngầm khu trung tâm.</div>`,'ms0');bindAll()}
+  <li>Không gian ngầm còn để trữ nước chống ngập, trú ẩn ứng phó thiên tai, y tế khẩn cấp; kiểm soát chặt ở vùng sinh thái, ven sông, di tích, vùng sụt lún.</li></ul>
+  ${DWB('07')}<div class="src">Nguồn: ${SRC_QD}, tr.52–53 (không gian ngầm). Trên bản đồ: giao thông ngầm khu trung tâm.</div>`,'ms0');bindAll()}
 function greenCard(){selLink='L5';try{linkFilter()}catch(e){}
   card('Không gian xanh, mặt nước','Khung xanh – xanh dương từ rừng, sông ra biển',MET([['19.000–20.000 ha','Cây xanh công cộng đô thị năm 2050'],['7–7,5 m²','Cây xanh bình quân mỗi người'],['3','Khu bảo tồn: Côn Đảo, Bình Châu – Phước Bửu, Cần Giờ'],['4','Hành lang phát triển đặc trưng ven sông, biển']])+
   `<ul class="pts"><li>Mạng lưới xanh đa tầng, liên tục: rừng ngập mặn Cần Giờ, rừng tự nhiên Bình Châu – Phước Bửu, vùng nông nghiệp, sinh thái phía Bắc nối với công viên, quảng trường, cây xanh đô thị.</li>
