@@ -1148,6 +1148,7 @@ body.showing .card[aria-pressed=true]{box-shadow:0 0 0 1px rgba(56,189,248,.55),
 .mapdock.dk-v .dial .d-val{left:calc(100% + 10px);right:auto;bottom:auto;top:50%;transform:translate(-4px,-50%)}
 .mapdock.dk-v .dial.drag .d-val,.mapdock.dk-v .dial:focus-visible .d-val{transform:translate(0,-50%)}
 .mapdock.dk-x{opacity:0!important;pointer-events:none!important}
+.mapdock>*,.mapdock button,.mapdock .seg{flex-shrink:0}.mapdock::-webkit-scrollbar{display:none}.mapdock{scrollbar-width:none;overscroll-behavior:contain}
 /* chân trang: bản quyền bên trái, nguồn bản đồ bên phải */
 .ftr{position:fixed;z-index:6;left:calc(var(--g) + var(--sl));right:calc(var(--g) + var(--sr));bottom:var(--sb);height:var(--ftH);display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
 .copyr{position:static;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:15px;line-height:15px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:600;color:rgba(203,213,225,.82);background:rgba(10,12,17,.6);pointer-events:none}
@@ -2062,7 +2063,10 @@ body.cn-off .info{bottom:var(--pnB)}
 .theme-btn{width:40px;padding:0!important;justify-content:center}
 @media (max-width:980px){.info{bottom:var(--pnB)}}
 @media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait){
-  #viewSeg{display:none}
+  #viewSeg{display:flex!important;flex-direction:column;width:42px;height:auto;padding:3px}
+  .mapdock #viewSeg .pill{left:3px;right:3px;width:auto;top:3px;bottom:auto;height:34px}
+  .mapdock #viewSeg[data-mode="3d"] .pill{transform:translateY(34px)}
+  .mapdock #viewSeg button,.mapdock #viewSeg button[aria-pressed]{width:100%;height:34px;font-size:13px}
   .info{bottom:calc(var(--scB) + var(--scH,0px) + 10px)}
   .chnav{bottom:auto}
 }
@@ -2155,7 +2159,7 @@ html[data-theme=light] .npill{background:#fff;border-color:rgba(20,40,64,.1);box
 html[data-theme=light] .npill .np-i{background:linear-gradient(135deg,#0f1650,#1e2a8a);box-shadow:0 6px 16px rgba(20,30,100,.3)}
 html[data-theme=light] .bar .npill .tg-btn,html[data-theme=light] .bar .npill #layBtn,html[data-theme=light] .npill .np-b{color:#0f1b3d}
 html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=light] .bar .npill #layBtn[aria-expanded=true],html[data-theme=light] .npill .np-b.on{color:#fff}
-@media (max-width:400px){.bar>.srch{flex:0 1 44px;min-width:40px;overflow:hidden}.bar>.srch input{padding-left:36px;min-width:0}}
+@media (max-width:400px){.bar>.srch{flex:1 1 44px;min-width:40px;overflow:hidden}.bar>.srch input{padding-left:36px;min-width:0}}
 @media (max-width:760px){
   .np-ov{display:flex;margin:0 2px 0 0;padding:3px;flex:none}
   .np-ov .np-b{width:40px;height:36px;padding:0;gap:0;justify-content:center}.np-ov .np-home .np-led,.np-ov .np-b[data-k=home] .np-led{position:absolute;top:6px;right:6px}.np-ov .np-b span{display:none}
@@ -2337,7 +2341,6 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
     <span>Lớp</span>
   </button>
 
-  <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 
 </div>
 
@@ -2415,16 +2418,6 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
   <button class="navb glass" id="nextS" aria-label="Thẻ sau">›</button>
 </section>
 
-<div class="mobmenu glass" id="mobMenu" hidden>
-  <button data-mm="themeBtn"><b>◐</b><span>Giao diện sáng / tối</span></button>
-  <button data-mm="showBtn"><b>▶</b><span>Trình chiếu</span></button>
-  <button data-mm="storyBtn"><b>📖</b><span>Key Takeaways</span></button>
-  <button data-mm="mirBtn"><b>⇆</b><span>Hiện tại ↔ Tương lai</span></button>
-  <button data-mm="mmBtn"><b>🧠</b><span>Mindmap</span></button>
-  <button data-mm="dwgBtn"><b>🗺️</b><span>Bản đồ gốc</span></button>
-  <button data-mm="v3d" id="mm3d"><b>🧊</b><span>Chế độ 3D</span><i></i></button>
-  <button data-mm="trustBtn"><b>ℹ️</b><span>Nguồn & độ tin cậy</span></button>
-</div>
 <div class="tip" id="tip"></div>
 <div class="ftr" id="ftr"><div class="copyr" id="copyr">Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</div></div>
 <div class="mc-bar glass" id="mcBar" role="toolbar" aria-label="So sánh hiện tại và tương lai trên bản đồ" hidden><b class="mc-tt"><span class="m-now">Hiện tại</span> ↔ <span class="m-fut">Tương lai</span></b><div class="seg2" id="mcPs" role="group" aria-label="Chọn cặp bản vẽ"><button data-p="space" aria-pressed="true">Không gian</button><button data-p="road" aria-pressed="false">Đường bộ</button><button data-p="rail" aria-pressed="false">Đường sắt, thủy, hàng không</button></div><button class="mc-x" id="mcX">Thoát ×</button></div>
@@ -5219,10 +5212,10 @@ function syncDk(){const ld=$('#leftDock');document.body.classList.toggle('dk-ope
 function placeDock(){const d=$('#mapDock');if(!d)return;const ld=$('#leftDock'),nv=$('#chnav'),wide=innerWidth>980,
     ldOn=!!ld&&(wide?!ld.classList.contains('collapsed'):ld.classList.contains('mobile-open')),iOn=!info.classList.contains('closed'),nvOn=wide&&nv&&!nv.classList.contains('collapsed');
   const LE=()=>iOn&&info.offsetParent?info.offsetLeft+info.offsetWidth:(nvOn&&nv.offsetParent?nv.offsetLeft+nv.offsetWidth:0),RE=()=>ldOn&&ld.offsetParent?ld.offsetLeft:innerWidth;
-  syncDk();d.classList.remove('dk-c','dk-v','dk-x','dk-s','dk-n');d.style.left='';d.style.top='';d.style.maxWidth='';
+  syncDk();d.classList.remove('dk-c','dk-v','dk-x','dk-s','dk-n');d.style.left='';d.style.top='';d.style.maxWidth='';d.style.maxHeight='';d.style.overflowY='';
   if(narrow()){/* dọc bên phải: không đè lên thẻ thông tin đang thu nhỏ */
     const lim=(iOn&&!document.body.classList.contains('sheet')?info.offsetTop:innerHeight-34)-8;
-    if(d.offsetTop+d.offsetHeight>lim){d.classList.add('dk-s');if(d.offsetTop+d.offsetHeight>lim)d.classList.add('dk-x')}return}
+    if(d.offsetTop+d.offsetHeight>lim){d.classList.add('dk-s');if(d.offsetTop+d.offsetHeight>lim){d.style.maxHeight=Math.max(140,lim-d.offsetTop)+'px';d.style.overflowY='auto'}}return}
   if(land()){/* xoay ngang: góc dưới trái, chỉ biểu tượng */
     d.classList.add('dk-c');d.style.left=(LE()+10)+'px';
     if(d.offsetLeft+d.offsetWidth>RE()-8)d.classList.add('dk-x');return}
@@ -5336,15 +5329,11 @@ function iflowTick(now){if(now-iLast<55)return;iLast=now;
 
 
 /* ===== Di động: menu, thu gọn thanh dưới ===== */
-(()=>{const mb=$('#menuBtn'),mm=$('#mobMenu');
-  const sync3d=()=>$('#mm3d').setAttribute('aria-pressed',is3d);
-  mb.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;mb.setAttribute('aria-expanded',!mm.hidden);sync3d()};
-  mm.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{const id=b.dataset.mm;if(id==='v3d'){set3d(!is3d);sync3d();return}mm.hidden=true;mb.setAttribute('aria-expanded','false');const t=document.getElementById(id);t&&t.click()});
-  document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('#mobMenu,#menuBtn')){mm.hidden=true;mb.setAttribute('aria-expanded','false')}});
+(()=>{
   {const r=document.querySelector('.tl .row');r&&r.appendChild($('#scTog'))}
   if(narrow())document.body.classList.add('scmin');
   $('#scTog').onclick=e=>{e.stopPropagation();document.body.classList.toggle('scmin');layVars();setTimeout(relayout,60)};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)mm.hidden=true})})();
+})();
 /* ============ 2D / 3D, RESET CAMERA, ĐÓNG THẺ, TÌM KIẾM ============ */
 function set3d(on){
   is3d=on;

@@ -1,11 +1,11 @@
 # Bản lưu để khôi phục
 
-Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (điện thoại: tìm kiếm thu thành icon, danh sách chương không đè cột nút, luôn mở bằng chế độ tối):
+Hai tệp nằm cạnh `index.html` là hai phiên bản đang chạy liền trước lần cập nhật gần nhất (điện thoại: bấm chương chỉ bung cảnh, Key Takeaways, Mindmap, So sánh vừa khung hình):
 
 | Tệp | Phiên bản | Commit trên `main` |
 |---|---|---|
-| `index-ban-luu-1.html` | Bản ngay trước (điện thoại: bỏ nút ba gạch, 2D/3D ra cột phải; tìm kiếm còn dạng thanh dài) | `58cf85b` |
-| `index-ban-luu-2.html` | Bản trước đó nữa (điện thoại còn nút ba gạch, 2D/3D trong menu) | `27f1bb1` |
+| `index-ban-luu-1.html` | Bản ngay trước (điện thoại: tìm kiếm thu thành icon, mặc định chế độ tối; bấm chương còn tự đóng danh sách) | `e8383b9` |
+| `index-ban-luu-2.html` | Bản trước đó nữa (điện thoại: bỏ nút ba gạch, 2D/3D ra cột phải; tìm kiếm còn dạng thanh dài) | `58cf85b` |
 
 Lần cập nhật này thêm ảnh trong `vb/`, `dwg/` và cập nhật `gis/provinces.geojson`.
 
@@ -19,7 +19,7 @@ Lần cập nhật này thêm ảnh trong `vb/`, `dwg/` và cập nhật `gis/pr
 
 ```bash
 git checkout main
-git checkout 58cf85b -- index.html sw.js
+git checkout e8383b9 -- index.html sw.js
 git commit -m "Khôi phục bản lưu 1"
 git push origin main
 ```
