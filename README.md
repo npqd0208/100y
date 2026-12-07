@@ -25,7 +25,7 @@ trên một màn hình, từ cấu trúc không gian đến từng tuyến đư�
 
 <div align="center">
 
-| 6.772,59 km² | 168 | 5 · 5 · 5 · 10 | 22 | 25 |
+| 6.772,59 km² | 168 | 5 · 5 · 5 · 10 | 23 | 25 |
 |:---:|:---:|:---:|:---:|:---:|
 | Diện tích tự nhiên | Phường, xã, đặc khu | Cấu trúc không gian | Cảnh trình bày | Bản vẽ gốc |
 
@@ -36,7 +36,7 @@ trên một màn hình, từ cấu trúc không gian đến từng tuyến đư�
 - [Giới thiệu](#giới-thiệu)
 - [Chỉ tiêu quy hoạch chính](#chỉ-tiêu-quy-hoạch-chính)
 - [Tính năng](#tính-năng)
-- [22 cảnh trình bày](#22-cảnh-trình-bày)
+- [23 cảnh trình bày](#23-cảnh-trình-bày)
 - [Nội dung bản đồ](#nội-dung-bản-đồ)
 - [Nguồn dữ liệu và độ tin cậy](#nguồn-dữ-liệu-và-độ-tin-cậy)
 - [Công nghệ](#công-nghệ)
@@ -69,7 +69,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 
 | | |
 |---|---|
-| **22 cảnh trình bày** | Kể lại quy hoạch theo trình tự, mỗi cảnh một chủ đề, kèm con số chính và trang văn bản gốc |
+| **23 cảnh trình bày** | Kể lại quy hoạch theo trình tự, mỗi cảnh một chủ đề, kèm con số chính và trang văn bản gốc |
 | **Trình chiếu** | Tự chạy lần lượt qua các cảnh, có thanh tiến trình; phù hợp để trình bày trong cuộc họp |
 | **Hiểu nhanh** | 9 chương ngắn giải thích quy hoạch 100 năm cho người chưa có chuyên môn |
 | **Sơ đồ tư duy** | Toàn cảnh 3 tầng (Nền tảng → Phát triển → Thực hiện), 8 nhánh đánh số thống nhất; bấm một ô để mở các mục bên trong; xem thêm dạng thẻ, sơ đồ nhánh hoặc danh sách |
@@ -78,7 +78,7 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **Hạ tầng kỹ thuật** | Năng lượng, hạ tầng số, thoát nước mưa, nước thải, chất thải rắn và nghĩa trang được vẽ lại từ bản vẽ 10–14 thành lớp bản đồ: mỗi loại công trình một hình, một màu; bấm vào để xem tên, công suất, tình trạng |
 | **Chú giải hạ tầng** | Nằm ở tab Chú giải của khung trái. Bấm tên một loại để làm nổi loại đó, các loại khác mờ đi; công tắc bật / tắt từng loại; nút Bật hết, Tắt hết |
 | **Chú giải biểu tượng** | Mọi cảnh: chú giải chỉ liệt kê loại biểu tượng đang có trong khung nhìn, kèm số lượng (sân bay, cảng, cửa ngõ, ga, dự án, loại đô thị…). Bấm một loại để mọi biểu tượng loại đó sáng và to lên, loại khác mờ nhẹ; bấm lại để bỏ |
-| **25 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
+| **26 bản vẽ gốc** | Chồng trực tiếp bản vẽ của hồ sơ lên bản đồ, bật cùng lúc nhiều bản để đối chiếu |
 
 ### Trải nghiệm bản đồ
 
@@ -94,9 +94,9 @@ E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. N
 | **Tìm kiếm** | Tra nhanh phường, xã, cảng, ga, vùng quy hoạch |
 | **Di động** | Giao diện riêng cho điện thoại, cài được như ứng dụng, vẫn mở được khi mạng yếu |
 
-## 22 cảnh trình bày
+## 23 cảnh trình bày
 
-Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến từng hệ thống hạ tầng. Mỗi cảnh đánh số theo chương (1.1, 1.2 … 5.4), trùng với số trên thẻ cảnh ở thanh dưới bản đồ. Mỗi cảnh mở đầu bằng một đoạn tóm tắt bằng lời thường; các thuật ngữ chuyên môn có giải nghĩa khi rê chuột hoặc chạm vào.
+Các cảnh được sắp thành 6 chương, đi từ bức tranh chung đến từng hệ thống hạ tầng. Mỗi cảnh đánh số theo chương (1.1, 1.2 … 6.2), trùng với số trên thẻ cảnh ở tab dọc bên trái bản đồ. Mỗi cảnh mở đầu bằng một đoạn tóm tắt bằng lời thường; các thuật ngữ chuyên môn có giải nghĩa khi rê chuột hoặc chạm vào.
 
 **Chương 1 · Tổng quan**
 
@@ -136,14 +136,20 @@ Các cảnh được sắp thành 5 chương, đi từ bức tranh chung đến 
 | 4.3 | Logistics đa phương thức | 9 khu vực, mỗi khu vực một vai trò trong chuỗi cảng – sân bay – đường bộ – đường sắt |
 | 4.4 | Không gian ngầm và tầm thấp | 3 tầng ngầm, 6 trung tâm ngầm, ga ngầm bán kính 400 m, UAV dưới 3.000 m |
 
-**Chương 5 · Hạ tầng và môi trường**
+**Chương 5 · Hạ tầng môi trường**
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
 | 5.1 | Thích ứng với nước | Đô thị bọt biển, 7 tiểu vùng kiểm soát ngập, cống kiểm soát triều, Net Zero 2045 |
 | 5.2 | Cấp nước, nước thải, chất thải | 3 vùng cấp nước, xử lý 80% nước thải năm 2050, 7 khu xử lý chất thải rắn |
-| 5.3 | Năng lượng và hạ tầng số | 10 vùng phụ tải, LNG, ngầm hóa lưới điện, 5G, trung tâm dữ liệu |
-| 5.4 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
+| 5.3 | Không gian xanh, mặt nước | 19.000–20.000 ha cây xanh công cộng, khung xanh – xanh dương, 3 khu bảo tồn |
+
+**Chương 6 · Năng lượng và hạ tầng số**
+
+| # | Cảnh | Nội dung |
+|:---:|---|---|
+| 6.1 | Năng lượng | 18 trạm 500 kV, 59 trạm 220 kV, LNG, lưới 500, 220, 110 kV, ngầm hóa lưới điện; chú giải riêng theo bản vẽ 10 |
+| 6.2 | Hạ tầng số | 5G, cáp quang, trung tâm dữ liệu quốc gia số 3; chú giải riêng theo bản vẽ 11 |
 
 ## Nội dung bản đồ
 
@@ -203,8 +209,8 @@ Biểu tượng đặc, nét liền là hiện trạng; biểu tượng rỗng (
 
 | Bản vẽ | Cảnh | Nội dung trên bản đồ |
 |---|---|---|
-| 10 · Năng lượng | 5.3 | 18 trạm biến áp 500 kV, 59 trạm 220 kV; nhà máy nhiệt điện – điện khí LNG, điện mặt trời, điện gió, thủy điện, điện rác, điện sinh khối (67 nhà máy); đường dây 500 kV và 220 kV |
-| 11 · Hạ tầng số | 5.3 | Trung tâm dữ liệu, khu công viên phần mềm – công nghệ số, trung tâm viễn thông, trạm vệ tinh, trung tâm bưu chính (309 điểm, 226 điểm có tên đọc từ bản vẽ); cáp quang liên tỉnh, quốc gia, cáp quang biển quốc tế |
+| 10 · Năng lượng | 6.1 | 18 trạm biến áp 500 kV, 59 trạm 220 kV; nhà máy nhiệt điện – điện khí LNG, điện mặt trời, điện gió, thủy điện, điện rác, điện sinh khối (67 nhà máy); đường dây 500 kV và 220 kV |
+| 11 · Hạ tầng số | 6.2 | Trung tâm dữ liệu, khu công viên phần mềm – công nghệ số, trung tâm viễn thông, trạm vệ tinh, trung tâm bưu chính (309 điểm, 226 điểm có tên đọc từ bản vẽ); cáp quang liên tỉnh, quốc gia, cáp quang biển quốc tế |
 | 12 · Thoát nước mưa | 5.1 | 15 lưu vực kèm diện tích, cao độ nền, hướng thoát; 34 trạm bơm tiêu; đường phân lưu vực, cống hộp chính, đê quy hoạch |
 | 13 · Nước thải | 5.2 | 49 trên 50 trạm xử lý nước thải, kèm công suất |
 | 14 · Chất thải rắn, nghĩa trang | 5.2 | 11 khu xử lý chất thải rắn, 69 trạm trung chuyển, 37 nghĩa trang |
