@@ -1583,7 +1583,7 @@ html[data-theme=light] .hb-bub.has{background:color-mix(in srgb,var(--c) 7%,#fff
 /* chuỗi không gian biển */
 .sea-mk{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer}
 .sea-mk b,.sea-mk span{animation:seaIn .5s var(--ease) both;animation-delay:var(--d)}
-.sea-mk b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#03222e;background:#67e8f9;border:2px solid #fff;box-shadow:0 0 0 4px rgba(103,232,249,.25),0 6px 16px rgba(0,0,0,.4)}
+.sea-mk b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#03222e;background:var(--sc,#67e8f9);border:2px solid #fff;box-shadow:0 0 0 4px rgba(103,232,249,.25),0 6px 16px rgba(0,0,0,.4)}
 .sea-mk span{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#e6fbff;background:rgba(6,30,40,.84);border:1px solid rgba(103,232,249,.45);white-space:nowrap}
 @keyframes seaIn{from{opacity:0;transform:translateY(6px) scale(.92)}}
 @media (hover:hover){.sea-mk:hover b{box-shadow:0 0 0 6px rgba(103,232,249,.35),0 6px 16px rgba(0,0,0,.4)}}
@@ -3053,6 +3053,9 @@ async function build(){
   map.addLayer({id:'ward-sel',type:'line',source:'wards',paint:{'line-color':'#38bdf8','line-width':3,'line-opacity':['case',['boolean',['feature-state','sel'],false],1,0]}},SYM);
   map.addLayer({id:'zhl-fill',type:'fill',source:'zones',filter:['==',['get','zone'],-1],paint:{'fill-color':zc,'fill-opacity':.3}},SYM);
   map.addLayer({id:'zhl-line',type:'line',source:'zones',filter:['==',['get','zone'],-1],paint:{'line-color':zc,'line-width':['interpolate',['linear'],['zoom'],7,2.2,12,3.6],'line-opacity':.95}},SYM);
+  map.addSource('seaz',{type:'geojson',data:seaZoneData()});
+  map.addLayer({id:'seaz-fill',type:'fill',source:'seaz',layout:{visibility:'none'},paint:{'fill-color':['get','c'],'fill-opacity':.38}},SYM);
+  map.addLayer({id:'seaz-line',type:'line',source:'seaz',layout:{visibility:'none'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],7,1.8,12,3],'line-opacity':.95}},SYM);
   {const SW=['match',['get','code'],'25822','#34d399','25906','#fb7185','#ffffff'];
    map.addLayer({id:'satw-fill',type:'fill',source:'wards',filter:['==',['get','code'],''],paint:{'fill-color':SW,'fill-opacity':.5}},SYM);
    map.addLayer({id:'satw-line',type:'line',source:'wards',filter:['==',['get','code'],''],paint:{'line-color':SW,'line-width':['interpolate',['linear'],['zoom'],7,2.4,12,4],'line-opacity':1}},SYM)}
@@ -3205,7 +3208,7 @@ function apply(){wake();
   pulseOn=!!VIS.poles;
   const pf=['in',['get','k'],['literal',['poles','gates','hubs','mst','proj'].filter(k=>VIS[k])]];map.setFilter('pts',pf);map.setFilter('pts-lbl',pf);
   setV('urb',VIS.urb);
-  if(VIS.sea)seaOn();else seaOff();
+  if(VIS.sea)seaOn();else seaOff();setV('seaz-fill',VIS.sea);setV('seaz-line',VIS.sea);
   if(VIS.sats)satOn();else satOff();
   if(!selLink){map.setPaintProperty('links','line-opacity',.9);map.setPaintProperty('links-glow','line-opacity',.3);if(typeof linkFilter==='function')linkFilter()}
   legend();
@@ -3250,7 +3253,7 @@ function legend(){const L=$('#legend');let h='';lgfSet(null,1);const lgIcons=()=
   else if(VIS.zones||VIS.zlab)h=`<h2>10 vùng quản trị phát triển</h2><p class="ex">Mỗi màu gom các phường, xã cùng vai trò phát triển. Số bên phải là dân số dự kiến.</p>`+[1,2,3,4,5,6,7,8,9,10].map(z=>`<button class="lg" data-z="${z}"><i style="background:${PAL[z]}"></i><span>${SN[z]}<br><small style="color:var(--mute)">${ZROLE[z]}</small></span><em>${fmt(ZONES[z].pm)} tr</em></button>`).join('');
   else if(VIS.poles)h=`<h2>5 cực động lực</h2><p class="ex">Mỗi cực kéo tăng trưởng một lĩnh vực: tài chính quốc tế; đổi mới sáng tạo; công nghiệp – logistics; cảng biển – năng lượng; đô thị – giáo dục – y tế. Vùng chứa mỗi cực được khoanh màu trên bản đồ. Bấm một cực để xem chi tiết.</p>`+MK.filter(m=>m.t==='pole').map(m=>{const z=zoneOf(m.ll);return `<button class="lg" data-p="${m.id}">${ic(ICONOF(m))}<span>${esc(LBL[m.id]||m.n)}${z?`<br><small style="color:var(--mute)">Thuộc vùng ${z} · ${SN[z]}</small>`:''}${{sat4:'<br><small style="color:#34d399">● Vùng tô xanh lục trên bản đồ</small>',sat5:'<br><small style="color:#fb7185">● Vùng tô hồng san hô trên bản đồ</small>'}[m.id]||''}</span></button>`}).join('');
   else if(VIS.sats)h=`<h2>5 trung tâm vệ tinh</h2><p class="ex">Đô thị đỡ việc cho các cực để dân cư không dồn về trung tâm. Vùng chứa mỗi trung tâm được khoanh màu trên bản đồ. Bấm một nơi để xem chi tiết.</p>`+MK.filter(m=>m.t==='sat').sort((a,b)=>a.id.localeCompare(b.id)).map(m=>{const z=zoneOf(m.ll);return `<button class="lg" data-p="${m.id}"><i style="width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f472d0,#c026a3);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:20px;text-align:center;box-shadow:none">${m.id.slice(3)}</i><span>${esc(LBL[m.id]||m.n)}${z?`<br><small style="color:var(--mute)">Thuộc vùng ${z} · ${SN[z]}</small>`:''}</span></button>`}).join('');
-  else if(VIS.sea)h=`<h2>9 điểm trên chuỗi liên kết biển</h2><p class="ex">Số trong vòng tròn là thứ tự từ Cần Giờ ra Côn Đảo (vị trí gần đúng). Bấm một điểm để bay tới.</p>`+SEA.map((x,i)=>`<button class="lg" data-sl="${i}"><i style="background:#0ea5e9;color:#fff;text-align:center;font-size:9px;font-weight:800;line-height:12px;box-shadow:none">${i+1}</i><span>${esc(x.n)}<br><small style="color:var(--mute)">${esc(x.f)}</small></span></button>`).join('');
+  else if(VIS.sea)h=`<h2>9 điểm trên chuỗi liên kết biển</h2><p class="ex">Mỗi điểm có một vùng tô màu riêng, khoanh theo địa giới phường, xã hiện nay (riêng vịnh Gành Rái khoanh gần đúng). Số là thứ tự từ Cần Giờ ra Côn Đảo.</p>`+SEA.map((x,i)=>`<button class="lg" data-sl="${i}"><i style="background:${SEAC[i]};color:#03222e;text-align:center;font-size:9px;font-weight:800;line-height:12px;box-shadow:none">${i+1}</i><span>${esc(x.n)}<br><small style="color:var(--mute)">${esc(x.f)}</small></span></button>`).join('');
   else h=`<h2>168 phường, xã, đặc khu</h2><p class="ex">Rê chuột hoặc chạm vào bất kỳ ranh giới nào để tra cứu thông tin sáp nhập và vùng quy hoạch.</p>`;
   if((VIS.gates||VIS.proj)&&!h.includes('data-lgi')){const x=lgIcons();if(x)h+=`<h2 style="margin-top:12px">Biểu tượng trên bản đồ</h2>`+x}
   if(VIS.poles&&!VIS.links)h+=`<button class="lg" data-lgk="poles" style="margin-top:6px">${ic('pole1')}<span>Cực động lực (vòng sáng lan rộng theo mốc năm)</span></button>`;
@@ -3831,8 +3834,12 @@ const SEA=[{n:'Cần Giờ',f:'Cảng trung chuyển quốc tế, đô thị –
  {n:'Long Hải',f:'Đô thị, du lịch, nghỉ dưỡng biển',ll:[107.235,10.385]},
  {n:'Hồ Tràm',f:'Du lịch, nghỉ dưỡng, giải trí chất lượng cao',ll:[107.42,10.48]},
  {n:'Côn Đảo',f:'Đặc khu: đảo xanh phát thải thấp, di sản, bảo tồn biển',go:12}];
+const SEAC=['#38bdf8','#a78bfa','#22d3ee','#2dd4bf','#a3e635','#fbbf24','#fb923c','#f472b6','#34d399'];
+const SEAZ=[['27664'],['ellipse'],['26713','26710'],['26704'],['26545'],['26506','26526'],['26662'],['26620'],['26732']];
+function seaZoneData(){const fs=[];SEAZ.forEach((cs,i)=>{cs.forEach(c=>{if(c==='ellipse'){const cx=107.045,cy=10.405,rx=.05,ry=.032,ring=[];for(let k=0;k<=48;k++){const t=k/48*Math.PI*2;ring.push([+(cx+rx*Math.cos(t)).toFixed(5),+(cy+ry*Math.sin(t)).toFixed(5)])}fs.push({type:'Feature',properties:{i,c:SEAC[i],n:SEA[i].n,ap:1},geometry:{type:'Polygon',coordinates:[ring]}})}
+  else{const w=WARDS&&WARDS.features.find(f=>f.properties.code===c);if(w)fs.push({type:'Feature',properties:{i,c:SEAC[i],n:SEA[i].n},geometry:w.geometry})}})});return {type:'FeatureCollection',features:fs}}
 var SEAMK=null;
-function seaOn(){if(SEAMK||!map)return;SEAMK=SEA.map((x,i)=>{if(!x.ll)return null;const el=document.createElement('button');el.type='button';el.className='sea-mk';el.style.setProperty('--d',(i*80)+'ms');el.title=x.f;el.setAttribute('aria-label',(i+1)+'. '+x.n+': '+x.f);
+function seaOn(){if(SEAMK||!map)return;SEAMK=SEA.map((x,i)=>{if(!x.ll)return null;const el=document.createElement('button');el.type='button';el.className='sea-mk';el.style.setProperty('--d',(i*80)+'ms');el.style.setProperty('--sc',SEAC[i]);el.title=x.f;el.setAttribute('aria-label',(i+1)+'. '+x.n+': '+x.f);
   el.innerHTML=`<b>${i+1}</b><span>${esc(x.n)}</span>`;el.onclick=ev=>{ev.stopPropagation();const b=document.querySelector(`[data-sea="${i}"]`);if(b){b.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});b.classList.remove('hl');void b.offsetWidth;b.classList.add('hl')}};
   return new maplibregl.Marker({element:el,anchor:'left',offset:[-13,0]}).setLngLat(x.ll).addTo(map)}).filter(Boolean)}
 /* 5 trung tâm vệ tinh: vòng tròn tím có số to như bản vẽ gốc, kèm tên */
@@ -3844,7 +3851,7 @@ function seaOff(){if(!SEAMK)return;SEAMK.forEach(m=>m.remove());SEAMK=null}
 function seaCard(){
   card('Không gian biển','Chuỗi liên kết từ Cần Giờ ra Côn Đảo',MET([['9','Điểm trên chuỗi liên kết biển'],['2','Cụm cảng bổ trợ: Cái Mép – Thị Vải, trung chuyển Cần Giờ'],['3','Vùng đô thị, du lịch biển: Cần Giờ, Long Hải – Hồ Tràm, Côn Đảo'],['Có điều kiện','Lấn biển chỉ ở nơi thật sự đủ điều kiện']])+
   `<p>Biển là động lực tăng trưởng lâu dài của Thành phố. Quy hoạch tổ chức một chuỗi liên kết dọc bờ biển và ra đảo; mỗi nơi một vai trò, phù hợp điều kiện tự nhiên và sức chịu tải môi trường.</p>
-  <ol class="sea-ol">${SEA.map((x,i)=>`<li><button data-sea="${i}"><b>${i+1}</b><span><strong>${esc(x.n)}</strong><small>${esc(x.f)}</small></span></button></li>`).join('')}</ol>
+  <ol class="sea-ol">${SEA.map((x,i)=>`<li><button data-sea="${i}"><b style="background:${SEAC[i]}">${i+1}</b><span><strong>${esc(x.n)}</strong><small>${esc(x.f)}</small></span></button></li>`).join('')}</ol>
   <ul class="pts"><li>Cảng Cái Mép – Thị Vải và cảng trung chuyển quốc tế Cần Giờ phát triển bổ trợ, liên thông, gắn với khu thương mại tự do, trung tâm logistics, dịch vụ hàng hải; nối đường bộ, đường sắt, đường thủy tới khu công nghiệp.</li>
   <li>Hiện đại hóa công nghiệp, dịch vụ dầu khí; phát triển LNG, điện gió ngoài khơi, năng lượng mới; tránh chồng lấn luồng hàng hải, khu bảo tồn, ngư trường, không gian quốc phòng.</li>
   <li>Đô thị, du lịch, nghỉ dưỡng, dịch vụ biển tại Cần Giờ, Long Hải – Hồ Tràm, Côn Đảo; tuyến du lịch biển đảo, không gian công cộng ven biển gắn với di sản.</li>
@@ -3948,7 +3955,7 @@ function slCollect(){SL.hd=SL.hd||new Set();SLH.forEach(id=>{if(!SL.hd.has(id)&&
   const seen=new Set();
   for(const f of fs){const p=f.properties,L=f.layer.id;let it=null;const ll=f.geometry.coordinates;
     if(L==='pts'){if(p.k==='mst'&&z<10.8)continue;it={key:'p:'+p.id,ll,ic:p.i,rot:+p.rot||0,t:p.t,k:p.k,act:{pt:p.id}};if(p.k==='poles')it.big=1;if(p.k==='gates'&&p.i==='road')it.k='gates'}
-    else if(L==='urb'){it={key:'u:'+p.n,ll,ic:p.i,t:String(p.n).replace(/^Đô thị /,''),k:'urb',act:{urb:p.n}}}
+    else if(L==='urb'){it={key:'u:'+p.n,ll,ic:p.i,t:String(p.n).replace(/^Đô thị /,'').replace(/^./,c=>c.toUpperCase()),k:'urb',act:{urb:p.n}}}
     else if(L.startsWith('x-')){const k=p.k==='port'?(p.t==='1'?'port1':'port2'):p.k;const ic=p.k==='rsta'?(p.st==='now'?'XI_G0':'XI_G'):p.k==='depot'?'XI_DEP':p.k==='port'?(p.t==='1'?'XI_P1':p.t==='3'?'XI_P3':'XI_P2'):p.t==='lc'?'XI_LC':'XI_ICD';
       if(k==='port2'&&z<10.6)continue;if(k==='depot'&&z<10.2)continue;it={key:'x:'+p.n+'|'+ll[0].toFixed(3),ll,ic,t:p.n,k,act:{xn:p.n,xll:ll},small:k==='port2'||k==='depot'}}
     else if(L==='isel-lblp'||L==='isel-lbll'){if(!p.t)continue;it={key:'s:'+p.t+'|'+ll[0].toFixed(3),ll,t:p.t,k:'sel',col:p.c,line:L==='isel-lbll'}}
@@ -3976,6 +3983,11 @@ function slBox(it,ax,ay,dx,dy,side){/* badge tâm tại (ax+dx, ay+dy); nhãn c�
   if(side===0){tx=bx+gap;ty=by-it.th/2}else if(side===1){tx=bx-gap-it.tw;ty=by-it.th/2}else if(side===2){tx=bx-it.tw/2;ty=by-r-4-it.th}else{tx=bx-it.tw/2;ty=by+r+4}
   if(it.line&&!r){tx=bx-it.tw/2;ty=by-it.th/2}
   return {bx,by,tx,ty,b:r?{x0:bx-r-2,y0:by-r-2,x1:bx+r+2,y1:by+r+2}:null,t:{x0:tx,y0:ty,x1:tx+it.tw,y1:ty+it.th}}}
+function slCcw(a,b,c){return (c[1]-a[1])*(b[0]-a[0])>(b[1]-a[1])*(c[0]-a[0])}
+function slSegX(p,q){const a=[p[0],p[1]],b=[p[2],p[3]],c=[q[0],q[1]],d=[q[2],q[3]];return slCcw(a,c,d)!==slCcw(b,c,d)&&slCcw(a,b,c)!==slCcw(a,b,d)}
+function slSegR(p,r){if(Math.max(p[0],p[2])<r.x0||Math.min(p[0],p[2])>r.x1||Math.max(p[1],p[3])<r.y0||Math.min(p[1],p[3])>r.y1)return false;
+  if(p[0]>=r.x0&&p[0]<=r.x1&&p[1]>=r.y0&&p[1]<=r.y1)return false;/* đầu mút là chính điểm gốc của nhãn khác thì bỏ qua */
+  const E=[[r.x0,r.y0,r.x1,r.y0],[r.x1,r.y0,r.x1,r.y1],[r.x1,r.y1,r.x0,r.y1],[r.x0,r.y1,r.x0,r.y0]];return E.some(e=>slSegX(p,e))||(p[2]>=r.x0&&p[2]<=r.x1&&p[3]>=r.y0&&p[3]<=r.y1)}
 function slHit(a,list){for(const b of list)if(a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0)return true;return false}
 function slIn(a){return a.x0>=2&&a.y0>=2&&a.x1<=SL.W-2&&a.y1<=SL.H-2}
 function slLayout(){const z=map.getZoom(),P=[],dots=[];
@@ -3984,7 +3996,7 @@ function slLayout(){const z=map.getZoom(),P=[],dots=[];
   const vis=its.filter(it=>it.ax>-40&&it.ay>-40&&it.ax<SL.W+40&&it.ay<SL.H+40);
   /* chấm gốc của mọi điểm là vật cản (nhãn không được che đúng vị trí điểm khác) */
   const G=slGrid();vis.forEach(it=>slGAdd(G,{x0:it.ax-5,y0:it.ay-5,x1:it.ax+5,y1:it.ay+5},it));SL.ex.forEach(r=>slGAdd(G,r,null));
-  const out=[];
+  const out=[],SEGS=[],PRS=[];
   for(const it of vis){const prev=SL.lay.get(it.key);const cands=[];
     if(prev)cands.push([prev.dx,prev.dy,prev.side]);
     if(it.line){[[0,0],[0,-16],[0,16],[46,0],[-46,0],[0,-32],[0,32]].forEach(([dx,dy])=>cands.push([dx,dy,0]))}
@@ -3993,10 +4005,11 @@ function slLayout(){const z=map.getZoom(),P=[],dots=[];
     let ok=null;
     for(const [dx,dy,side] of cands){const B=slBox(it,it.ax,it.ay,dx,dy,side);const rs=B.b?[B.b,B.t]:[B.t];
       if(!rs.every(slIn))continue;if(rs.some(r=>slGHit(G,r,it)))continue;
+      if(Math.hypot(dx,dy)>4){const sg=[it.ax,it.ay,it.ax+dx,it.ay+dy];if(SEGS.some(q=>slSegX(sg,q))||PRS.some(r=>slSegR(sg,r))||rs.some(r=>SEGS.some(q=>slSegR(q,r))))continue}
       ok={dx,dy,side,B,rs};break}
     /* hết chỗ cho cả nhãn: vẫn giữ biểu tượng (không chữ), chạm/rê chuột sẽ hiện tên */
     if(!ok&&it.br&&(it.pr>=50||it.k==='lgz')){for(const [dx,dy] of [[0,0],[0,-28],[28,0],[-28,0],[0,28],[22,-22],[-22,-22],[22,22],[-22,22]]){const bx=it.ax+dx,by=it.ay+dy,r=it.br;const bb={x0:bx-r-2,y0:by-r-2,x1:bx+r+2,y1:by+r+2};if(!slIn(bb)||slGHit(G,bb,it))continue;ok={dx,dy,side:0,B:{bx,by,b:bb,t:null},rs:[bb],nt:1};break}}
-    if(ok){ok.rs.forEach(r=>slGAdd(G,r,'P'));if(Math.hypot(ok.dx,ok.dy)>4){/* đường dẫn cũng là vật cản nhẹ: chặn nhãn sau đè lên */const n=Math.ceil(Math.hypot(ok.dx,ok.dy)/14);for(let i=1;i<n;i++){const x=it.ax+ok.dx*i/n,y=it.ay+ok.dy*i/n;slGAdd(G,{x0:x-2,y0:y-2,x1:x+2,y1:y+2},'P')}}{const o=SL.lay.get(it.key);if(o){o.dx=ok.dx;o.dy=ok.dy;o.side=ok.side}else SL.lay.set(it.key,{dx:ok.dx,dy:ok.dy,side:ok.side})}it.L=ok;it.more=[];out.push(it)}
+    if(ok){ok.rs.forEach(r=>{slGAdd(G,r,'P');PRS.push(r)});if(Math.hypot(ok.dx,ok.dy)>4)SEGS.push([it.ax,it.ay,it.ax+ok.dx,it.ay+ok.dy]);if(Math.hypot(ok.dx,ok.dy)>4){/* đường dẫn cũng là vật cản nhẹ: chặn nhãn sau đè lên */const n=Math.ceil(Math.hypot(ok.dx,ok.dy)/14);for(let i=1;i<n;i++){const x=it.ax+ok.dx*i/n,y=it.ay+ok.dy*i/n;slGAdd(G,{x0:x-2,y0:y-2,x1:x+2,y1:y+2},'P')}}{const o=SL.lay.get(it.key);if(o){o.dx=ok.dx;o.dy=ok.dy;o.side=ok.side}else SL.lay.set(it.key,{dx:ok.dx,dy:ok.dy,side:ok.side})}it.L=ok;it.more=[];out.push(it)}
     else{it.L=null;SL.lay.delete(it.key)}}
   /* điểm không có chỗ: gom vào nhãn đã xếp gần nhất */
   vis.filter(it=>!it.L&&it.k!=='sel').forEach(it=>{let best=null,bd=1e9;out.forEach(o=>{if(o.k==='sel'||o.k==='lgz')return;const d=Math.hypot(o.ax-it.ax,o.ay-it.ay);if(d<bd){bd=d;best=o}});if(best&&bd<120)best.more.push(it);else{it.L=null}});
