@@ -3607,7 +3607,7 @@ function fitTo(b,o){const p=o.padding||{top:0,bottom:0,left:0,right:0},cv=map.ge
   goTo({center:[(b[0][0]+b[1][0])/2,cyl],zoom:z,padding:p,pitch:o.pitch??map.getPitch(),bearing:o.bearing??map.getBearing(),duration:o.duration||1200})}
 function fly(c){goTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad(),duration:RM?0:1800})}
 function intro(){const c=SC[ORDER[0]].cam;setScene(ORDER[0],true);map.jumpTo({...c,zoom:c.zoom-(narrow()?1:0),pitch:is3d?c.pitch:0,bearing:is3d?c.bearing:0,padding:pad()});
-  afterOpen(()=>setTimeout(()=>{if(fromHash())return;let seen=null;try{seen=localStorage.getItem('hcm100_story')}catch(e){}if(!seen)openStory()},650))}
+  afterOpen(()=>setTimeout(()=>{fromHash()},650))}
 
 /* ============ TƯƠNG TÁC BẢN ĐỒ ============ */
 function clearWard(){unfocus();if(selW!=null)map.setFeatureState({source:'wards',id:selW},{sel:false});selW=null;const s=map&&map.getSource('ins');s&&s.setData(FC([]));if(selP!=null){map.setFeatureState({source:'prov',id:selP},{sel:false});selP=null}}
