@@ -812,6 +812,7 @@ button,a,.card,.tile,.lg,.li{touch-action:manipulation;-webkit-tap-highlight-col
 .tag{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(9,12,17,.86);border:1px solid var(--line);letter-spacing:.01em}
 .tag.real{color:#86efac;border-color:rgba(134,239,172,.4)}.tag.ill{color:#fcd38d;border-color:rgba(252,211,141,.4)}.tag.dwg{color:#7dd3fc;border-color:rgba(125,211,252,.4)}
 .cn-it .ci-n:empty{display:none}
+.cn-it[data-i="7"] .ci-t{display:none}
 .cn-it .ci-n:empty+.ci-t{margin-top:6px;font-size:21px;line-height:1.15;letter-spacing:-.015em;color:#fff}
 html[data-theme=light] .cn-it .ci-n:empty+.ci-t{color:#242424}
 .tile .tag{left:auto;right:6px;top:6px;font-size:9.5px;padding:1px 6px}
@@ -3426,7 +3427,7 @@ const SC=[
  {n:'5',u:'liên kết',t:'Hệ liên kết chiến lược',s:'Bắc – Nam, Đông – Tây, logistics, đa tầng, xanh',ic:'road',v:{links:1},cam:{...HOME,pitch:40},go:()=>linksCard()},
  {n:'24.000',u:'TEU',t:'Đường biển',s:'Cảng Cần Giờ, Cái Mép – Thị Vải, Hiệp Phước, Cát Lái, luồng hàng hải',ic:'port',v:{chan:1,port:1},cam:{center:[106.95,10.55],zoom:9.4,pitch:45,bearing:10},go:()=>gatesCard()},
  {n:'960',u:'km',t:'Đường sắt đô thị 2050',s:'18 tuyến MRT, ~450 km LRT và đường sắt quốc gia',ic:'metro',v:{metro:1,rail:1},cam:{center:[106.70,10.82],zoom:9.9,pitch:50,bearing:-20},go:()=>metroCard()},
- {n:'7',u:'đô thị',t:'7 đô thị lên loại 2',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
+ {n:'7',u:'đô thị lên loại 2',t:'7 đô thị lên loại 2',s:'Theo bản vẽ 05: Hóc Môn, Bình Chánh, Bàu Bàng, Châu Đức…',ic:'u2up',v:{urb:1},cam:{...HOME,zoom:8.5,pitch:30},go:()=>urbCard()},
  {n:'≈35',u:'nghìn/km²',t:'Mật độ dân số 3D (ước tính)',s:'Tính từ dân số, diện tích các vùng trong QĐ',ic:'gear',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
  {n:'8',u:'khu chức năng',t:'Dự án & khu chức năng',s:'Theo sơ đồ bản vẽ 22',ic:'bank',v:{proj:1},cam:{center:[106.84,10.86],zoom:8.8,pitch:40,bearing:-8},go:()=>projCard()},
  {n:'168',u:'đơn vị',t:'Phường, xã, đặc khu',s:'113 phường, 54 xã, 1 đặc khu',ic:'edu',v:{wards:1},cam:{center:[106.69,10.79],zoom:11.3,pitch:45,bearing:-15},go:()=>wardsCard()},
