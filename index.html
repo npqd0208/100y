@@ -3302,7 +3302,7 @@ const SC=[
  {n:'4.000–6.000',u:'ha',t:'Logistics đa phương thức',s:'9 khu vực: cảng, sân bay, cao tốc, đường sắt, cảng cạn',ic:'port',v:{road:1,rail:1,chan:1,acc:1},cam:{center:[106.85,10.82],zoom:8.6,pitch:30,bearing:0},go:()=>logiCard()},
   {n:'≥ 40%',u:'nước mưa giữ lại',t:'Thích ứng với nước',s:'Đô thị bọt biển, 7 tiểu vùng chống ngập, Net Zero 2045',ic:'drop',v:{water:1},cam:{center:[106.72,10.74],zoom:9.6,pitch:20,bearing:0},go:()=>waterCard()},
   {n:'7',u:'khu xử lý chất thải',t:'Cấp nước, nước thải, chất thải',s:'3 vùng cấp nước, xử lý 80% nước thải, tái chế trên 90% rác',ic:'gear',v:{},cam:{center:[106.8,10.84],zoom:8.9,pitch:0,bearing:0},go:()=>utilCard()},
-  {n:'10',u:'vùng phụ tải điện',t:'Năng lượng',s:'LNG Hiệp Phước, Long Sơn; lưới 500, 220, 110 kV; ngầm hóa lưới điện',ic:'bolt',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>energyCard()},
+  {n:'18',u:'trạm biến áp 500 kV',t:'Năng lượng',s:'LNG Hiệp Phước, Long Sơn; lưới 500, 220, 110 kV; ngầm hóa lưới điện',ic:'bolt',v:{},cam:{center:[106.85,10.78],zoom:8.7,pitch:0,bearing:0},go:()=>energyCard()},
   {n:'3',u:'tầng ngầm',t:'Không gian ngầm và tầm thấp',s:'Ga ngầm bán kính 400 m, 6 trung tâm ngầm, UAV dưới 3.000 m',ic:'layers',v:{metro:1,ugt:1},cam:{center:[106.7,10.776],zoom:12.3,pitch:55,bearing:-20},go:()=>underCard()},
   {n:'19–20',u:'nghìn ha cây xanh',t:'Không gian xanh, mặt nước',s:'Rừng Cần Giờ, Bình Châu – Phước Bửu, sông Sài Gòn – Đồng Nai',ic:'leaf',v:{water:1,links:1},cam:{center:[106.9,10.72],zoom:8.6,pitch:20,bearing:0},go:()=>greenCard()},
   {n:'8',u:'phân vùng cảnh quan',t:'Kiến trúc cảnh quan',s:'Di sản, địa hình, cảnh quan; 5 vành đai, 4 hành lang đặc trưng',ic:'city',v:{zones:1,road:1},cam:{center:[106.78,10.86],zoom:8.7,pitch:35,bearing:-10},go:()=>landCard()},
@@ -3819,8 +3819,9 @@ function utilCard(){htShow(['d13','d14']);
   <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['13','14'])}${DWB('13')}${DWB('14')}
   <div class="src">Nguồn: ${SRC_QD}, tr.62–65 (cấp nước, phòng cháy chữa cháy, thoát nước thải, chất thải rắn, nghĩa trang).</div>`);bindAll()}
 function energyCard(){htShow(['d10']);
-  card('Năng lượng','Điện xanh, lưới điện thông minh, LNG',MET([['10','Vùng phụ tải điện'],['LNG','Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4'],['500 kV','Lưới truyền tải: cải tạo, xây mới'],['Ngầm hóa','Đường dây 220 kV, 110 kV trong đô thị']])+`${htLegend()}`+
+  card('Năng lượng','Điện xanh, lưới điện thông minh, LNG',MET([['18','Trạm biến áp 500 kV trên bản vẽ 10'],['59','Trạm biến áp 220 kV trên bản vẽ 10'],['LNG','Hiệp Phước, Long Sơn 1, Nhơn Trạch 3, 4'],['Ngầm hóa','Đường dây 220 kV, 110 kV trong đô thị']])+`${htLegend()}`+
   `<ul class="pts"><li>Chuyển dịch sang năng lượng xanh, phát thải thấp: năng lượng tái tạo, LNG, hydrogen, hệ thống lưu trữ năng lượng (BESS), lưới điện thông minh.</li>
+  <li>Quyết định 7308 tổ chức hệ thống điện theo 10 vùng phụ tải (đô thị trung tâm, đô thị đổi mới sáng tạo, các vùng công nghiệp, vùng du lịch biển). Văn bản và bản vẽ 10 không nêu ranh từng vùng nên bản đồ không vẽ các vùng này.</li>
   <li>Cải tạo, xây mới lưới truyền tải 500 kV, 220 kV, 110 kV; từng bước ngầm hóa đường dây 220 kV, 110 kV trong khu đô thị tập trung.</li>
   <li>Cấp xăng dầu, khí đốt hiện đại, an toàn, có dự phòng; chiếu sáng đô thị hiệu suất cao, điều khiển thông minh.</li></ul>
   <h4>Bản vẽ gốc chồng lên bản đồ (tùy chọn)</h4>${ovPick(['10'])}${DWB('10')}

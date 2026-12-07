@@ -148,7 +148,7 @@ Các cảnh được sắp thành 6 chương, đi từ bức tranh chung đến 
 
 | # | Cảnh | Nội dung |
 |:---:|---|---|
-| 6.1 | Năng lượng | 10 vùng phụ tải điện, LNG, lưới 500, 220, 110 kV, ngầm hóa lưới điện; chú giải riêng theo bản vẽ 10 |
+| 6.1 | Năng lượng | 18 trạm 500 kV, 59 trạm 220 kV, LNG, lưới 500, 220, 110 kV, ngầm hóa lưới điện; chú giải riêng theo bản vẽ 10 |
 | 6.2 | Hạ tầng số | 5G, cáp quang, trung tâm dữ liệu quốc gia số 3; chú giải riêng theo bản vẽ 11 |
 
 ## Nội dung bản đồ
