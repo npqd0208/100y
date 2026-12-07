@@ -4564,7 +4564,7 @@ function closeMir(){(MIR.tqs||[]).forEach(clearTimeout);$('#mir').classList.remo
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;const [k,v]=h.split('=');
   if(k==='w'){const f=WARDS.features.find(x=>String(x.properties.code)===v);if(f){openWard(f.id);return true}}
   if(k==='p'&&PROV[v]){openProv(v);return true}
-  if(k==='view'&&v==='mm'){openMM();return true}
+  if(k==='view'&&v==='mm'){try{history.replaceState(null,'','#')}catch(e){}return false}/* không tự mở Key Takeaways khi mở web hoặc bấm F5 */
   if(k==='m'){const m=MK.find(x=>x.id===v);if(m){openMark(m);return true}}
   return false}
 
