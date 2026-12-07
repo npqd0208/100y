@@ -2055,6 +2055,17 @@ html[data-theme=light] .tmenu,html[data-theme=light] .lay-pop{background:#fff}
 html[data-theme=light] .cn-it{background:#f2f4f7}
 html[data-theme=light] .cn-it .ci-n{color:#242424}
 html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160deg,#ecf0f3,#f2f4f7 65%)}
+
+#viewSeg{position:absolute;left:calc(var(--g) + var(--sl));bottom:calc(var(--scB) + 2px);z-index:6}
+.chnav{bottom:calc(var(--pnB) + 48px)}
+body.cn-off .info{bottom:calc(var(--pnB) + 48px)}
+.theme-btn{width:40px;padding:0!important;justify-content:center}
+@media (max-width:980px){.info{bottom:calc(var(--pnB) + 48px)}}
+@media (max-width:760px) and (min-height:521px),(max-width:760px) and (orientation:portrait){
+  #viewSeg{display:none}
+  .info{bottom:calc(var(--scB) + var(--scH,0px) + 10px)}
+  .chnav{bottom:auto}
+}
 </style>
 </head>
 <body>
@@ -2080,6 +2091,11 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
     </svg>
     <span class="d-val" id="dialVal">0° · Bắc</span>
   </div>
+  <span class="dsep"></span>
+  <button class="dt theme-btn" id="themeBtn" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
+    <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+  </button>
 </div>
 
 <!-- TOP HUD -->
@@ -2102,16 +2118,11 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
     <div id="res"></div>
   </div>
 
-  <div class="seg glass" id="viewSeg" data-mode="3d" role="group" aria-label="Chế độ xem">
-    <div class="pill"></div>
-    <button id="v2d" aria-pressed="false">2D</button>
-    <button id="v3d" aria-pressed="true">3D</button>
-  </div>
 
   <div class="tgrp" id="grpSector">
-    <button class="ib glass tg-btn" id="tgSector" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuSector" title="Trình chiếu và 9 chủ đề lớn của quy hoạch">
+    <button class="ib glass tg-btn" id="tgSector" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuSector" title="Xem nhanh quy hoạch: trình chiếu và 9 chủ đề lớn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
-      <span>Sector</span><i class="tg-chev" aria-hidden="true"></i>
+      <span>Nhìn nhanh</span><i class="tg-chev" aria-hidden="true"></i>
     </button>
     <div class="tmenu glass" id="menuSector" hidden>
       <button class="ib glass show-btn" id="showBtn" aria-pressed="false" title="Trình chiếu: tự chạy lần lượt qua các cảnh (phím Space để dừng/chạy, Esc để thoát)">
@@ -2159,10 +2170,6 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
     </div>
   </div>
 
-  <button class="ib glass icon-only theme-btn" id="themeBtn" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
-    <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-  </button>
 
   <button class="ib glass icon-only mob-only" id="menuBtn" aria-label="Thêm chức năng" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="ib glass" id="layBtn" aria-expanded="false">
@@ -2217,11 +2224,16 @@ html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160d
 
 <!-- TAB DỌC BÊN TRÁI: 5 chương, bấm để sổ ra các cảnh -->
 <nav class="pnl chnav glass" id="chnav" aria-label="Các chương quy hoạch">
-  <div class="cn-hd"><div><b>Quy hoạch</b><small>5 chương · 22 cảnh</small></div><button class="cn-x" id="cnHide" type="button" title="Thu gọn" aria-label="Thu gọn danh sách chương">‹</button></div>
+  <div class="cn-hd"><div><b>Quy hoạch</b><small>5 chương</small></div><button class="cn-x" id="cnHide" type="button" title="Thu gọn" aria-label="Thu gọn danh sách chương">‹</button></div>
   <div class="cn-list" id="cnList"></div>
   <div class="cn-ft"><button class="cn-pn" id="cnPrev" type="button" aria-label="Cảnh trước">‹ Trước</button><button class="cn-pn" id="cnNext" type="button" aria-label="Cảnh sau">Sau ›</button></div>
 </nav>
 <button class="cn-reopen glass" id="cnReopen" type="button" aria-label="Mở danh sách chương"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="cnReopenT">Chương</span></button>
+<div class="seg glass" id="viewSeg" data-mode="3d" role="group" aria-label="Chế độ xem">
+    <div class="pill"></div>
+    <button id="v2d" aria-pressed="false">2D</button>
+    <button id="v3d" aria-pressed="true">3D</button>
+  </div>
 <!-- Bộ phận cũ (mốc năm, trình chiếu tự động, dải thẻ) giữ ẩn để mã cũ không lỗi -->
 <section class="pnl scenes" id="scenes" hidden aria-hidden="true">
   <div class="tl glass">
@@ -3287,7 +3299,7 @@ var RAIL={open:0};
 function cnOpen(c){RAIL.open=c;document.querySelectorAll('.cn-grp').forEach(g=>{const on=+g.dataset.c===c;g.classList.toggle('open',on);g.querySelector('.cn-ch').setAttribute('aria-expanded',on?'true':'false')})}
 /* thẻ tên cụm thông tin của chương, luôn nằm đầu trang thông tin */
 function chTag(i){const t=$('#chTag');if(!t)return;const p=POS[i]??0,c=chOf(p);
-  t.innerHTML=`<span class="ct-a">Chương ${c+1}</span><b>${esc(CHAP[c]?CHAP[c].t:'')}</b><span class="ct-b">Cảnh ${c+1}.${p-chStart(c)+1}/${CHN[c]}</span>`;
+  t.innerHTML=`<span class="ct-a">Chương ${c+1}</span><b>${esc(CHAP[c]?CHAP[c].t:'')}</b>`;
   const r=$('#cnReopenT');if(r)r.textContent=`${c+1}.${p-chStart(c)+1} · ${SC[i].t}`}
 function chMark(i){const c=chOf(POS[i]??0);cnOpen(c);
   document.querySelectorAll('.cn-ch').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===c?'true':'false'));
