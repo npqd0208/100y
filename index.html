@@ -2066,6 +2066,34 @@ body.cn-off .info{bottom:calc(var(--pnB) + 48px)}
   .info{bottom:calc(var(--scB) + var(--scH,0px) + 10px)}
   .chnav{bottom:auto}
 }
+
+/* ===== màu vàng như biểu trưng cho các tab, thẻ và nút nhóm ===== */
+:root{--gold:#e9c48c;--gold2:#cf9a55;--goldBg:rgba(233,196,140,.14);--goldLn:rgba(233,196,140,.45)}
+html[data-theme=light]{--gold:#8a5a1c;--gold2:#a8742f;--goldBg:rgba(197,143,69,.14);--goldLn:rgba(168,116,47,.5)}
+.bar .tg-btn,.bar #layBtn{color:var(--gold);border-color:var(--goldLn)}
+.bar .tg-btn svg,.bar #layBtn svg{color:var(--gold)}
+@media (hover:hover){.bar .tg-btn:hover,.bar #layBtn:hover{background:var(--goldBg);border-color:var(--gold)}}
+.bar .tg-btn[aria-expanded=true],.bar #layBtn[aria-expanded=true]{color:var(--gold);border-color:var(--gold);background:var(--goldBg)}
+.tm-h{color:var(--gold2)}
+.tm-it i{background:var(--goldBg);color:var(--gold)}
+@media (hover:hover){.tm-it:hover{background:var(--goldBg)}}
+.cn-hd b{color:var(--gold)}
+.cn-no{background:var(--goldBg);color:var(--gold)}
+.cn-ch[aria-current=true]{background:var(--goldBg);border-color:var(--goldLn)}
+.cn-ch[aria-current=true] .cn-no{background:linear-gradient(135deg,#f4d9a8,#cf9a55);color:#1b1307}
+.cn-it::before{background:linear-gradient(90deg,#f4d9a8,#cf9a55)}
+.cn-it[aria-pressed=true]{border-color:var(--goldLn);background:linear-gradient(160deg,#3b2c14,#141920 65%);box-shadow:0 12px 28px -10px rgba(207,154,85,.35)}
+html[data-theme=light] .cn-it[aria-pressed=true]{background:linear-gradient(160deg,#fbf3e6,#f4f6f8 66%)}
+.cn-it[aria-pressed=true] i.ci-idx{color:var(--gold);border-color:var(--goldLn);background:var(--goldBg)}
+.cn-it .ci-n small{color:var(--gold)}
+@media (hover:hover){.cn-pn:not(:disabled):hover{border-color:var(--gold);color:var(--gold)}}
+.ch-tag{background:var(--goldBg);border-color:var(--goldLn)}
+.ch-tag .ct-a{color:var(--gold)}
+.dock-ttl{color:var(--gold)}
+.cn-reopen,.dock-reopen{color:var(--gold);border-color:var(--goldLn)}
+.bar .tmenu .ib,.bar .tmenu .ib.story-btn,.bar .tmenu .ib.show-btn{color:var(--ink)!important;background:none!important;border:0!important;text-shadow:none}
+.bar .tmenu .ib svg{color:var(--gold);flex:none}
+@media (hover:hover){.bar .tmenu .ib:hover{background:var(--goldBg)!important}}
 </style>
 </head>
 <body>
@@ -2991,6 +3019,7 @@ async function build(){
   const wz=['match',['get','zone'],11,PAL[3]];for(const z in PAL)wz.push(+z,PAL[z]);wz.push('#888');
   map.addSource('prov',{type:'geojson',data:PROVF});
   map.addLayer({id:'prov-fill',type:'fill',source:'prov',paint:{'fill-color':'#7dd3fc','fill-opacity':['case',['boolean',['feature-state','hover'],false],.16,['boolean',['feature-state','sel'],false],.2,0]}},SYM);
+  map.addLayer({id:'prov-glow',type:'line',source:'prov',paint:{'line-color':'#38bdf8','line-width':9,'line-blur':7,'line-opacity':0,'line-opacity-transition':{duration:700}}},SYM);
   map.addLayer({id:'prov-line',type:'line',source:'prov',paint:{'line-color':'#a9cde8','line-width':1.1,'line-dasharray':[3,2],'line-opacity':.45}},SYM);
   map.addLayer({id:'zone-fill',type:'fill',source:'zones',paint:{'fill-color':zc,'fill-opacity':0,'fill-opacity-transition':{duration:700}}},W);
   map.addLayer({id:'ward-fill',type:'fill',source:'wards',paint:{'fill-color':wz,'fill-opacity':0}},W);
@@ -3118,7 +3147,7 @@ function buildLayers(){
 
 const setV=(id,on)=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',on?'visible':'none');
 /* vùng chứa một điểm (cực động lực, vệ tinh): dùng ranh 10 vùng */
-const _zo={};
+const _zo={},PVL={};
 function zoPip(p,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function zoneOf(ll){if(!ZONEF)return 0;const k=ll.join();if(k in _zo)return _zo[k];let r=0;
   for(const f of ZONEF.features){const g=f.geometry,P=g.type==='Polygon'?[g.coordinates]:g.coordinates;if(P.some(pl=>zoPip(ll,pl[0])&&!pl.slice(1).some(h=>zoPip(ll,h)))){r=f.properties.zone===11?3:f.properties.zone;break}}
@@ -3131,8 +3160,11 @@ function apply(){wake();
   map.setPaintProperty('ward-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.55,['boolean',['feature-state','hover'],false],.34,scene===10?.2:0]);
   setV('zone-line',VIS.zones);setV('zone-3d',VIS.d3);setV('bld-3d',BLD&&!VIS.d3);setV('zlab',VIS.zlab);
   setV('ward-line',VIS.wards);setV('wlab',VIS.wards);
-  map.setPaintProperty('prov-line','line-opacity',VIS.prov?.9:.45);map.setPaintProperty('prov-line','line-width',VIS.prov?1.8:1.1);
-  map.setPaintProperty('prov-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.24,['boolean',['feature-state','hover'],false],.16,VIS.prov?.07:0]);
+  map.setPaintProperty('prov-line','line-opacity',VIS.prov?1:.45);map.setPaintProperty('prov-line','line-width',VIS.prov?2.8:1.1);map.setPaintProperty('prov-line','line-color',VIS.prov?'#bae6fd':'#a9cde8');map.setPaintProperty('prov-glow','line-opacity',VIS.prov?.55:0);
+  map.setPaintProperty('prov-fill','fill-opacity',['case',['boolean',['feature-state','sel'],false],.5,['boolean',['feature-state','hover'],false],.42,VIS.prov?.3:0]);
+  if(VIS.prov&&PROVF&&!PVL.done){PVL.done=1;const fs=PROVF.features.map(f=>{const bb=bbox(f.geometry),id=f.properties.id,nm=(PROV[id]&&PROV[id].n)||f.properties.n||id;addText('PVN_'+id,[{t:nm,s:15,w:800,c:'#fff3da',a:'center'}]);return pt([(bb[0][0]+bb[1][0])/2,(bb[0][1]+bb[1][1])/2],{id})});
+    map.addSource('provlbl',{type:'geojson',data:FC(fs)});map.addLayer({id:'prov-lbl',type:'symbol',source:'provlbl',layout:{'icon-image':['concat','PVN_',['get','id']],'icon-allow-overlap':true}})}
+  setV('prov-lbl',VIS.prov);
   {const ids=new Set();if(!VIS.zones&&(VIS.poles||VIS.sats))MK.forEach(m=>{if((m.t==='pole'&&VIS.poles)||(m.t==='sat'&&VIS.sats)){const z=zoneOf(m.ll);if(z)ids.add(z)}});
     const f=['in',['get','zone'],['literal',ids.size?[...ids]:[-1]]];['zhl-fill','zhl-line'].forEach(id=>{if(map.getLayer(id))map.setFilter(id,f)})}
   setV('rings',0);setV('metro',VIS.metro);setV('metro-case',VIS.metro);['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].forEach(k=>INFRA_L[k].forEach(x=>setV(x,VIS[k])));if(!['metro','rail','road','ql','water','nodes','local','cross','gaps','chan','wbus','uaxis','iaxis','hroad','acc','ugt','brt','rsta','depot','port','logi'].some(k=>VIS[k]))clearInfraSel();
