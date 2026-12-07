@@ -3583,7 +3583,7 @@ const YR_SC=new Set([11]);
 function yrBox(){const b=$('#iBody');if(!b)return;const o=b.querySelector('.yrbox');o&&o.remove();if(!YR_SC.has(scene))return;
   const d=document.createElement('div');d.className='yrbox';
   d.innerHTML=`<div class="yrb-h"><b>Mốc thời gian</b><small>${YEARS[yi].v?'Tầm nhìn, chỉ có định hướng':'Chỉ tiêu quy hoạch'}</small></div><div class="yrb-c" role="group" aria-label="Mốc thời gian">${YEARS.map((Y,k)=>`<button type="button" data-k="${k}" class="${Y.v?'v':''}" aria-pressed="${k===yi}">${Y.y}</button>`).join('')}</div>`;
-  const lead=b.querySelector('.lead');lead?lead.after(d):b.prepend(d);
+  const lead=b.querySelector('.lead');lead?lead.after(d):b.prepend(d);const sv=b.querySelector(':scope > svg');if(sv)d.after(sv);
   d.querySelectorAll('button').forEach(x=>x.onclick=()=>{stopPlay();setYear(+x.dataset.k)})}
 
 
@@ -3762,8 +3762,7 @@ function overview(){const Y=YEARS[yi];card('Tổng quan','TP.HCM – siêu đô 
   <p>Chọn một chương ở tab dọc bên trái rồi bấm từng cảnh để khám phá; bấm vào bất kỳ phường, xã nào để tra cứu chi tiết.</p>
   ${yi===0?'':`<div class="fut"><h4>${Y.y}${Y.v?' · định hướng, tầm nhìn':''}</h4>${esc(Y.cap)}</div>`}
   ${roadBody()}
-  <button class="btn-dwg" data-trust="1">Nguồn & độ tin cậy của từng lớp dữ liệu ›</button>
-  <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');$('#iBody [data-trust]').onclick=trustCard;const rb=document.getElementById('rmMir');if(rb)rb.onclick=()=>openMir(Y.y<=2030?'2030':Y.y<=2050?'2050':'2075','num')}
+  <div class="src">Nguồn: QĐ 7308/QĐ-UBND, NQ 123/NQ-HĐND, KH 643/KH-UBND, bản vẽ 01–26 (đang rà soát để đóng dấu).</div>`,'Z1');const rb=document.getElementById('rmMir');if(rb)rb.onclick=()=>openMir(Y.y<=2030?'2030':Y.y<=2050?'2050':'2075','num')}
 function zonesCard(){card('10 vùng quản trị','Cấu trúc 10 vùng phát triển',miniTabs(1)+`<p>Vùng là đơn vị quản trị phát triển, không phải đơn vị hành chính. Ghép 168 phường, xã theo bản vẽ 17 thì diện tích từng vùng khớp với số trong Quyết định.</p><div class="zn">${[1,2,3,4,5,6,7,8,9,10].map(q=>`<button class="zb" data-z="${q}"><i style="background:${PAL[q]}"></i>${esc(SN[q])}</button>`).join('')}</div><button class="btn-dwg" data-dwg="06">Xem bản vẽ 06 gốc: định hướng phát triển không gian ›</button><div class="src">Nguồn: QĐ 7308, tr.16–18</div>`);bindAll();document.querySelectorAll('#iBody .zb[data-z]').forEach(b=>b.onclick=()=>openZone(+b.dataset.z))}
 function xpItem(p,icon,id,extra){return `<div class="xp" data-xp="${id}"><button class="li xph" data-pf="${id}" aria-expanded="false">${icon}<span><b>${esc(LBL[id]||p.n)}</b></span><span class="chev">›</span></button><div class="xpb"><p>${esc(p.d)}</p>${p.li?`<ul>${p.li.filter(x=>!/5 triệu khách/.test(x)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${extra||''}</div></div>`}
 function xpBind(){const tog=(id,fn)=>{document.querySelectorAll('#iBody .xp').forEach(x=>{const on=x.dataset.xp===id&&!x.classList.contains('open');x.classList.toggle('open',on);x.classList.toggle('on',on);const h=x.querySelector('.xph');h&&h.setAttribute('aria-expanded',on)});if(document.querySelector('#iBody .xp.open'))fn()};
@@ -5209,7 +5208,6 @@ function roadBody(){const Y=YEARS[yi],v=Y.v;
    <table class="kt">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
    <div class="fut"><h4>Điểm nhấn ${Y.y}</h4>${esc(Y.cap)}<ul>${Y.ev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
    <p style="color:var(--mute);font-size:12px">Trên bản đồ: vòng sáng của 5 cực lan rộng dần theo quy mô kinh tế; chọn mốc sau 2030 thì ở thẻ "7 đô thị lên loại 2", các đô thị được nâng loại hiện vòng đỏ đặc.</p>
-   <button class="btn-dwg mir-cta" id="rmMir">So sánh hiện tại ↔ tương lai ›</button>
    `}
 function roadmap(){overview()}
 
