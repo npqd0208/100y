@@ -2278,6 +2278,18 @@ html[data-theme=light] .bar>#layBtn.lay-tab[aria-expanded=true]{background:linea
 .ch .go{margin-top:auto}
 .ch .tx>.go{margin-top:auto}
 .ch .tx{min-height:0}
+/* Key Takeaways: các thẻ đều nhau, khung "Với bạn" và nút luôn nằm đáy thẻ, không bị cắt */
+@media (min-width:761px){
+  .st-rail{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
+  .ch .im{height:clamp(84px,15vh,176px)}
+  .ch .tx{padding:12px 16px 14px;gap:5px}
+  .ch .big{font-size:clamp(23px,2.1vw,28px)}
+  .ch h3{font-size:clamp(15px,1.15vw,17px);margin-top:2px}
+  .ch ul,.ch p{font-size:clamp(12px,.92vw,13px);line-height:1.5}
+  .ch li{margin:2px 0}
+  .ch .chy{margin-top:auto;min-height:74px;font-size:12px;padding:7px 11px 8px;line-height:1.5}
+  .ch .tx>.go,.ch .go{margin-top:8px;flex:none}
+}
 </style>
 </head>
 <body>
