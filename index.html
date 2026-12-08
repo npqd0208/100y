@@ -2074,9 +2074,9 @@ body.cmp-on #chnav,body.cmp-on .cn-reopen,body.cmp-on #layPop{display:none!impor
 .tmenu,.lay-pop{background:#0f141b;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme=light] .tmenu,html[data-theme=light] .lay-pop{background:#fff}
 
-:root{--cnW:clamp(190px,13.2vw,232px);--infW:clamp(306px,22.8vw,352px);--dkW:clamp(200px,14.8vw,236px)}
+:root{--cnW:clamp(158px,11.6vw,212px);--infW:clamp(262px,19.8vw,334px);--dkW:clamp(200px,14.8vw,236px)}
 .info-reopen{right:auto!important;width:max-content;max-width:calc(100vw - 28px);height:38px;padding:0 15px 0 12px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(99,102,241,.18));border:1px solid rgba(125,211,252,.45);color:#e0f2fe;box-shadow:0 8px 22px -8px rgba(0,0,0,.65),0 0 0 3px rgba(56,189,248,.08)}.info-reopen svg{color:#7dd3fc}@media (hover:hover){.info-reopen:hover{background:linear-gradient(135deg,rgba(56,189,248,.34),rgba(99,102,241,.28));transform:translateY(-1px)}}
-@media (min-width:981px){.info .bd{padding:12px 15px 16px}.info .bd .lead p{font-size:14px;line-height:1.55}.info .bd p,.info li{font-size:13.5px}.info h3,html .info .hd>h3{font-size:18px}.cn-it{padding:9px 11px}.cn-it .ci-t{font-size:inherit}#leftDock .legend{font-size:12.5px}}
+@media (min-width:981px){#cnHide,#cnReopen{display:none!important}.cn-hd{padding:10px 12px 8px}.cn-hd b{font-size:13.5px}.cn-hd small{font-size:10.5px}.cn-ch b{font-size:clamp(12px,.96vw,13px)}.cn-ch small{font-size:clamp(10px,.8vw,11px)}.cn-ch .cn-no{width:24px;height:24px;font-size:11.5px}.info .bd{padding:11px 13px 14px}.info .bd .lead p{font-size:clamp(12px,.98vw,13.5px);line-height:1.5}.info .bd p,.info li{font-size:clamp(11.5px,.92vw,13px)}.info .bd .pts li,.info .bd .lead li{font-size:clamp(12px,.98vw,13.5px);line-height:1.5}.info .bd .lead-goal{font-size:clamp(14px,1.1vw,15px)}.info .bd .met b{font-size:clamp(14px,1.1vw,15px)}.info .bd .fut{font-size:clamp(12px,.95vw,13px)}.info h3,html .info .hd>h3{font-size:clamp(15.5px,1.2vw,17px)}.cn-it{padding:8px 10px}html .cn-it .ci-n{font-size:clamp(16px,1.45vw,24px);white-space:nowrap}.cn-it .ci-n:empty+.ci-t{font-size:clamp(12.5px,.98vw,16px)}.cn-it .ci-t{font-size:clamp(12.5px,.98vw,15px)}.cn-it .ci-s{font-size:clamp(10.5px,.8vw,12px)}.cn-it .ci-t{font-size:inherit}#leftDock .legend{font-size:12.5px}}
 .cn-sc{padding:4px 0 8px 10px}.cn-sc::before{display:none}
 .cn-it{flex-direction:column;align-items:stretch;gap:0;padding:11px 13px;margin-bottom:7px;border:1px solid var(--line);background:#141920;border-radius:16px;font-size:inherit;transition:border-color .22s,background .22s,box-shadow .22s,transform .22s var(--ease)}
 .cn-it::before{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:linear-gradient(90deg,var(--acc),#818cf8);opacity:0;transition:opacity .22s}
@@ -3445,7 +3445,7 @@ const SC=[
  {n:'≈35',u:'nghìn/km²',t:'Mật độ dân số 3D (ước tính)',s:'Tính từ dân số, diện tích các vùng trong QĐ',ic:'gear',v:{d3:1},cam:{center:[106.78,10.80],zoom:8.6,pitch:62,bearing:-28},go:()=>densCard()},
  {n:'8',u:'điểm chức năng',t:'Dự án & khu chức năng',s:'Theo sơ đồ bản vẽ 22',ic:'bank',v:{proj:1},cam:{center:[106.84,10.86],zoom:8.8,pitch:40,bearing:-8},go:()=>projCard()},
  {n:'168',u:'đơn vị',t:'Phường, xã, đặc khu',s:'113 phường, 54 xã, 1 đặc khu',ic:'edu',v:{wards:1},cam:{center:[106.69,10.79],zoom:11.3,pitch:45,bearing:-15},go:()=>wardsCard()},
- {n:'2125',u:'năm',t:'Tổng quan',s:'Mục tiêu, quy mô, chỉ tiêu theo từng mốc năm',ic:'chip',v:{zones:1,poles:1},cam:HOME,go:()=>overview()},
+ {n:'Năm 2125',u:'',t:'Tổng quan',s:'Mục tiêu, quy mô, chỉ tiêu theo từng mốc năm',ic:'chip',v:{zones:1,poles:1},cam:HOME,go:()=>overview()},
  {n:'5',u:'triệu khách',t:'Đặc khu Côn Đảo',s:'Đảo xanh, di sản, sân bay 4E năm 2050',ic:'plane',v:{zones:1,gates:1},cam:{center:[106.61,8.69],zoom:11,pitch:45,bearing:0},go:()=>openCD(false)},
  {n:'4',u:'tỉnh/thành phố',t:'Vùng liên kết quanh TP.HCM',s:'Tây Ninh, Đồng Nai, Đồng Tháp, Lâm Đồng · theo QĐ',ic:'road',v:{prov:1},cam:{center:[106.9,11.0],zoom:6.75,pitch:25,bearing:0},go:()=>regionCard()},
  {n:'4.000–6.000',u:'ha',t:'Logistics đa phương thức',s:'9 khu vực: cảng, sân bay, cao tốc, đường sắt, cảng cạn',ic:'port',v:{road:1,rail:1,chan:1,acc:1},cam:{center:[106.85,10.82],zoom:8.6,pitch:30,bearing:0},go:()=>logiCard()},
@@ -3468,7 +3468,7 @@ const hostOf=i=>SUBS.has(i)?(SUB_HOST===23?23:0):(HOST[i]??i);
 const CHAP=[{t:'Tổng quan',d:'Thành phố mới và mục tiêu 100 năm'},{t:'Cấu trúc không gian',d:'Vùng, cực, vệ tinh, liên kết, biển'},{t:'Đô thị, khu chức năng, dân cư',d:'Đô thị loại 2, mật độ dân số, khu chức năng'},{t:'Giao thông',d:'Hàng không, đường bộ và đường sắt, đường biển, sông, ngầm'},{t:'Năng lượng và hạ tầng số',d:'Điện, lưới điện, 5G, trung tâm dữ liệu'},{t:'Hạ tầng môi trường',d:'Nước, chất thải, cây xanh'}];
 let CHN=[4,2,3,4,2,3];
 if(new Set(ORDER).size!==ORDER.length||ORDER.some(i=>!SC[i])||CHN.reduce((a,b)=>a+b,0)!==ORDER.length){ORDER=SC.map((_,i)=>i);CHN=[SC.length]}
-scene=ORDER[0];/* cảnh mặc định lúc mở web là 1.1 (2125 năm), không phải cảnh số 0 */
+scene=ORDER[0];/* cảnh mặc định lúc mở web là 1.1 (Năm 2125), không phải cảnh số 0 */
 const POS={};ORDER.forEach((i,p)=>POS[i]=p);
 const chOf=p=>{let a=0;for(let c=0;c<CHN.length;c++){if(p<a+CHN[c])return c;a+=CHN[c]}return CHN.length-1};
 const chStart=c=>CHN.slice(0,c).reduce((a,b)=>a+b,0);
@@ -3565,7 +3565,6 @@ function buildCards(){
   hWheel($('#track'));hWheel($('#yrs'));
   $('#cnHide').onclick=()=>{const n=$('#chnav');if(innerWidth<=980){n.classList.remove('mobile-open');return}n.classList.add('collapsed');document.body.classList.add('cn-off');$('#cnReopen').classList.add('show');setTimeout(relayout,60)};
   $('#cnReopen').onclick=()=>{const n=$('#chnav');if(innerWidth<=980){n.classList.toggle('mobile-open');return}n.classList.remove('collapsed');document.body.classList.remove('cn-off');$('#cnReopen').classList.remove('show');setTimeout(relayout,60)};
-  if(innerWidth>980&&innerWidth<1600)setTimeout(()=>{if(!$('#chnav').classList.contains('collapsed'))$('#cnHide').click()},0);/* màn hình laptop: thu danh sách chương lại để không che bản đồ */
 }
 /* Lăn chuột dọc → cuộn ngang (mượt, không bị giật về thẻ cũ) */
 function hWheel(el){if(!el||el._hw)return;el._hw=1;let tg=null,raf=0;
