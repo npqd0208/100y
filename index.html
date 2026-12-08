@@ -5178,7 +5178,7 @@ function mmSetMode(m){if(!MMR)return;if(m!=='all'&&typeof moClose==='function')m
   $('#mmSub').textContent=m==='cards'?'Mỗi lần chỉ một tầng · bấm thẻ để đi sâu · ← → chuyển ý · ⌫ quay lại':m==='list'?'Danh sách thu gọn · bấm dòng để mở nhánh':'Bấm vào nhánh để bung từng ý · kéo để di chuyển · lăn chuột hoặc chụm hai ngón để phóng to';
   if(m==='all'){$('#mmSub').textContent='8 nhánh quanh một mục tiêu, đánh số theo chiều kim đồng hồ: Nền tảng → Phát triển → Thực hiện · bấm một nhánh để mở';mmAll();return}
   if(m==='cards'){mmCards(mmCur||mmSel||MMR,0);return}
-  if(m==='list')mmList();else{if(!MMR.el){const {W,H}=mmStage();mmVS={s:1,x:W/2,y:H/2};mmApply();MMR.open=true}mmUpdate();setTimeout(()=>mmFit(),50);mmSelect(mmCur||MMR)}}
+  if(m==='list')mmList();else{if(!MMR.el){const {W,H}=mmStage();mmVS={s:1,x:W/2,y:H/2};mmApply();MMR.open=true}mmUpdate();setTimeout(()=>mmFit(),50);if(mmCur)mmSelect(mmCur);else{mmSel=null;$('#mmPanel').classList.add('closed')}}}
 /* Chế độ thẻ: mỗi lần một tầng */
 function mmDetail(n){let h='';if(n.img&&IMG[n.img])h+=hero(n.img);
   if(n.tb)h+=`<table class="kt mmt"><tr>${n.tb.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${n.tb.r.map((r,i)=>`<tr${(n.tb.hl||[]).includes(i)?' class="hl"':''}>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -5336,7 +5336,10 @@ function mmAllLinks(){}
 /* Kể chuyện: tự bung từng nhánh */
 function mmStop(){if(mmTour){clearTimeout(mmTour.t);mmTour=null}$('#mmPlay').classList.remove('on');$('#mmPlay').innerHTML='▶ Kể chuyện';$('#mmProg').style.width='0'}
 function mmPlay(){if(mmTour)return mmStop();const L=MMR.c,steps=[];L.forEach(b=>{steps.push([b,'open']);(b.c||[]).slice(0,6).forEach(c=>steps.push([c,'sel']))});
-  mmTour={i:0};$('#mmPlay').classList.add('on');$('#mmPlay').textContent='■ Dừng';
+  /* chưa bấm ý nào: kể từ đầu; đang chọn một ý: kể tiếp từ chính ý đó (hoặc nhánh chứa nó) */
+  let st0=0;const cur0=mmMode==='cards'?(mmCur||mmSel):mmSel;
+  if(cur0&&cur0!==MMR){let x=cur0;while(x){const k=steps.findIndex(q=>q[0]===x);if(k>=0){st0=k;break}x=x.parent}}
+  mmTour={i:st0};$('#mmPlay').classList.add('on');$('#mmPlay').textContent='■ Dừng';
   const go=()=>{if(!mmTour)return;if(mmTour.i>=steps.length){mmStop();if(mmMode==='cards'){mmCards(MMR,-1);return}mmSetAll(false);mmSelect(MMR);return}const [n,a]=steps[mmTour.i];
     if(mmMode==='cards'){mmCards(n,1)}
     else if(a==='open'){MMR.c.forEach(x=>{if(x!==n&&x.open){x.open=false;(function cl(m){if(m.c&&Array.isArray(m.c))m.c.forEach(y=>{y.open=false;cl(y)})})(x)}});n.open=true;mmUpdate();setTimeout(()=>mmFit(n,1.05),80);mmSelect(n)}
