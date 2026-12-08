@@ -2636,11 +2636,6 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
     </svg>
     <span class="d-val" id="dialVal">0° · Bắc</span>
   </div></div></div>
-  <span class="dsep"></span>
-  <div class="dg"><span class="dgc">Giao diện</span><div class="dgr"><button class="dt theme-btn" id="themeBtn" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
-    <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-  </button></div></div>
   <span class="dsep" id="laySep"></span>
   <div class="dg" id="layGrp"><span class="dgc">Lớp</span><div class="dgr" id="layHost"></div></div>
 </div>
@@ -4630,7 +4625,7 @@ function slAct(h){if(!h)return false;const it=h.it;
   return false}
 
 /* ============ GIAO DIỆN SÁNG / TỐI ============ */
-const THEME={t:document.documentElement.dataset.theme==='light'?'light':'dark',orig:new Map()};
+const THEME={t:'dark',orig:new Map()};
 function thKeep(id,prop,val){if(!map.getLayer(id))return;const k=id+'|'+prop;if(!THEME.orig.has(k))THEME.orig.set(k,map.getPaintProperty(id,prop));try{map.setPaintProperty(id,prop,val)}catch(e){}}
 function thRestore(){THEME.orig.forEach((v,k)=>{const i=k.indexOf('|'),id=k.slice(0,i),prop=k.slice(i+1);if(map.getLayer(id))try{map.setPaintProperty(id,prop,v)}catch(e){}});THEME.orig.clear()}
 function thBase(id,type){
