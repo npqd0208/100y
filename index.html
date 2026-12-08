@@ -2601,6 +2601,8 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
 .cn-hd b{font-size:clamp(16px,1.25vw,18px)!important;font-weight:800;letter-spacing:.01em;color:#ffe2ad!important;text-shadow:0 0 14px rgba(255,214,150,.28)}
 .cn-hd small{font-size:11px!important;color:#b6c6d6!important}
 :where(html[data-theme=light]) .cn-hd b{color:#8a5a12!important;text-shadow:none}
+
+.mc-bar .mc-x.dock-hide{width:34px;height:34px;min-width:34px;padding:0;flex:none;margin-left:auto}
 </style>
 </head>
 <body>
@@ -2788,7 +2790,7 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
 
 <div class="tip" id="tip"></div>
 <div class="ftr" id="ftr"><div class="copyr" id="copyr">Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</div></div>
-<div class="mc-bar glass" id="mcBar" role="toolbar" aria-label="So sánh hiện tại và tương lai trên bản đồ" hidden><b class="mc-tt"><span class="m-now">Hiện tại</span> ↔ <span class="m-fut">Tương lai</span></b><div class="seg2" id="mcPs" role="group" aria-label="Chọn cặp bản vẽ"><button data-p="space" aria-pressed="true">Không gian</button><button data-p="road" aria-pressed="false">Đường bộ</button><button data-p="rail" aria-pressed="false">Đường sắt, thủy, hàng không</button></div><button class="mc-x" id="mcX">Thoát ×</button></div>
+<div class="mc-bar glass" id="mcBar" role="toolbar" aria-label="So sánh hiện tại và tương lai trên bản đồ" hidden><b class="mc-tt"><span class="m-now">Hiện tại</span> ↔ <span class="m-fut">Tương lai</span></b><div class="seg2" id="mcPs" role="group" aria-label="Chọn cặp bản vẽ"><button data-p="space" aria-pressed="true">Không gian</button><button data-p="road" aria-pressed="false">Đường bộ</button><button data-p="rail" aria-pressed="false">Đường sắt, thủy, hàng không</button></div><button class="mc-x dock-hide" id="mcX" type="button" aria-label="Thoát so sánh" title="Thoát"></button></div>
 <p class="mc-cap" id="mcCap" hidden></p>
 <div class="offline-pill">Đang ngoại tuyến · dùng dữ liệu đã lưu</div>
 
