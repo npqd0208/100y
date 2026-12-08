@@ -9,7 +9,7 @@ Copyright © 2026 Investment Department, Betrimex Investment Joint Stock Company
 
 ## Điều 1. Đối tượng của giấy phép
 
-Giấy phép này áp dụng cho sản phẩm **E-map Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm** (sau đây gọi là "Sản phẩm"), bao gồm toàn bộ mã nguồn, dữ liệu số hóa, hình ảnh, thiết kế giao diện, nội dung biên tập và tài liệu trong kho mã này.
+Giấy phép này áp dụng cho sản phẩm **E-maps Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm** (sau đây gọi là "Sản phẩm"), bao gồm toàn bộ mã nguồn, dữ liệu số hóa, hình ảnh, thiết kế giao diện, nội dung biên tập và tài liệu trong kho mã này.
 
 ## Điều 2. Quyền sở hữu
 

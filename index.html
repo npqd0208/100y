@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  E-map Quy hoạch tổng thể TP.HCM 2025–2050, tầm nhìn 100 năm
+  E-maps Quy hoạch tổng thể TP.HCM 2025–2050, tầm nhìn 100 năm
   Bản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Bảo lưu mọi quyền.
   CẤM sao chép, clone, tải về, chỉnh sửa, phân phối lại mã nguồn và dữ liệu dưới mọi hình thức khi chưa có văn bản chấp thuận.
   Liên hệ cấp phép: ptda@btmi.com.vn
@@ -18,12 +18,15 @@
 <title>Quy hoạch 100 năm TP.HCM</title>
 <meta name="description" content="Hệ thống tổng hợp toàn bộ các thông tin, dữ liệu, quy hoạch, tầm nhìn 100 năm ở TP.HCM">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="E-map Quy hoạch TP.HCM">
+<meta property="og:site_name" content="E-maps Quy hoạch TP.HCM">
 <meta property="og:url" content="https://100y.pages.dev/">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Quy hoạch 100 năm TP.HCM">
 <meta property="og:description" content="Hệ thống tổng hợp toàn bộ các thông tin, dữ liệu, quy hoạch, tầm nhìn 100 năm ở TP.HCM">
 <meta property="og:image" content="https://100y.pages.dev/og.jpg">
+<meta property="og:image:secure_url" content="https://100y.pages.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Quy hoạch 100 năm TP.HCM">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -2237,7 +2240,7 @@ html[data-theme=light] .bar .npill .tg-btn[aria-expanded=true],html[data-theme=l
   .npill .tmenu{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--barB,52px) + 8px)}
 }
 
-/* E-map: mục mặc định, màu vàng có đèn LED nhấp nháy nhẹ */
+/* E-maps: mục mặc định, màu vàng có đèn LED nhấp nháy nhẹ */
 .npill .np-led{width:7px;height:7px;border-radius:50%;background:#fde68a;box-shadow:0 0 8px 2px rgba(251,191,36,.85);animation:npLedDot 1.8s ease-in-out infinite;flex:none}
 @keyframes npLedDot{50%{opacity:.45;box-shadow:0 0 3px 1px rgba(251,191,36,.5)}}
 .bar .npill .np-home,.npill .np-b[data-k=home]{color:#fcd34d}
@@ -2326,7 +2329,7 @@ html[data-theme=light] .st-x,html[data-theme=light] .info .x,html[data-theme=lig
 }
 @media (min-width:981px) and (max-height:800px){.cn-ch{padding:3px 8px}.cn-ch small{line-height:1.25}.cn-hd{padding:7px 12px 5px}.cn-list{padding-top:4px;padding-bottom:4px}}
 
-/* ===== đợt chỉnh 08/12: thanh công cụ, tìm kiếm, mindmap, chương, chú giải ===== */
+/* ===== đợt chỉnh 08/12: thanh công cụ, tìm kiếm, mindmaps, chương, chú giải ===== */
 /* thanh công cụ bản đồ: nhỏ gọn hơn trên máy tính */
 @media (min-width:981px){
 .mapdock:not(.dk-v){gap:4px;padding:4px 6px;border-radius:14px}
@@ -2356,7 +2359,7 @@ html[data-theme=light] .st-x,html[data-theme=light] .info .x,html[data-theme=lig
 .bar>.srch #res{top:52px;bottom:auto;left:0;right:auto;width:min(340px,34vw);min-width:min(300px,calc(100vw - 24px))}
 }
 @media (min-width:981px){.left-dock{max-height:calc(100vh - var(--pnT) - var(--pnB));max-height:calc(100dvh - var(--pnT) - var(--pnB))}}
-/* nút thoát mindmap cùng hàng với thanh công cụ */
+/* nút thoát mindmaps cùng hàng với thanh công cụ */
 @media (min-width:981px){
 .mm-hd{flex-wrap:nowrap;padding-right:16px}
 .mm-t{flex:1 1 0;min-width:0}
@@ -2650,7 +2653,7 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
   <button class="brand glass" id="brandHome" title="Về tổng quan quy hoạch">
     <div class="logo" aria-hidden="true"><picture class="lg-d"><source type="image/webp" srcset="img/brand/logo.webp"><img src="img/brand/logo.png" alt="" width="34" height="34" decoding="async"></picture><picture class="lg-l"><source type="image/webp" srcset="img/brand/logo-light.webp"><img src="img/brand/logo-light.png" alt="" width="34" height="34" decoding="async" loading="lazy"></picture></div>
     <div>
-      <h1>E-map Quy hoạch TP.HCM</h1>
+      <h1>E-maps Quy hoạch TP.HCM</h1>
       <p><span class="live-dot"></span>2025–2050 · Tầm nhìn 100 năm · QĐ 7308</p>
     </div>
   </button>
@@ -2670,7 +2673,7 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
 
 <div class="npill" id="npMain" role="tablist" aria-label="Chức năng chính"><i class="np-i" aria-hidden="true"></i>
   <div class="tgrp" id="grpHome">
-    <button class="ib glass tg-btn np-home" id="npHome" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuHome" title="Bản đồ tổng thể E-map và trình chiếu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><i class="np-led" aria-hidden="true"></i><span>E-map</span><i class="tg-chev" aria-hidden="true"></i></button>
+    <button class="ib glass tg-btn np-home" id="npHome" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuHome" title="Bản đồ tổng thể E-maps và trình chiếu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><i class="np-led" aria-hidden="true"></i><span>E-maps</span><i class="tg-chev" aria-hidden="true"></i></button>
     <div class="tmenu glass" id="menuHome" hidden>
       <button class="ib tm-row" id="homeGo" type="button" title="Về bản đồ tổng thể như lúc mới vào"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Bản đồ tổng thể</span></button>
       <button class="ib glass show-btn" id="showBtn" aria-pressed="false" title="Trình chiếu: tự chạy lần lượt qua các cảnh (phím Space để dừng/chạy, Esc để thoát)">
@@ -2680,15 +2683,15 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
     </div>
   </div>
   <div class="tgrp" id="grpMind">
-    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Key Takeaways và Mindmap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg><span>Mindmap</span><i class="tg-chev" aria-hidden="true"></i></button>
+    <button class="ib glass tg-btn" id="tgMind" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuMind" title="Key Takeaways và Mindmaps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg><span>Mindmaps</span><i class="tg-chev" aria-hidden="true"></i></button>
     <div class="tmenu glass" id="menuMind" hidden>
       <button class="ib story-btn" id="storyBtn" title="Key Takeaways: những điểm chính của quy hoạch 100 năm">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
     <span>Key Takeaways</span>
   </button>
-      <button class="ib glass mm-btn" id="mmBtn" title="Mindmap: sơ đồ tư duy, bấm để bung từng nhánh">
+      <button class="ib glass mm-btn" id="mmBtn" title="Mindmaps: sơ đồ tư duy, bấm để bung từng nhánh">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M9.6 10.2L5.6 6.4M14.4 10.2l4-3.8M9.6 13.8l-4 3.8M14.4 13.8l4 3.8"/></svg>
-    <span>Mindmap</span>
+    <span>Mindmaps</span>
   </button>
       <button style="display:none" class="ib glass mir-btn" id="mirBtn" title="Hiện tại ↔ Tương lai: so sánh TP.HCM hôm nay với mục tiêu quy hoạch 2030, 2050 và tầm nhìn 100 năm">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M9 7H5.5A2.5 2.5 0 0 0 3 9.5v5A2.5 2.5 0 0 0 5.5 17H9"/><path d="M15 7h3.5A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5H15"/><path d="M6.5 12h1.5M16 12h1.5"/></svg>
@@ -2888,7 +2891,7 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
       <svg class="ld-hud b" viewBox="0 0 200 200"><circle cx="100" cy="100" r="91" class="ld-arc"/><circle cx="100" cy="9" r="1.6" class="ld-dot"/></svg>
       <div class="ld-img"><picture><source type="image/webp" srcset="img/brand/emblem.webp"><img src="img/brand/emblem.png" alt="" width="720" height="720" decoding="async"></picture><span class="ld-shn"><i></i></span></div>
     </div>
-    <div class="ld-brand"><b>E-map Quy hoạch TP.HCM</b><span>2025–2050 · Tầm nhìn 100 năm</span></div>
+    <div class="ld-brand"><b>E-maps Quy hoạch TP.HCM</b><span>2025–2050 · Tầm nhìn 100 năm</span></div>
     <div class="ld-prog" aria-hidden="true"><i id="ldBar"></i></div>
     <div class="ld-meta"><span class="ld-txt">Đang khởi tạo không gian quy hoạch…</span><i class="ld-spin" aria-hidden="true"></i></div>
   </div>
@@ -2899,7 +2902,7 @@ html[data-theme=light] .np-mindmenu .tm-it.cur{background:rgba(20,40,64,.07)}
 <script>
 {
 /* ==========================================================================
-   E-map Quy hoạch TP.HCM 2025–2050 · Bản quyền © Phòng Đầu tư, Công ty Cổ phần Đầu tư Betrimex.
+   E-maps Quy hoạch TP.HCM 2025–2050 · Bản quyền © Phòng Đầu tư, Công ty Cổ phần Đầu tư Betrimex.
    Mã nguồn và dữ liệu thuộc sở hữu độc quyền. CẤM sao chép, clone, tải về, sửa đổi, phân phối lại
    hoặc triển khai ở bất kỳ tên miền nào khác khi chưa có văn bản chấp thuận. Liên hệ: ptda@btmi.com.vn
    ========================================================================== */
@@ -2911,16 +2914,16 @@ const EMAP_OK=/(^|\.)100y\.pages\.dev$/i.test(location.hostname)||/100y-pages-de
 if(!EMAP_OK){
   const key='emap-alert:'+location.hostname+location.pathname;let sent=false;try{sent=!!localStorage.getItem(key)}catch(e){}
   if(!sent&&navigator.onLine!==false){
-    const info={_subject:'[Cảnh báo bản quyền] E-map Quy hoạch TP.HCM đang chạy ngoài tên miền chính thức',_template:'table',_captcha:'false',
+    const info={_subject:'[Cảnh báo bản quyền] E-maps Quy hoạch TP.HCM đang chạy ngoài tên miền chính thức',_template:'table',_captcha:'false',
       'Tên miền':location.protocol==='file:'?'(mở tệp tải về trên máy: file://)':location.hostname,'Địa chỉ đầy đủ':location.href,'Trang dẫn tới':document.referrer||'(không có)',
       'Thời điểm':new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (giờ Việt Nam)','Trình duyệt':navigator.userAgent,'Ngôn ngữ':navigator.language,'Màn hình':screen.width+'×'+screen.height,'Múi giờ máy':Intl.DateTimeFormat().resolvedOptions().timeZone};
     try{fetch('https://formsubmit.co/ajax/'+EMAP_OWNER,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(info)}).then(()=>{try{localStorage.setItem(key,Date.now())}catch(e){}}).catch(()=>{})}catch(e){}
   }
   const ov=document.createElement('div');ov.setAttribute('role','alertdialog');
   ov.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#05101a;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif;padding:24px;text-align:center';
-  ov.innerHTML='<div style="max-width:560px"><div style="font-size:44px">⚠️</div><h1 style="font-size:22px;margin:10px 0">Bản sao không được phép</h1><p>E-map Quy hoạch TP.HCM là sản phẩm có bản quyền của <b>Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</b>. Mọi hình thức sao chép, tải về, triển khai lại khi chưa được chấp thuận đều bị cấm và đã được thông báo tới chủ sở hữu.</p><p>Xem bản chính thức tại <a style="color:#38bdf8" href="https://100y.pages.dev">100y.pages.dev</a><br>Liên hệ cấp phép: <a style="color:#38bdf8" href="mailto:'+EMAP_OWNER+'">'+EMAP_OWNER+'</a></p></div>';
+  ov.innerHTML='<div style="max-width:560px"><div style="font-size:44px">⚠️</div><h1 style="font-size:22px;margin:10px 0">Bản sao không được phép</h1><p>E-maps Quy hoạch TP.HCM là sản phẩm có bản quyền của <b>Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex</b>. Mọi hình thức sao chép, tải về, triển khai lại khi chưa được chấp thuận đều bị cấm và đã được thông báo tới chủ sở hữu.</p><p>Xem bản chính thức tại <a style="color:#38bdf8" href="https://100y.pages.dev">100y.pages.dev</a><br>Liên hệ cấp phép: <a style="color:#38bdf8" href="mailto:'+EMAP_OWNER+'">'+EMAP_OWNER+'</a></p></div>';
   const put=()=>{document.body.innerHTML='';document.body.appendChild(ov)};document.body?put():addEventListener('DOMContentLoaded',put);
-  throw new Error('E-map: tên miền không được cấp phép');
+  throw new Error('E-maps: tên miền không được cấp phép');
 }
 try{console.log('%cE-map Quy hoạch TP.HCM','font:700 18px sans-serif;color:#38bdf8');console.log('%cBản quyền © Phòng Đầu tư · Công ty Cổ phần Đầu tư Betrimex. Cấm sao chép, tải về, sử dụng lại mã nguồn và dữ liệu khi chưa được chấp thuận. Liên hệ: '+EMAP_OWNER,'font:13px sans-serif;color:#cbd5e1')}catch(e){}
 const ZONES={
@@ -5472,7 +5475,7 @@ function closeMM(){mmStop();$('#mm').classList.remove('open');document.body.clas
       if(last){const ns=Math.max(.2,Math.min(2.5,mmVS.s*d/last.d));mmVS.x=m[0]-(m[0]-mmVS.x)*ns/mmVS.s+(m[0]-last.m[0]);mmVS.y=m[1]-(m[1]-mmVS.y)*ns/mmVS.s+(m[1]-last.m[1]);mmVS.s=ns;mmApply()}last={d,m}}});
   const up=e=>{P.delete(e.pointerId);last=null;if(!P.size){st.classList.remove('drag');setTimeout(()=>{mmVS.moved=false},0);down=null}};addEventListener('pointerup',up);addEventListener('pointercancel',up)})();
 
-/* ============ THANH TRÊN: 3 TAB LỚN (Sector · Mindmap · Materials) ============ */
+/* ============ THANH TRÊN: 3 TAB LỚN (Sector · Mindmaps · Materials) ============ */
 function openStoryAt(i){openStory();const r=$('#stRail');setTimeout(()=>{const c=r.querySelector('.ch');r.scrollTo({left:i*((c?c.offsetWidth:390)+(narrow()?10:16)),behavior:'auto'});r._upd()},80)}
 function openMMat(i){const n=MM.c[i];const warm=MMR&&MMR.el;openMM();if(!n)return;
   setTimeout(()=>{if(mmMode==='cards'){mmCards(n,1);return}if(mmMode==='all')return;
@@ -5539,11 +5542,11 @@ document.addEventListener('keydown',e=>{const R=$('#docRd');if(!R||R.hidden)retu
       document.addEventListener('keydown',e=>{if(e.key==='Escape')hideDM()})}
     if(!DM.hidden&&DM._f===btn){hideDM();return}
     DM._f=btn;const r=btn.getBoundingClientRect();DM.style.cssText='position:fixed;right:auto;z-index:95;width:min(320px,calc(100vw - 16px));left:'+Math.max(8,Math.min(r.left,innerWidth-336))+'px;top:'+(r.bottom+8)+'px';DM.hidden=false};
-  /* Mindmap trong màn hình phủ: bấm là hiện 2 mục để qua lại Key Takeaways và Mindmap */
+  /* Mindmaps trong màn hình phủ: bấm là hiện 2 mục để qua lại Key Takeaways và Mindmaps */
   const goStory=()=>{closeAll();setTimeout(openStory,60)};
   const mindMenu=(btn,ov)=>{if(!MD){MD=document.createElement('div');MD.className='tmenu glass np-docmenu np-mindmenu';MD.hidden=true;
       const ib=$('#storyBtn').querySelector('svg').outerHTML.replace(/width="\d+" height="\d+"/,'width="14" height="14"'),im=$('#mmBtn').querySelector('svg').outerHTML.replace(/width="\d+" height="\d+"/,'width="14" height="14"');
-      MD.innerHTML=`<button class="tm-it" type="button" data-g="story"><i>${ib}</i><span><b>Key Takeaways</b><small>Những điểm chính của quy hoạch 100 năm</small></span></button><button class="tm-it" type="button" data-g="mm"><i>${im}</i><span><b>Mindmap</b><small>Sơ đồ tư duy, bấm để bung từng nhánh</small></span></button>`;
+      MD.innerHTML=`<button class="tm-it" type="button" data-g="story"><i>${ib}</i><span><b>Key Takeaways</b><small>Những điểm chính của quy hoạch 100 năm</small></span></button><button class="tm-it" type="button" data-g="mm"><i>${im}</i><span><b>Mindmaps</b><small>Sơ đồ tư duy, bấm để bung từng nhánh</small></span></button>`;
       document.body.appendChild(MD);
       MD.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,o=MD._ov;hideDM();if(g===o)return;if(g==='story')goStory();else go('mm')});
       document.addEventListener('click',e=>{if(MD&&!MD.hidden&&!e.target.closest('.np-docmenu,.np-ov'))hideDM()});
@@ -5817,9 +5820,9 @@ function toast(msg,act,ms){let t=$('#toast');if(!t){t=document.createElement('di
 function toastOff(){const t=$('#toast');if(t)t.classList.remove('on')}
 /* lỗi bất ngờ: ghi lại, nhắc tải lại một lần (bỏ qua lỗi vô hại, lỗi của tiện ích trình duyệt) */
 (()=>{let shown=0;const skip=m=>/ResizeObserver loop|Script error|AbortError|NetworkError|Failed to fetch|Load failed/i.test(m||''),own=f=>!f||f.indexOf(location.origin)===0;
-  addEventListener('error',e=>{if(e.target&&e.target!==window)return;const m=e.message||'';if(skip(m)||!own(e.filename))return;console.warn('E-map:',m);
+  addEventListener('error',e=>{if(e.target&&e.target!==window)return;const m=e.message||'';if(skip(m)||!own(e.filename))return;console.warn('E-maps:',m);
     if(!shown&&map&&!document.getElementById('loading')){shown=1;toast('Có lỗi nhỏ vừa xảy ra. Nếu thấy bất thường, hãy tải lại trang.',['Tải lại',()=>location.reload()],10000)}});
-  addEventListener('unhandledrejection',e=>{const m=String((e.reason&&(e.reason.message||e.reason))||'');if(!skip(m))console.warn('E-map:',m)})})();
+  addEventListener('unhandledrejection',e=>{const m=String((e.reason&&(e.reason.message||e.reason))||'');if(!skip(m))console.warn('E-maps:',m)})})();
 /* iOS: bật hiệu ứng nhấn (:active) cho nút */
 document.addEventListener('touchstart',()=>{},{passive:true});
 $('#bldBtn').onclick=()=>setBld(!BLD);{const mb=$('#meBtn');if(mb)mb.onclick=locateMe}

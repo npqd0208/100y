@@ -1,6 +1,6 @@
 <div align="center">
 
-# E-map Quy hoạch tổng thể TP.HCM
+# E-maps Quy hoạch tổng thể TP.HCM
 
 **Thời kỳ 2025–2050 · Tầm nhìn 100 năm**
 
@@ -47,7 +47,7 @@ trên một màn hình, từ cấu trúc không gian đến từng tuyến đư�
 
 Sau khi hợp nhất với Bình Dương và Bà Rịa – Vũng Tàu, TP.HCM trở thành một siêu đô thị đa cực với 168 đơn vị hành chính cấp xã. Hồ sơ quy hoạch tổng thể gồm hàng trăm trang văn bản và hàng chục bản vẽ chuyên ngành, khó tra cứu nếu không có chuyên môn.
 
-E-map số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. Người xem chọn một vùng, một tuyến metro, một bến cảng hay một phường là thấy ngay vị trí, vai trò, con số chính và trang văn bản gốc làm căn cứ.
+E-maps số hóa toàn bộ hồ sơ đó thành một bản đồ trực quan. Người xem chọn một vùng, một tuyến metro, một bến cảng hay một phường là thấy ngay vị trí, vai trò, con số chính và trang văn bản gốc làm căn cứ.
 
 **Dành cho:** nhà đầu tư và doanh nghiệp đánh giá vị trí, cơ quan quản lý cần một bức tranh tổng thể để trình bày, nhà nghiên cứu, và người dân muốn biết nơi mình sống sẽ thay đổi ra sao.
 
