@@ -15,15 +15,20 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>E-map Quy hoạch TP.HCM · 2025–2050</title>
-<meta name="description" content="Bản đồ tương tác Quy hoạch tổng thể Thành phố Hồ Chí Minh thời kỳ 2025–2050, tầm nhìn 100 năm (QĐ 7308).">
+<title>Quy hoạch 100 năm TP.HCM</title>
+<meta name="description" content="Hệ thống tổng hợp toàn bộ các thông tin, dữ liệu, quy hoạch, tầm nhìn 100 năm ở TP.HCM">
 <meta property="og:type" content="website">
-<meta property="og:title" content="E-map Quy hoạch TP.HCM · 2025–2050">
-<meta property="og:description" content="Bản đồ tương tác Quy hoạch tổng thể Thành phố Hồ Chí Minh thời kỳ 2025–2050, tầm nhìn 100 năm (QĐ 7308).">
+<meta property="og:site_name" content="E-map Quy hoạch TP.HCM">
+<meta property="og:url" content="https://100y.pages.dev/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Quy hoạch 100 năm TP.HCM">
+<meta property="og:description" content="Hệ thống tổng hợp toàn bộ các thông tin, dữ liệu, quy hoạch, tầm nhìn 100 năm ở TP.HCM">
 <meta property="og:image" content="https://100y.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quy hoạch 100 năm TP.HCM">
+<meta name="twitter:description" content="Hệ thống tổng hợp toàn bộ các thông tin, dữ liệu, quy hoạch, tầm nhìn 100 năm ở TP.HCM">
 <link rel="preload" as="image" href="img/brand/emblem.webp" type="image/webp">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
@@ -3280,8 +3285,8 @@ function lblName(p){if(!p)return null;if(p.n&&!/^Quốc lộ$/.test(p.n))return 
 function lineLbls(fs,c){const by={};fs.forEach(f=>{const p=f.properties||{},n=lblName(p),cc=f.geometry&&f.geometry.coordinates;if(!n||!cc||cc.length<2)return;const L=kmOf([f]);if(!by[n]||L>by[n].L)by[n]={L,cc,c:(typeof p.c==='string'&&p.c[0]==='#')?p.c:c}});
   return Object.entries(by).map(([n,o])=>({n,ll:o.cc[Math.floor(o.cc.length/2)],c:'#ffffff'}))}
 function selInfra(fs,c,nofit){fs=fs.flatMap(f=>{const g=f.geometry||{};if(g.type==='MultiLineString')return g.coordinates.map(cc=>({properties:f.properties,geometry:{coordinates:cc}}));return (g.coordinates&&g.coordinates.length)?[f]:[]});
-  selLbl(lineLbls(fs,c));const s=map.getSource('isel');if(s)s.setData(FC(fs.map(f=>line(f.geometry.coordinates,{c:(f.properties&&typeof f.properties.c==='string'&&f.properties.c[0]==='#')?f.properties.c:(c||'#38bdf8')}))));
-  ISEL=fs.length?1:null;wake();infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(fs);else ISF=null;
+  selLbl(lineLbls(fs,c));const s=map.getSource('isel');if(s)s.setData(FC(fs.map(f=>line(f.geometry.coordinates,{st:statOf(f.properties),c:(f.properties&&typeof f.properties.c==='string'&&f.properties.c[0]==='#')?f.properties.c:(c||'#38bdf8')}))));
+  ISEL=fs.length?1:null;setIStat(statOf((fs[0]||{}).properties));wake();infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(fs);else ISF=null;
   let b=[180,90,-180,-90];fs.forEach(f=>f.geometry.coordinates.forEach(([x,y])=>{b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]}));
   if(!nofit&&b[0]<b[2])fitTo([[b[0],b[1]],[b[2],b[3]]],{padding:pad(),maxZoom:12.5,duration:1100})}
 /* tìm các tuyến (đường bộ, đường sắt) đi gần một điểm, để bấm vào điểm nào cũng thấy tuyến liên quan */
@@ -4026,7 +4031,7 @@ function chSnap(){const s=map&&map.getSource&&map.getSource('isel'),sl=map&&map.
 function chBtn(){const b=$('#infoBack');if(!b)return;b.hidden=!CHIS.length;info.classList.toggle('hasback',!!CHIS.length);if(CHIS.length){const t=CHIS[CHIS.length-1].t;b.title='Quay lại: '+t;b.querySelector('span').textContent='Quay lại'}}
 function cardBack(){const s=CHIS.pop();if(!s)return;chSkip=true;card(s.k,s.t,s.h,s.img);chSkip=false;chCur=s;if(s.frag){$('#iBody').replaceChildren(s.frag);s.frag=null}bindAll();
   const sl=map.getSource('isell');if(sl)sl.setData(s.lbl||FC([]));
-  const src=map.getSource('isel');if(src&&s.sel){src.setData(s.sel);ISEL=s.sel.features&&s.sel.features.length?1:null;infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(s.sel.features);else{ISF=null;const fl=map.getSource('iflow');fl&&fl.setData(FC([]))}}
+  const src=map.getSource('isel');if(src&&s.sel){src.setData(s.sel);ISEL=s.sel.features&&s.sel.features.length?1:null;setIStat(statOf(((s.sel.features||[])[0]||{}).properties));infraDim(!!ISEL);if(ISEL&&!RM)iflowPrep(s.sel.features);else{ISF=null;const fl=map.getSource('iflow');fl&&fl.setData(FC([]))}}
   if(typeof unfocus==='function')unfocus();if(s.cam)map.easeTo({...s.cam,duration:RM?0:900});chBtn()}
 let QUIET=false;
 function card(k,t,h,img){const keepTop=QUIET?$('#iBody').scrollTop:0;
@@ -4100,7 +4105,7 @@ function openLink(l,nc){selLink=l.id;if(!VIS.links){VIS.links=1;apply()}map.setP
   bindAll();
   if(ln.length){let b=[180,90,-180,-90];F.forEach(f=>{const cs=f.geometry.type==='Point'?[f.geometry.coordinates]:f.geometry.coordinates;cs.forEach(([x,y])=>{b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]})});if(l.id!=='L5')b=[b[0],Math.max(b[1],10.3),b[2],b[3]];fitTo([[b[0],b[1]],[b[2],b[3]]],{padding:pad(),maxZoom:l.id==='L4'?11.2:10.5,duration:1200})}
   setTimeout(()=>selLbl([...lineLbls(ln,l.c),...pts.map(f=>({n:f.properties.n,ll:f.geometry.coordinates,c:'#fde68a',p:1}))]),60)}
-function openMetro(m){setTimeout(()=>{selInfra([{geometry:{coordinates:m.p}}],m.c)},30);card('Đường sắt',m.n,`<p><b>Trạng thái:</b> ${esc(m.st)}</p><div class="g2"><div class="met"><b>18 tuyến · ~960 km</b><span>MRT đến 2050</span></div><div class="met"><b>~450 km</b><span>LRT/tramway đến 2050</span></div></div><p>Hướng tuyến, nhà ga xác định ở quy hoạch chuyên ngành và phân khu.</p><button class="btn-dwg" data-dwg="08">Xem toàn bộ mạng đường sắt trên bản vẽ 08 gốc ›</button><div class="src">Nguồn: QĐ 7308, tr.57; bản vẽ 08, 20. Metro số 1 theo tọa độ thực tế; các tuyến khác số hóa từ bản vẽ 08, sai số khoảng 0,3–0,5 km.</div>`,'METRO')}
+function openMetro(m){setTimeout(()=>{selInfra([{properties:{k:'metro',mid:m.id},geometry:{coordinates:m.p}}],m.c)},30);card('Đường sắt',m.n,`<p><b>Trạng thái:</b> ${esc(m.st)}</p><div class="g2"><div class="met"><b>18 tuyến · ~960 km</b><span>MRT đến 2050</span></div><div class="met"><b>~450 km</b><span>LRT/tramway đến 2050</span></div></div><p>Hướng tuyến, nhà ga xác định ở quy hoạch chuyên ngành và phân khu.</p><button class="btn-dwg" data-dwg="08">Xem toàn bộ mạng đường sắt trên bản vẽ 08 gốc ›</button><div class="src">Nguồn: QĐ 7308, tr.57; bản vẽ 08, 20. Metro số 1 theo tọa độ thực tế; các tuyến khác số hóa từ bản vẽ 08, sai số khoảng 0,3–0,5 km.</div>`,'METRO')}
 function openCD(fl){const f=WARDS.features.find(x=>x.properties.zone===10);if(fl&&f){clearWard();focusPoly([f],[f.properties.lx,f.properties.ly],'Đặc khu Côn Đảo','Vùng 10 · đảo xanh, di sản',PAL[10],900)}
   card('Vùng 10 · Trung tâm vệ tinh','Đặc khu Côn Đảo',hero('Z10')+`<div class="g2"><div class="met"><b>7.500–8.100 ha</b><span>Diện tích theo QĐ</span></div><div class="met"><b>65–70 nghìn</b><span>Dân số dự kiến</span></div></div><p>Du lịch, đô thị sinh thái biển đảo, di sản – lịch sử, nghỉ dưỡng chất lượng cao, bảo tồn thiên nhiên; gắn quốc phòng, an ninh; đảo xanh phát thải thấp.</p><div class="fut"><h4>2050</h4>Cảng hàng không Côn Đảo cấp 4E, công suất thiết kế 5 triệu khách/năm.</div><div class="src">Nguồn: QĐ 7308, tr.14, 18, 55</div>`);
   if(fl&&f)fitTo(bbox(f.geometry),{padding:pad(),duration:1600})}
@@ -5819,11 +5824,19 @@ function toastOff(){const t=$('#toast');if(t)t.classList.remove('on')}
 document.addEventListener('touchstart',()=>{},{passive:true});
 $('#bldBtn').onclick=()=>setBld(!BLD);{const mb=$('#meBtn');if(mb)mb.onclick=locateMe}
 /* Dòng chảy trên tuyến đang chọn */
-let ISF=null,iDash=0,iLast=0;const DASH=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
-function iflowPrep(fs){ISF=fs.slice(0,120).map(f=>{const c=f.geometry.coordinates;const L=[0];for(let i=1;i<c.length;i++)L.push(L[i-1]+kmD(c[i],c[i-1]));const T=L[L.length-1];return{c,L,T,N:Math.max(1,Math.min(6,Math.round(T/3))),col:(f.properties&&typeof f.properties.c==='string'&&f.properties.c[0]==='#')?f.properties.c:'#ffffff'}}).filter(x=>x.T>.2);if(!ISF.length)ISF=null}
+let ISF=null,iDash=0,iLast=0,ISTAT='now',iTk=0;
+/* Mỗi tình trạng một kiểu chạy, cùng màu tuyến: có sẵn = nét liền, dòng hạt nhanh; đang xây = nét dài chạy đều; quy hoạch = nét chấm chạy chậm, hạt rỗng */
+const dashSeq=(d,g,st)=>{const o=[];for(let s=0;s<d+g-1e-6;s+=st)o.push(s<d?[d-s,g,s,0]:[0,g-(s-d),d,s-d]);return o};
+const DASHS={build:dashSeq(3,2.2,.55),plan:dashSeq(.55,1.9,.3)};
+const SPD={now:.5,build:1,plan:1.9};
+function statOf(p){p=p||{};if(p.st)return p.st;const k=p.k;if(k==='metro')return p.mid==='m1'?'now':'build';if(k==='mrt')return p.g==='1'?'now':p.g==='2'?'build':'plan';
+  if(['ct0','ql0','rail0','u0','ww','chan','wbus'].includes(k)||(p.ql&&k!=='ql1'&&k!=='ct1'))return 'now';return 'plan'}
+function setIStat(st){ISTAT=st;iDash=0;try{if(map.getLayer('isel-core'))map.setPaintProperty('isel-core','line-dasharray',st==='now'?undefined:DASHS[st][0]);
+  if(map.getLayer('iflow')){map.setPaintProperty('iflow','circle-color',st==='plan'?'rgba(5,14,22,.55)':'#ffffff');map.setPaintProperty('iflow','circle-stroke-width',st==='plan'?2:1.6)}}catch(e){}}
+function iflowPrep(fs){ISF=fs.slice(0,120).map(f=>{const c=f.geometry.coordinates;const L=[0];for(let i=1;i<c.length;i++)L.push(L[i-1]+kmD(c[i],c[i-1]));const T=L[L.length-1];return{c,L,T,N:Math.max(1,Math.min(ISTAT==='now'?9:ISTAT==='plan'?4:6,Math.round(T/(ISTAT==='now'?2:ISTAT==='plan'?4:3)))),col:(f.properties&&typeof f.properties.c==='string'&&f.properties.c[0]==='#')?f.properties.c:'#ffffff'}}).filter(x=>x.T>.2);if(!ISF.length)ISF=null}
 function iflowTick(now){if(now-iLast<55)return;iLast=now;
-  if(map.getLayer('isel-core')){iDash=(iDash+1)%DASH.length;map.setPaintProperty('isel-core','line-dasharray',DASH[iDash]);map.setPaintProperty('isel-glow','line-opacity',.38+.26*Math.sin(now/420))}
-  if(ISF&&map.getSource('iflow')){const pts=[];for(const f of ISF)for(let j=0;j<f.N;j++){const u=(now/(7000+f.T*120)+j/f.N)%1;const d=u*f.T;let i=1;while(i<f.L.length-1&&f.L[i]<d)i++;const a=f.c[i-1],b=f.c[i],t=(d-f.L[i-1])/((f.L[i]-f.L[i-1])||1);pts.push(pt([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],{c:f.col}))}map.getSource('iflow').setData(FC(pts))}}
+  if(map.getLayer('isel-core')){iTk++;if(ISTAT!=='now'&&(ISTAT==='build'||iTk%2===0)){const q=DASHS[ISTAT];iDash=(iDash+1)%q.length;map.setPaintProperty('isel-core','line-dasharray',q[iDash])}map.setPaintProperty('isel-glow','line-opacity',ISTAT==='now'?.5:.38+.26*Math.sin(now/(ISTAT==='plan'?700:420)))}
+  if(ISF&&map.getSource('iflow')){const pts=[];for(const f of ISF)for(let j=0;j<f.N;j++){const u=(now/((7000+f.T*120)*SPD[ISTAT])+j/f.N)%1;const d=u*f.T;let i=1;while(i<f.L.length-1&&f.L[i]<d)i++;const a=f.c[i-1],b=f.c[i],t=(d-f.L[i-1])/((f.L[i]-f.L[i-1])||1);pts.push(pt([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],{c:f.col}))}map.getSource('iflow').setData(FC(pts))}}
 
 
 /* ===== Di động: menu, thu gọn thanh dưới ===== */
